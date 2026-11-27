@@ -49,11 +49,11 @@
     "EMAIL_LICENSE_FROM": "",
     "REMOTE_TICKET_KEY_ID": "self-hosted-1",
     "REMOTE_SIGNAL_URL": "wss://mesthibot-signal.mesthi.com/v1/signal",
-    "REMOTE_SIGNAL_HOMES": "a=wss://mesthibot-signal.mesthi.com/v1/signal,b=wss://mesthibot-signal.mesthi.com/v1/signal,us=wss://mesthibot-signal.mesthi.com/v1/signal,au=wss://mesthibot-signal.mesthi.com/v1/signal,sg=wss://mesthibot-signal.mesthi.com/v1/signal",
-    "REMOTE_SIGNAL_HOME_LOCATIONS": "a=60.17:24.94,b=60.17:24.94,us=37.34:-121.89,au=-33.87:151.21,sg=1.35:103.82",
-    "REMOTE_SIGNAL_HOME_COUNTRIES": "CN=us",
+    "REMOTE_SIGNAL_HOMES": "",
+    "REMOTE_SIGNAL_HOME_LOCATIONS": "",
+    "REMOTE_SIGNAL_HOME_COUNTRIES": "",
     "REMOTE_AUTH_WEBHOOK_URL": "https://mesthibot-signal.mesthi.com/internal/auth-events",
-    "REMOTE_AUTH_WEBHOOK_URLS": "https://mesthibot-signal.mesthi.com/internal/auth-events,https://mesthibot-signal.mesthi.com/internal/auth-events,https://mesthibot-signal.mesthi.com/internal/auth-events,https://mesthibot-signal.mesthi.com/internal/auth-events,https://mesthibot-signal.mesthi.com/internal/auth-events",
+    "REMOTE_AUTH_WEBHOOK_URLS": "",
     "SIGNAL_ENTRY_ZONE_ID": "",
     "HOSTED_SERVERS_ENABLED": "false",
     "HOSTED_SERVERS_ALLOWED_USER_IDS": "",
@@ -62,7 +62,7 @@
     "GITHUB_APP_CLIENT_ID": "",
     "FEEDBACK_WITHDRAWN_REPOSITORY": "",
     "APNS_TEAM_ID": "",
-    "APNS_TOPIC": "com.mesthi.mesthibot.mobile"
+    "APNS_TOPIC": ""
   },
   "d1_databases": [
     {

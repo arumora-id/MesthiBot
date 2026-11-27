@@ -23,6 +23,10 @@ on:
         description: Build the Android APK for sideloading
         type: boolean
         default: false
+      build_worker:
+        description: Render the article artwork and build the Worker (auth-api)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -236,9 +240,14 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Free disk space
+      - name: Free disk space and add swap
         run: |
           sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo fallocate -l 8G /swapfile-build
+          sudo chmod 600 /swapfile-build
+          sudo mkswap /swapfile-build
+          sudo swapon /swapfile-build
+          free -h
           df -h /
 
       - name: Generate the Android project
@@ -248,8 +257,9 @@ jobs:
       - name: Build release APK
         working-directory: apps/mobile/android
         env:
-          GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.workers.max=2
-        run: ./gradlew assembleRelease --no-daemon --max-workers=2 -PreactNativeArchitectures=arm64-v8a
+          CMAKE_BUILD_PARALLEL_LEVEL: "1"
+          GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvm.options=-Xmx2g
+        run: ./gradlew assembleRelease --no-daemon --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process -PreactNativeArchitectures=arm64-v8a
 
       - name: Record checksum
         run: |
@@ -263,5 +273,38 @@ jobs:
         with:
           name: mesthibot-android
           path: apk/
+          retention-days: 14
+          if-no-files-found: error
+
+  worker:
+    name: Render article artwork and build the Worker
+    if: inputs.build_worker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: ./.github/actions/setup-bun
+
+      - name: Install a virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes xvfb
+
+      - name: Render article artwork
+        run: xvfb-run -a bun run api:images
+
+      - name: Build the Worker
+        run: bun run --cwd apps/auth-api build
+
+      - name: Upload article artwork
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: mesthibot-content-art
+          path: apps/auth-api/content-art/
           retention-days: 14
           if-no-files-found: error
