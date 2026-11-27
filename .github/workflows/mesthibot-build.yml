@@ -1,0 +1,151 @@
+name: MesthiBot build
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Image tag, for example 0.79.0-m1
+        required: true
+        default: 0.79.0-m1
+      push_image:
+        description: Push the image to ghcr.io/arumora-id/mesthibot
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mesthibot-build
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    name: Typecheck and lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: ./.github/actions/setup-bun
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Lint
+        continue-on-error: true
+        run: bun run lint
+
+  linux:
+    name: Build Linux AppImage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: ./.github/actions/setup-bun
+
+      - name: Install provider control artifacts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          bun scripts/install-codex-runtime.ts linux x64
+          bun scripts/install-claude-runtime.ts linux x64
+          bun scripts/install-grok-runtime.ts linux x64
+
+      - name: Build AppImage
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: bun run dist:linux
+
+      - name: Record checksum
+        run: |
+          set -euo pipefail
+          cd dist
+          appImages=(*.AppImage)
+          test "${#appImages[@]}" -eq 1
+          sha256sum "${appImages[0]}" | tee SHA256SUMS-linux.txt
+
+      - name: Upload AppImage
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: mesthibot-linux-x64
+          path: |
+            dist/*.AppImage
+            dist/SHA256SUMS-linux.txt
+          retention-days: 14
+          if-no-files-found: error
+
+  docker:
+    name: Build Docker image
+    needs: linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/arumora-id/mesthibot
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download AppImage
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: mesthibot-linux-x64
+          path: release-assets
+
+      - name: Check the AppImage
+        run: |
+          set -euo pipefail
+          (cd release-assets && sha256sum --check --strict SHA256SUMS-linux.txt)
+          mkdir image
+          mv release-assets/*.AppImage image/MesthiBot.AppImage
+
+      - name: Build the image
+        run: |
+          docker build --file docker/Dockerfile --platform linux/amd64 \
+            --build-arg "VERSION=$VERSION" --build-arg "REVISION=$GITHUB_SHA" \
+            --tag "$IMAGE:$VERSION" image
+
+      - name: Start and stop the image
+        run: |
+          set -euo pipefail
+          trap 'docker logs mesthibot' ERR
+          docker run --detach --name mesthibot --shm-size 1g \
+            --security-opt seccomp=docker/seccomp.json --security-opt no-new-privileges:true "$IMAGE:$VERSION"
+          status=
+          for _ in $(seq 1 120); do
+            if docker exec mesthibot test -S /run/mesthibot/control.sock; then
+              status=$(docker exec mesthibot mesthibot status) && grep -q "Account:" <<<"$status" && break
+            fi
+            sleep 1
+          done
+          echo "$status"
+          grep -q "Account:" <<<"$status"
+          docker stop --timeout 60 mesthibot
+
+      - name: Push the image
+        if: inputs.push_image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$VERSION"
+          docker image inspect "$IMAGE:$VERSION" --format '{{index .RepoDigests 0}}' | tee digest.txt
+          echo "### Image" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`$(cat digest.txt)\`" >> "$GITHUB_STEP_SUMMARY"

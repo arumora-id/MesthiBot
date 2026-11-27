@@ -17,11 +17,7 @@ const cloudflareEnvironment = readCloudflareEnvironment(process.argv.slice(2));
 const environmentArgs = cloudflareEnvironment ? ["--env", cloudflareEnvironment] : [];
 
 async function main(): Promise<void> {
-  if (!cloudflareEnvironment) {
-    requiredSecret("OPENPANEL_CLIENT_ID");
-    requiredSecret("OPENPANEL_CLIENT_SECRET");
-    assertLandingBeam();
-  }
+  if (!cloudflareEnvironment) reportLandingBeam();
   assertFcmServiceAccount();
   await putRequiredSecret("EMAIL_SMTP_PASSWORD");
   await putRequiredSecret("SKILLS_ADMIN_TOKEN");
@@ -48,10 +44,7 @@ async function main(): Promise<void> {
     await putTestAllowList();
     await putOptionalSecret("HOSTED_SERVERS_DEVELOPER_KEY");
   }
-  if (!cloudflareEnvironment) {
-    await putRequiredSecret("OPENPANEL_CLIENT_ID");
-    await putRequiredSecret("OPENPANEL_CLIENT_SECRET");
-  }
+  await putOptionalSecretSet("OPENPANEL_CLIENT_ID", "OPENPANEL_CLIENT_SECRET");
   await putOptionalSecretSet("APNS_PRIVATE_KEY", "APNS_KEY_ID");
   await putOptionalSecret("FCM_SERVICE_ACCOUNT");
   await putOptionalSecret("NEAR_INTENTS_PARTNER_KEY");
@@ -67,7 +60,7 @@ async function main(): Promise<void> {
       label: "Earlier code files",
     });
   }
-  if (!cloudflareEnvironment) {
+  if (!cloudflareEnvironment && process.env.MESTHIBOT_DEPLOY_EMAIL_RELAY === "1") {
     await run(wranglerExecutable, ["deploy", "--config", "wrangler.email-relay.jsonc"], {
       label: "Email relay deployment",
     });
@@ -77,12 +70,10 @@ async function main(): Promise<void> {
   });
 }
 
-function assertLandingBeam(): void {
+function reportLandingBeam(): void {
   const port = join(apiRoot, "src", "vendor", "laser-flow", "LandingLaserFlow.tsx");
   if (existsSync(port)) return;
-  throw new Error(
-    "The home page beam is missing. Clone arumora-id/mesthibot-laser-flow into apps/auth-api/src/vendor/laser-flow.",
-  );
+  logger.info("The home page beam (apps/auth-api/src/vendor/laser-flow) is not present. The home page shows no beam.");
 }
 
 function requiredSecret(name: string): string {

@@ -19,19 +19,11 @@
   },
   "routes": [
     {
-      "pattern": "mesthibot.mesthi.com/*",
-      "zone_id": "bac5e044ba951c390229f0e93673ebd3"
-    },
-    {
-      "pattern": "mesthibot-www.mesthi.com/*",
-      "zone_id": "bac5e044ba951c390229f0e93673ebd3"
-    },
-    {
-      "pattern": "mesthibot-api.mesthi.com",
+      "pattern": "mesthibot.mesthi.com",
       "custom_domain": true
     },
     {
-      "pattern": "mesthibot-nearintents.mesthi.com",
+      "pattern": "mesthibot-api.mesthi.com",
       "custom_domain": true
     }
   ],
@@ -47,7 +39,7 @@
   },
   "vars": {
     "AUTH_EXPOSE_DEVELOPMENT_CODE": "false",
-    "BROWSER_EXTENSION_IDS": "eggdpikcggoicfcfdpdihfkinajchpfj",
+    "BROWSER_EXTENSION_IDS": "",
     "EMAIL_SMTP_HOST": "mail.privateemail.com",
     "EMAIL_SMTP_PORT": "465",
     "EMAIL_SMTP_USERNAME": "no_reply@mesthibot.mesthi.com",
@@ -55,39 +47,23 @@
     "EMAIL_REPLY_TO": "hello@mesthibot.mesthi.com",
     "EMAIL_LICENSE_REPLY_TO": "licenses@mesthibot.mesthi.com",
     "EMAIL_LICENSE_FROM": "",
-    "REMOTE_TICKET_KEY_ID": "mesthibot-remote-1",
+    "REMOTE_TICKET_KEY_ID": "self-hosted-1",
     "REMOTE_SIGNAL_URL": "wss://mesthibot-signal.mesthi.com/v1/signal",
     "REMOTE_SIGNAL_HOMES": "a=wss://mesthibot-signal.mesthi.com/v1/signal,b=wss://mesthibot-signal.mesthi.com/v1/signal,us=wss://mesthibot-signal.mesthi.com/v1/signal,au=wss://mesthibot-signal.mesthi.com/v1/signal,sg=wss://mesthibot-signal.mesthi.com/v1/signal",
     "REMOTE_SIGNAL_HOME_LOCATIONS": "a=60.17:24.94,b=60.17:24.94,us=37.34:-121.89,au=-33.87:151.21,sg=1.35:103.82",
     "REMOTE_SIGNAL_HOME_COUNTRIES": "CN=us",
     "REMOTE_AUTH_WEBHOOK_URL": "https://mesthibot-signal.mesthi.com/internal/auth-events",
     "REMOTE_AUTH_WEBHOOK_URLS": "https://mesthibot-signal.mesthi.com/internal/auth-events,https://mesthibot-signal.mesthi.com/internal/auth-events,https://mesthibot-signal.mesthi.com/internal/auth-events,https://mesthibot-signal.mesthi.com/internal/auth-events,https://mesthibot-signal.mesthi.com/internal/auth-events",
-    "SIGNAL_ENTRY_ZONE_ID": "bac5e044ba951c390229f0e93673ebd3",
-    "HOSTED_SERVERS_ENABLED": "true",
-    "HOSTED_SERVERS_ALLOWED_USER_IDS": "*",
+    "SIGNAL_ENTRY_ZONE_ID": "",
+    "HOSTED_SERVERS_ENABLED": "false",
+    "HOSTED_SERVERS_ALLOWED_USER_IDS": "",
     "LICENSE_TRIAL_END": "2026-12-01T00:00:00Z",
     "BILLING_COUNTRY_REQUIRED": "true",
-    "GITHUB_APP_CLIENT_ID": "Iv23lik5pzHz70cb0RUL",
+    "GITHUB_APP_CLIENT_ID": "",
     "FEEDBACK_WITHDRAWN_REPOSITORY": "",
-    "APNS_TEAM_ID": "8A47NKRZSJ",
+    "APNS_TEAM_ID": "",
     "APNS_TOPIC": "com.mesthi.mesthibot.mobile"
   },
-  "services": [
-    {
-      "binding": "EMAIL_RELAY",
-      "service": "mesthibot-email-relay"
-    },
-    {
-      "binding": "MEDIA_GATEWAY",
-      "service": "mesthibot-media-gateway"
-    }
-  ],
-  "send_email": [
-    {
-      "name": "EMAIL_FALLBACK",
-      "allowed_sender_addresses": ["no_reply@mesthibot.mesthi.com"]
-    }
-  ],
   "d1_databases": [
     {
       "binding": "DB",

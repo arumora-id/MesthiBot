@@ -1,7 +1,8 @@
-import { MESTHIBOT_SITE_URL } from "../lib/site-metadata";
+import { MESTHIBOT_API_URL, MESTHIBOT_SITE_URL } from "../lib/site-metadata";
 
 const SITE_ORIGIN = new URL(MESTHIBOT_SITE_URL).origin;
 const SITE_HOST = new URL(MESTHIBOT_SITE_URL).hostname;
+const API_HOST = new URL(MESTHIBOT_API_URL).hostname;
 
 export function canonicalHostRedirect(request: Request): Response | null {
   const url = new URL(request.url);
@@ -23,13 +24,13 @@ export function permanentTrailingSlashRedirect(request: Request, response: Respo
 }
 
 export function installReturnPage(path: string, callbackUrl: URL): URL {
-  return new URL(path, callbackUrl.hostname === `api.${SITE_HOST}` ? SITE_ORIGIN : callbackUrl);
+  return new URL(path, callbackUrl.hostname === API_HOST ? SITE_ORIGIN : callbackUrl);
 }
 
 export function companySignInApiOrigin(siteUrl: URL): string {
-  return siteUrl.hostname === SITE_HOST ? `${siteUrl.protocol}//api.${SITE_HOST}` : siteUrl.origin;
+  return siteUrl.hostname === SITE_HOST ? `${siteUrl.protocol}//${API_HOST}` : siteUrl.origin;
 }
 
 export function inviteLinkOrigin(requestUrl: URL): string {
-  return requestUrl.hostname === `api.${SITE_HOST}` ? SITE_ORIGIN : requestUrl.origin;
+  return requestUrl.hostname === API_HOST ? SITE_ORIGIN : requestUrl.origin;
 }
