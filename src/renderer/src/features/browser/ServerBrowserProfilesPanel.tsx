@@ -1,7 +1,7 @@
-import type { AgentSummary } from "@openbot/contracts/ipc";
-import { BrowserProfilesPanel } from "@openbot/ui/features/browser/BrowserProfilesPanel";
-import type { BrowserProfileProxies } from "@openbot/ui/features/browser/BrowserProxies";
-import { useText } from "@openbot/ui/text";
+import type { AgentSummary } from "@mesthibot/contracts/ipc";
+import { BrowserProfilesPanel } from "@mesthibot/ui/features/browser/BrowserProfilesPanel";
+import type { BrowserProfileProxies } from "@mesthibot/ui/features/browser/BrowserProxies";
+import { useText } from "@mesthibot/ui/text";
 import { createEffect, createSignal } from "solid-js";
 import { actionToast } from "../../action-toast";
 import type { BrowserProfilesStore } from "./stores/browser-profiles-store";

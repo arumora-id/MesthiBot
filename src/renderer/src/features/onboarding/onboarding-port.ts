@@ -1,14 +1,14 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { MesthiBotDesktopApi } from "@mesthibot/contracts/ipc";
 
 export interface OnboardingPort {
-  getSetupState: OpenBotDesktopApi["getSetupState"];
-  saveSetup: OpenBotDesktopApi["saveSetup"];
-  onSetupState: OpenBotDesktopApi["onSetupState"];
-  servers: Pick<OpenBotDesktopApi["servers"], "previewInvite">;
-  openUrl: OpenBotDesktopApi["openUrl"];
-  getAnalyticsDefault: OpenBotDesktopApi["getAnalyticsDefault"];
+  getSetupState: MesthiBotDesktopApi["getSetupState"];
+  saveSetup: MesthiBotDesktopApi["saveSetup"];
+  onSetupState: MesthiBotDesktopApi["onSetupState"];
+  servers: Pick<MesthiBotDesktopApi["servers"], "previewInvite">;
+  openUrl: MesthiBotDesktopApi["openUrl"];
+  getAnalyticsDefault: MesthiBotDesktopApi["getAnalyticsDefault"];
 }
 
 export function onboardingPort(): OnboardingPort {
-  return window.openbot;
+  return window.mesthibot;
 }

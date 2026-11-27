@@ -1,5 +1,5 @@
-import type { AgentPromptQuestion, AgentPromptResolution } from "@openbot/contracts/ipc";
-import type { MobileTranslate } from "@openbot/i18n/mobile";
+import type { AgentPromptQuestion, AgentPromptResolution } from "@mesthibot/contracts/ipc";
+import type { MobileTranslate } from "@mesthibot/i18n/mobile";
 
 export function nextUnansweredQuestion(
   questions: AgentPromptQuestion[],

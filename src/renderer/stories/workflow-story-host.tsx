@@ -5,19 +5,19 @@ import {
   WORKFLOW_TRIGGER_TYPES,
   type WorkflowRunPage,
   type WorkflowVersion,
-} from "@openbot/contracts/ipc";
-import { accountUsageProviderRows } from "@openbot/ui/features/account/account-usage-view";
-import { Sidebar } from "@openbot/ui/features/sidebar/Sidebar";
-import { HelpMenu } from "@openbot/ui/features/updates/HelpMenu";
-import { PageRail, type PageRailPage } from "@openbot/ui/features/window/PageRail";
-import { WorkflowCanvas } from "@openbot/ui/features/workflows/WorkflowCanvas";
+} from "@mesthibot/contracts/ipc";
+import { accountUsageProviderRows } from "@mesthibot/ui/features/account/account-usage-view";
+import { Sidebar } from "@mesthibot/ui/features/sidebar/Sidebar";
+import { HelpMenu } from "@mesthibot/ui/features/updates/HelpMenu";
+import { PageRail, type PageRailPage } from "@mesthibot/ui/features/window/PageRail";
+import { WorkflowCanvas } from "@mesthibot/ui/features/workflows/WorkflowCanvas";
 import {
   WORKFLOW_FEATURES_V1,
   type WorkflowCatalogs,
   type WorkflowFeatures,
-} from "@openbot/ui/features/workflows/workflow-model";
-import type { WorkflowPresence } from "@openbot/ui/features/workflows/workflow-presence";
-import type { WorkflowRunView } from "@openbot/ui/features/workflows/workflow-run-view";
+} from "@mesthibot/ui/features/workflows/workflow-model";
+import type { WorkflowPresence } from "@mesthibot/ui/features/workflows/workflow-presence";
+import type { WorkflowRunView } from "@mesthibot/ui/features/workflows/workflow-run-view";
 import type { JSX } from "@solidjs/web";
 import { createSignal, Show, untrack } from "solid-js";
 import { fn } from "storybook/test";

@@ -1,17 +1,17 @@
-import type { ClientAgentSummary } from "@openbot/contracts/ipc";
-import { AGENT_WELCOME_CAPABILITY, TEAM_AGENT_CREATE_MODEL_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import { classifyFailure } from "@openbot/telemetry";
-import { toast } from "@openbot/ui";
-import type { AgentProfile } from "@openbot/ui/data";
+import type { ClientAgentSummary } from "@mesthibot/contracts/ipc";
+import { AGENT_WELCOME_CAPABILITY, TEAM_AGENT_CREATE_MODEL_CAPABILITY } from "@mesthibot/contracts/team-protocol/current";
+import { classifyFailure } from "@mesthibot/telemetry";
+import { toast } from "@mesthibot/ui";
+import type { AgentProfile } from "@mesthibot/ui/data";
 import {
   AGENT_DELETE_UNDO_MS,
   AgentDeleteUndoToast,
   startUndoCountdown,
   type UndoCountdown,
-} from "@openbot/ui/features/agents/AgentDeleteUndoToast";
-import type { FirstAgentDraft } from "@openbot/ui/features/agents/FirstAgentSetup";
-import { duplicateSection as duplicateSectionWith } from "@openbot/ui/features/sidebar/duplicate-section";
-import { currentText } from "@openbot/ui/text";
+} from "@mesthibot/ui/features/agents/AgentDeleteUndoToast";
+import type { FirstAgentDraft } from "@mesthibot/ui/features/agents/FirstAgentSetup";
+import { duplicateSection as duplicateSectionWith } from "@mesthibot/ui/features/sidebar/duplicate-section";
+import { currentText } from "@mesthibot/ui/text";
 import { createEffect, createSignal, onCleanup, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { desktopAnalytics } from "../../analytics";

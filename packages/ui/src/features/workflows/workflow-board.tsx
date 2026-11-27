@@ -10,9 +10,9 @@ import {
   workflowAnswerProblems,
   workflowAnswerSources,
   workflowInputAnswerFields,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey, AppTranslate } from "@openbot/i18n";
-import { Button, Kbd, LabelTooltip, Repeat, X } from "@openbot/ui";
+} from "@mesthibot/contracts/ipc";
+import type { AppTextKey, AppTranslate } from "@mesthibot/i18n";
+import { Button, Kbd, LabelTooltip, Repeat, X } from "@mesthibot/ui";
 import type { JSX } from "@solidjs/web";
 import {
   createContext,

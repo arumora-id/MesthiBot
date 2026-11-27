@@ -1,4 +1,4 @@
-import { Button, Dialog, IconButton, X } from "@openbot/ui";
+import { Button, Dialog, IconButton, X } from "@mesthibot/ui";
 import { useText } from "../text";
 
 export interface ProviderUseAppDialogProps {

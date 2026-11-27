@@ -1,8 +1,8 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { isMessageReaction } from "@openbot/contracts/ipc";
-import { isString } from "@openbot/contracts/runtime-values";
-import { TEAM_PROTOCOL_V3 } from "@openbot/contracts/team-protocol/v3";
-import { sourceText } from "@openbot/i18n/source";
+import { INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
+import { isMessageReaction } from "@mesthibot/contracts/ipc";
+import { isString } from "@mesthibot/contracts/runtime-values";
+import { TEAM_PROTOCOL_V3 } from "@mesthibot/contracts/team-protocol/v3";
+import { sourceText } from "@mesthibot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgents } from "./dependencies";
 import { HttpError } from "./http-error";

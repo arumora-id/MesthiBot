@@ -1,10 +1,10 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { MesthiBotDesktopApi } from "@mesthibot/contracts/ipc";
 
 export interface AgentDockPort {
-  agentDock: OpenBotDesktopApi["agentDock"];
-  agent: Pick<OpenBotDesktopApi["agent"], "respondToBrowserSecret">;
+  agentDock: MesthiBotDesktopApi["agentDock"];
+  agent: Pick<MesthiBotDesktopApi["agent"], "respondToBrowserSecret">;
 }
 
 export function agentDockPort(): AgentDockPort {
-  return window.openbot;
+  return window.mesthibot;
 }

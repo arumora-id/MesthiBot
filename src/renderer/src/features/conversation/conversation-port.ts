@@ -1,9 +1,9 @@
-import type { DeleteSharedTableInput, OpenBotDesktopApi, SharedTable } from "@openbot/contracts/ipc";
+import type { DeleteSharedTableInput, MesthiBotDesktopApi, SharedTable } from "@mesthibot/contracts/ipc";
 
 export interface ConversationPort {
-  dynamicIsland: Pick<OpenBotDesktopApi["dynamicIsland"], "openBrowserTakeover">;
+  dynamicIsland: Pick<MesthiBotDesktopApi["dynamicIsland"], "openBrowserTakeover">;
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    MesthiBotDesktopApi["agent"],
     | "addPreviewPage"
     | "readAgentSessionSettings"
     | "listAgentNotificationLevels"
@@ -28,7 +28,7 @@ export interface ConversationPort {
     | "withdrawFeedback"
   >;
   browser: Pick<
-    OpenBotDesktopApi["browser"],
+    MesthiBotDesktopApi["browser"],
     | "capturePreview"
     | "closeWindow"
     | "finishLocalSignIn"
@@ -40,7 +40,7 @@ export interface ConversationPort {
     | "stopLiveView"
   >;
   servers: Pick<
-    OpenBotDesktopApi["servers"],
+    MesthiBotDesktopApi["servers"],
     | "listDirectThreads"
     | "markDirectRead"
     | "onDirectMessage"
@@ -49,13 +49,13 @@ export interface ConversationPort {
     | "sendDirectMessage"
     | "setDirectTyping"
   >;
-  storage: Pick<OpenBotDesktopApi["storage"], "openLocation">;
-  hostAdmin: Pick<OpenBotDesktopApi["hostAdmin"], "getAgentAccess">;
-  browserDock: Pick<OpenBotDesktopApi["browserDock"], "publishPresentation" | "onAction" | "onShown">;
+  storage: Pick<MesthiBotDesktopApi["storage"], "openLocation">;
+  hostAdmin: Pick<MesthiBotDesktopApi["hostAdmin"], "getAgentAccess">;
+  browserDock: Pick<MesthiBotDesktopApi["browserDock"], "publishPresentation" | "onAction" | "onShown">;
 }
 
 export function conversationPort(): ConversationPort {
-  return window.openbot;
+  return window.mesthibot;
 }
 
 export function releaseFilePreviewPage(pageUrl: string | undefined): void {

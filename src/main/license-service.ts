@@ -6,8 +6,8 @@ import {
   type LicenseUsersRequest,
   parseLicenseCheckoutUrl,
   parseLicenseState,
-} from "@openbot/contracts/license";
-import { sourceText } from "@openbot/i18n/source";
+} from "@mesthibot/contracts/license";
+import { sourceText } from "@mesthibot/i18n/source";
 import { Effect, type Layer } from "effect";
 import {
   type AccountRequestClient,

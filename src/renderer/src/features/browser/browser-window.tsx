@@ -1,6 +1,6 @@
-import type { BrowserTab, BrowserWindowAction, BrowserWindowModel } from "@openbot/contracts/ipc";
-import BrowserFullView from "@openbot/ui/features/browser/BrowserFullView";
-import { useText } from "@openbot/ui/text";
+import type { BrowserTab, BrowserWindowAction, BrowserWindowModel } from "@mesthibot/contracts/ipc";
+import BrowserFullView from "@mesthibot/ui/features/browser/BrowserFullView";
+import { useText } from "@mesthibot/ui/text";
 import { render } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, onCleanup } from "solid-js";
 import "../../styles.css";

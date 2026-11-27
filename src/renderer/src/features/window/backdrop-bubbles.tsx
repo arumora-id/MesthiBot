@@ -1,5 +1,5 @@
-import type { ChatBackdropBubbles } from "@openbot/contracts/chat-visual";
-import { BackdropBubbles } from "@openbot/ui/features/conversation/BackdropBubbles";
+import type { ChatBackdropBubbles } from "@mesthibot/contracts/chat-visual";
+import { BackdropBubbles } from "@mesthibot/ui/features/conversation/BackdropBubbles";
 import type { JSX } from "@solidjs/web";
 import { createSignal } from "solid-js";
 

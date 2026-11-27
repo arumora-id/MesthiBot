@@ -5,11 +5,11 @@ import {
   type SpeechLanguage,
   type SpeechSpeed,
   type SpeechVoice,
-} from "@openbot/contracts/ipc";
-import { speechLanguageOf } from "@openbot/contracts/speech-language";
-import { SUPERTONIC_DENOISING_STEPS } from "@openbot/contracts/speech-models";
-import { speechTextFromMarkdown } from "@openbot/contracts/speech-text";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@mesthibot/contracts/ipc";
+import { speechLanguageOf } from "@mesthibot/contracts/speech-language";
+import { SUPERTONIC_DENOISING_STEPS } from "@mesthibot/contracts/speech-models";
+import { speechTextFromMarkdown } from "@mesthibot/contracts/speech-text";
+import type { MobileTextKey } from "@mesthibot/i18n/mobile";
 import { liveSpeechParts } from "@/features/chat/model/live-conversation";
 import { AUTOMATIC_DICTATION_LANGUAGE, useDictationLanguage } from "@/features/settings/model/dictation-language";
 import { phoneLanguages } from "@/shared/lib/phone-languages";

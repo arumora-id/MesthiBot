@@ -1,5 +1,5 @@
-import { isAgentTemplateId } from "@openbot/contracts/agent-template-links";
-import type { AgentTemplateDetail } from "@openbot/contracts/ipc";
+import { isAgentTemplateId } from "@mesthibot/contracts/agent-template-links";
+import type { AgentTemplateDetail } from "@mesthibot/contracts/ipc";
 import { createServerFn } from "@tanstack/solid-start";
 import { runApiEffect } from "../server/effect-runtime";
 

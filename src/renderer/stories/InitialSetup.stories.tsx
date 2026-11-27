@@ -1,10 +1,10 @@
-import type { AgentStatus } from "@openbot/contracts/ipc";
+import type { AgentStatus } from "@mesthibot/contracts/ipc";
 import { onCleanup } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { InitialSetup } from "../src/features/onboarding/InitialSetup";
 import { STORY_AGENT_STATUS } from "./fixtures";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockMesthiBot } from "./mock-mesthibot";
 import { createFakeConnection } from "./provider-connection-fixture";
 
 type InitialSetupArgs = Parameters<typeof InitialSetup>[0];
@@ -18,12 +18,12 @@ const openCodeInstalledAgentStatus: AgentStatus = {
 };
 
 function MockedInitialSetup(props: { args: InitialSetupArgs }) {
-  const previousApi = window.openbot;
-  const mock = createMockOpenBot();
-  window.openbot = mock.api;
+  const previousApi = window.mesthibot;
+  const mock = createMockMesthiBot();
+  window.mesthibot = mock.api;
   onCleanup(() => {
     mock.dispose();
-    window.openbot = previousApi;
+    window.mesthibot = previousApi;
   });
   return <InitialSetup {...props.args} />;
 }

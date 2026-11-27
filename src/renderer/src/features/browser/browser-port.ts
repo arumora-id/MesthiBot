@@ -1,8 +1,8 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { MesthiBotDesktopApi } from "@mesthibot/contracts/ipc";
 
 export interface BrowserPort {
   browser: Pick<
-    OpenBotDesktopApi["browser"],
+    MesthiBotDesktopApi["browser"],
     | "activate"
     | "answerPermission"
     | "answerHttpSignIn"
@@ -31,5 +31,5 @@ export interface BrowserPort {
 }
 
 export function browserPort(): BrowserPort {
-  return window.openbot;
+  return window.mesthibot;
 }

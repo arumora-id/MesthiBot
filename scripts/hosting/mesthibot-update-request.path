@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch for an MesthiBot update request
+
+[Path]
+PathExists=/run/mesthibot/update-stage
+PathExists=/run/mesthibot/update-install
+
+[Install]
+WantedBy=paths.target

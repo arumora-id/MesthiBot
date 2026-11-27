@@ -5,8 +5,8 @@ import {
   isCrmOverview,
   isCrmPaymentPage,
   isCrmSettings,
-} from "@openbot/contracts/ipc";
-import { guardedDecoder } from "@openbot/contracts/ipc-decoding";
+} from "@mesthibot/contracts/ipc";
+import { guardedDecoder } from "@mesthibot/contracts/ipc-decoding";
 
 export const decodeRemoteCrmOverview = guardedDecoder(isCrmOverview, "remote CRM overview");
 export const decodeRemoteCrmCustomerPage = guardedDecoder(isCrmCustomerPage, "remote CRM customers");

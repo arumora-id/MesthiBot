@@ -1,5 +1,5 @@
-import { Button } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { Button } from "@mesthibot/ui";
+import { useText } from "@mesthibot/ui/text";
 import { createSignal, onSettled, Show } from "solid-js";
 
 export function MicrophonePage() {

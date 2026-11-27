@@ -1,70 +1,70 @@
 @import "../styles.css";
 @source "../";
 
-.openbot-playground-root {
+.mesthibot-playground-root {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: var(--openbot-bg-canvas);
+  background: var(--mesthibot-bg-canvas);
 }
 
-.openbot-playground-loading {
+.mesthibot-playground-loading {
   width: 100%;
   height: 100%;
-  background: var(--openbot-bg-canvas);
+  background: var(--mesthibot-bg-canvas);
 }
 
-.openbot-playground-root .unread-messages-banner {
+.mesthibot-playground-root .unread-messages-banner {
   display: none;
 }
 
 @media (max-width: 640px) {
-  .openbot-playground-root .app-frame,
-  .openbot-playground-root .app-frame-with-server-rail {
+  .mesthibot-playground-root .app-frame,
+  .mesthibot-playground-root .app-frame-with-server-rail {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 68px minmax(0, 1fr);
   }
 
-  .openbot-playground-root .server-rail,
-  .openbot-playground-root .left-panel-resizer,
-  .openbot-playground-root .sidebar-topbar,
-  .openbot-playground-root .sidebar-search-wrap,
-  .openbot-playground-root .sidebar-list-context-trigger,
-  .openbot-playground-root .sidebar-chat-group > header {
+  .mesthibot-playground-root .server-rail,
+  .mesthibot-playground-root .left-panel-resizer,
+  .mesthibot-playground-root .sidebar-topbar,
+  .mesthibot-playground-root .sidebar-search-wrap,
+  .mesthibot-playground-root .sidebar-list-context-trigger,
+  .mesthibot-playground-root .sidebar-chat-group > header {
     display: none;
   }
 
-  .openbot-playground-root .sidebar {
+  .mesthibot-playground-root .sidebar {
     grid-column: 1;
     grid-row: 1;
     flex-direction: row;
     border-inline-end: 0;
-    border-bottom: 1px solid var(--openbot-border);
+    border-bottom: 1px solid var(--mesthibot-border);
   }
 
-  .openbot-playground-root .agent-list,
-  .openbot-playground-root .sidebar-compact .agent-list {
+  .mesthibot-playground-root .agent-list,
+  .mesthibot-playground-root .sidebar-compact .agent-list {
     display: flex;
     overflow-x: auto;
     overflow-y: hidden;
     align-items: center;
     justify-content: center;
-    gap: var(--openbot-space-1-5);
-    padding: var(--openbot-space-2) var(--openbot-space-3);
+    gap: var(--mesthibot-space-1-5);
+    padding: var(--mesthibot-space-2) var(--mesthibot-space-3);
   }
 
-  .openbot-playground-root .agent-list-content,
-  .openbot-playground-root .sidebar-chat-group,
-  .openbot-playground-root .sidebar-section-collapse,
-  .openbot-playground-root .sidebar-section-body {
+  .mesthibot-playground-root .agent-list-content,
+  .mesthibot-playground-root .sidebar-chat-group,
+  .mesthibot-playground-root .sidebar-section-collapse,
+  .mesthibot-playground-root .sidebar-section-body {
     display: flex;
     align-items: center;
-    gap: var(--openbot-space-1-5);
+    gap: var(--mesthibot-space-1-5);
     margin: 0;
   }
 
-  .openbot-playground-root .agent-row,
-  .openbot-playground-root .sidebar-compact .agent-row {
+  .mesthibot-playground-root .agent-row,
+  .mesthibot-playground-root .sidebar-compact .agent-row {
     --agent-row-avatar-size: 36px;
     --sidebar-pinned-avatar-size: 36px;
 
@@ -75,17 +75,17 @@
     padding: 6px;
   }
 
-  .openbot-playground-root .sidebar-compact .agent-row-avatar {
+  .mesthibot-playground-root .sidebar-compact .agent-row-avatar {
     transform: none;
   }
 
-  .openbot-playground-root .agent-row-copy {
+  .mesthibot-playground-root .agent-row-copy {
     display: none;
   }
 
-  .openbot-playground-root .app-frame-panes,
-  .openbot-playground-root .conversation-panel,
-  .openbot-playground-root .app-frame-with-server-rail .conversation-panel {
+  .mesthibot-playground-root .app-frame-panes,
+  .mesthibot-playground-root .conversation-panel,
+  .mesthibot-playground-root .app-frame-with-server-rail .conversation-panel {
     grid-column: 1;
     grid-row: 2;
   }

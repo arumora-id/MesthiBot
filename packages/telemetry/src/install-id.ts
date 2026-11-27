@@ -1,4 +1,4 @@
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isNumber, isString } from "@mesthibot/contracts/runtime-values";
 
 interface AnalyticsInstallId {
   id: string;

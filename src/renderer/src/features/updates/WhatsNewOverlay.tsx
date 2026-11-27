@@ -1,6 +1,6 @@
-import { toast } from "@openbot/ui";
-import { WhatsNewDialog } from "@openbot/ui/features/updates/WhatsNewDialog";
-import { useText } from "@openbot/ui/text";
+import { toast } from "@mesthibot/ui";
+import { WhatsNewDialog } from "@mesthibot/ui/features/updates/WhatsNewDialog";
+import { useText } from "@mesthibot/ui/text";
 import { createEffect, untrack } from "solid-js";
 import { appPort } from "../../app-port";
 import { useWhatsNew } from "./whats-new-context";
@@ -26,7 +26,7 @@ export function WhatsNewOverlay(props: { ready: boolean }) {
       onRetry={whatsNew.retry}
       onOpenChangelog={() => {
         void appPort()
-          .openUrl("https://openbot.run/changelog")
+          .openUrl("https://mesthibot.mesthi.com/changelog")
           .catch((error: unknown) => toast.error(errorMessage(error, t("update.whatsNew.changelogFailed")), { error }));
       }}
     />

@@ -1,16 +1,16 @@
-import type { InstanceTransferResult, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { InstanceTransferResult, MesthiBotDesktopApi } from "@mesthibot/contracts/ipc";
 import type {
   CopyAgentsAgent,
   CopyAgentsPhase,
   CopyAgentsServer,
-} from "@openbot/ui/features/transfer/CopyAgentsDialog";
-import type { TransferUploadState } from "@openbot/ui/features/transfer/InstanceTransferView";
-import { currentText } from "@openbot/ui/text";
+} from "@mesthibot/ui/features/transfer/CopyAgentsDialog";
+import type { TransferUploadState } from "@mesthibot/ui/features/transfer/InstanceTransferView";
+import { currentText } from "@mesthibot/ui/text";
 import { createEffect, createStore, onCleanup, untrack } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 
-export type ServerCopyCalls = Pick<OpenBotDesktopApi["instanceTransfer"], "summary" | "copy"> &
-  Partial<Pick<OpenBotDesktopApi["instanceTransfer"], "onUploadProgress">>;
+export type ServerCopyCalls = Pick<MesthiBotDesktopApi["instanceTransfer"], "summary" | "copy"> &
+  Partial<Pick<MesthiBotDesktopApi["instanceTransfer"], "onUploadProgress">>;
 
 interface ServerCopyState {
   fromId: string;

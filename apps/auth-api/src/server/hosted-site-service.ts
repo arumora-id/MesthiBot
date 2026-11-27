@@ -3,7 +3,7 @@ import {
   hostedSiteBlockKey,
   hostedSiteDeploymentPrefix,
   hostedSiteRouteKey,
-} from "@openbot/contracts/hosted-sites";
+} from "@mesthibot/contracts/hosted-sites";
 import { Effect, Result } from "effect";
 import { sha256 } from "./crypto";
 import {
@@ -648,7 +648,7 @@ export class HostedSiteService {
     function* (hostname: string, reason: string, details: string | null, sourceIp: string) {
       const { database } = yield* HostedSiteStorage;
 
-      if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.openbot\.site$/u.test(hostname)) {
+      if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.mesthibot\.site$/u.test(hostname)) {
         return yield* new HostedSiteInputError(400, "invalid_hostname", "The hosted site address is invalid.");
       }
       if (!["abuse", "malware", "phishing", "copyright", "other"].includes(reason)) {
@@ -1348,7 +1348,7 @@ export class HostedSiteService {
       for (let attempt = 0; attempt < 5; attempt += 1) {
         const words = slugWords(source);
         const descriptive = descriptiveSlug(words);
-        const hostname = `${descriptive}-${randomBase32(10)}.openbot.site`;
+        const hostname = `${descriptive}-${randomBase32(10)}.mesthibot.site`;
         const existing = yield* siteCall(() =>
           database
             .prepare("SELECT hostname FROM site_hostname_reservations WHERE hostname = ?")

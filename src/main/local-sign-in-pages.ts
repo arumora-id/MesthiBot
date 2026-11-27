@@ -1,6 +1,6 @@
-import { browserAddressPasteSupported } from "@openbot/contracts/agent-providers";
-import { type AgentProviderId, loopbackCallback, relayCallbackQuery } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import { browserAddressPasteSupported } from "@mesthibot/contracts/agent-providers";
+import { type AgentProviderId, loopbackCallback, relayCallbackQuery } from "@mesthibot/contracts/ipc";
+import { sourceText } from "@mesthibot/i18n/source";
 import { Effect, Schema } from "effect";
 import { replaySignInCallback } from "./sign-in-relay-host";
 

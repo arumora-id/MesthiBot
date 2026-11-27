@@ -1,9 +1,9 @@
-import type { AgentApproval, CreditsHold, CreditsHoldAction } from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import { Button, LabelTooltip, LabelTooltipTrigger, toast } from "@openbot/ui";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { CreditAmount } from "@openbot/ui/features/credits/CreditIcon";
-import { useText } from "@openbot/ui/text";
+import type { AgentApproval, CreditsHold, CreditsHoldAction } from "@mesthibot/contracts/ipc";
+import { classifyFailure } from "@mesthibot/telemetry";
+import { Button, LabelTooltip, LabelTooltipTrigger, toast } from "@mesthibot/ui";
+import { AgentAvatar } from "@mesthibot/ui/features/agents/AgentAvatar";
+import { CreditAmount } from "@mesthibot/ui/features/credits/CreditIcon";
+import { useText } from "@mesthibot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import type { AgentProfile } from "../../data";

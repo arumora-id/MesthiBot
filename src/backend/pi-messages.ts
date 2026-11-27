@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
-import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { isString } from "@openbot/contracts/runtime-values";
+import { attachmentMimeTypeForName } from "@mesthibot/contracts/attachment-files";
+import { INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
+import { isString } from "@mesthibot/contracts/runtime-values";
 import { Effect } from "effect";
 import { withoutTurnContext } from "./agent/developer-instructions";
 import { getArray, getString, isRecord, type ThreadItem } from "./protocol";

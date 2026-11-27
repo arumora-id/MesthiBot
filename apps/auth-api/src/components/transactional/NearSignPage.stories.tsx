@@ -1,4 +1,4 @@
-import { translateFor } from "@openbot/i18n";
+import { translateFor } from "@mesthibot/i18n";
 import type { JSX } from "@solidjs/web";
 import { createRootRoute, createRoute, createRouter, RouterContextProvider } from "@tanstack/solid-router";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
@@ -48,7 +48,7 @@ const CHECK_BACKUP: NearSignRequest = {
   summary: "",
   payload: {
     challenge: "story-challenge",
-    rpId: "nearintents.openbot.run",
+    rpId: "mesthibot-nearintents.mesthi.com",
     allowCredentials: [{ id: "story-credential", type: "public-key" }],
     userVerification: "required",
     timeout: 120_000,
@@ -83,7 +83,7 @@ export const CreatePasskeyCancelled: Story = {
 };
 
 export const PasskeyCreated: Story = {
-  args: { state: { step: "done", request: REGISTER, returnUrl: "openbot://near-signature?nonce=story" } },
+  args: { state: { step: "done", request: REGISTER, returnUrl: "mesthibot://near-signature?nonce=story" } },
 };
 
 export const CheckBackup: Story = {

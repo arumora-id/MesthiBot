@@ -1,6 +1,6 @@
-import { Button, buttonVariants, ChevronDown, Folder, X } from "@openbot/ui";
-import type { AgentProfile } from "@openbot/ui/data";
-import { useText } from "@openbot/ui/text";
+import { Button, buttonVariants, ChevronDown, Folder, X } from "@mesthibot/ui";
+import type { AgentProfile } from "@mesthibot/ui/data";
+import { useText } from "@mesthibot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { onSettled, Show } from "solid-js";
 import { createScrollFades } from "../../components/createScrollFades";

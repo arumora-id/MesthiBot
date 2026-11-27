@@ -1,6 +1,6 @@
-import { avatarHeadColor } from "@openbot/brand/bloub-avatar";
-import type { AvatarColor, ClientAgentSummary } from "@openbot/contracts/ipc";
-import type { AppFormat } from "@openbot/i18n";
+import { avatarHeadColor } from "@mesthibot/brand/bloub-avatar";
+import type { AvatarColor, ClientAgentSummary } from "@mesthibot/contracts/ipc";
+import type { AppFormat } from "@mesthibot/i18n";
 
 export function avatarAgent(agent: ClientAgentSummary, color: AvatarColor | undefined) {
   return { avatarSeed: agent.avatarSeed, avatarHue: agent.avatarHue, avatarColor: color ?? null, avatarUrl: null };

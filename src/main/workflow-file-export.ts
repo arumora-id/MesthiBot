@@ -6,8 +6,8 @@ import {
   type WorkflowFileSourceAsset,
   workflowFileHostExport,
   workflowFileNeeds,
-} from "@openbot/contracts/ipc";
-import { redactSecrets } from "@openbot/logging";
+} from "@mesthibot/contracts/ipc";
+import { redactSecrets } from "@mesthibot/logging";
 import { Effect } from "effect";
 
 interface WorkflowFileAttachment {

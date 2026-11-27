@@ -1,8 +1,8 @@
-import type { ConversationSnapshot } from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { SIDEBAR_FOLDERS_ROUTES } from "@openbot/contracts/team-protocol/sidebar-folders-v1";
-import { type SourceMessages, sourceText } from "@openbot/i18n/source";
-import { errorReference } from "@openbot/user-errors/reference";
+import type { ConversationSnapshot } from "@mesthibot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@mesthibot/contracts/team-api-routes";
+import { SIDEBAR_FOLDERS_ROUTES } from "@mesthibot/contracts/team-protocol/sidebar-folders-v1";
+import { type SourceMessages, sourceText } from "@mesthibot/i18n/source";
+import { errorReference } from "@mesthibot/user-errors/reference";
 import { Effect, Result, Schema } from "effect";
 import { runTeamEffect } from "./effect-boundary";
 

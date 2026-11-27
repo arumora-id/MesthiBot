@@ -1,4 +1,4 @@
-import { mobileBugReportFormUrl } from "@openbot/contracts/feedback";
+import { mobileBugReportFormUrl } from "@mesthibot/contracts/feedback";
 import { File, Paths } from "expo-file-system";
 import { router } from "expo-router";
 import * as Sharing from "expo-sharing";
@@ -15,9 +15,9 @@ import { supportLog } from "@/features/support/model/support-log";
 import { clearSupportLog, phoneFeedback, supportLogFileText } from "@/features/support/model/support-log-capture";
 import { useText } from "@/shared/lib/text";
 
-const DISCORD_URL = "https://discord.openbot.run";
-const SUPPORT_X_HANDLE = "@OpenBot_";
-const SUPPORT_X_URL = "https://x.com/OpenBot_";
+const DISCORD_URL = "https://mesthibot-discord.mesthi.com";
+const SUPPORT_X_HANDLE = "@MesthiBot_";
+const SUPPORT_X_URL = "https://x.com/MesthiBot_";
 
 export function SupportSettingsScreen() {
   const { t } = useText();
@@ -38,7 +38,7 @@ export function SupportSettingsScreen() {
       return;
     }
     setSaving(true);
-    const file = new File(Paths.cache, `openbot-support-log-${new Date().toISOString().replace(/[:.]/gu, "-")}.txt`);
+    const file = new File(Paths.cache, `mesthibot-support-log-${new Date().toISOString().replace(/[:.]/gu, "-")}.txt`);
     try {
       file.writeSync(supportLogFileText());
       await Sharing.shareAsync(file.uri, {

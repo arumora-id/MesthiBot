@@ -1,15 +1,15 @@
-import type { SettingLinkId } from "@openbot/contracts/ipc";
-import type { AgentMessage } from "@openbot/ui/data";
+import type { SettingLinkId } from "@mesthibot/contracts/ipc";
+import type { AgentMessage } from "@mesthibot/ui/data";
 import {
   AGENT_SETTING_LINK_ROWS,
   AGENT_SETTINGS_PAGE_TITLE,
   type AgentSettingLinkId,
   isAgentSettingLinkId,
-} from "@openbot/ui/features/conversation/agent-setting-links";
-import { SettingLinkCard } from "@openbot/ui/features/conversation/SettingLinkCard";
-import { CreditIcon } from "@openbot/ui/features/credits/CreditIcon";
-import { CreditsExplainerDialog } from "@openbot/ui/features/credits/CreditsExplainerDialog";
-import { useText } from "@openbot/ui/text";
+} from "@mesthibot/ui/features/conversation/agent-setting-links";
+import { SettingLinkCard } from "@mesthibot/ui/features/conversation/SettingLinkCard";
+import { CreditIcon } from "@mesthibot/ui/features/credits/CreditIcon";
+import { CreditsExplainerDialog } from "@mesthibot/ui/features/credits/CreditsExplainerDialog";
+import { useText } from "@mesthibot/ui/text";
 import { createSignal, Show } from "solid-js";
 import { usePlatform } from "../../platform";
 import { openCreditPrices } from "../servers/credit-prices";

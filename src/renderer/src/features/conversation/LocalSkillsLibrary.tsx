@@ -1,8 +1,8 @@
-import type { InstalledSkill, MarketplaceSkillDetail } from "@openbot/contracts/ipc";
-import { Button, ErrorReference, Switch } from "@openbot/ui";
-import { SkillGlyph } from "@openbot/ui/features/conversation/SkillGlyph";
-import { useText } from "@openbot/ui/text";
-import { errorReference } from "@openbot/user-errors";
+import type { InstalledSkill, MarketplaceSkillDetail } from "@mesthibot/contracts/ipc";
+import { Button, ErrorReference, Switch } from "@mesthibot/ui";
+import { SkillGlyph } from "@mesthibot/ui/features/conversation/SkillGlyph";
+import { useText } from "@mesthibot/ui/text";
+import { errorReference } from "@mesthibot/user-errors";
 import { createEffect, createSignal, createStore, For, onSettled, Show } from "solid-js";
 import { SkillPreview } from "../../components/SkillPreview";
 import { skillsPort } from "../../skills-port";

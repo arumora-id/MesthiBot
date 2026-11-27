@@ -1,6 +1,6 @@
-import type { BrowserPreview } from "@openbot/contracts/ipc";
-import { Monitor, Skeleton } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { BrowserPreview } from "@mesthibot/contracts/ipc";
+import { Monitor, Skeleton } from "@mesthibot/ui";
+import { useText } from "@mesthibot/ui/text";
 import { Show } from "solid-js";
 
 export function BrowserTakeoverPreview(props: {

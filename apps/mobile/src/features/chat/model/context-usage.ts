@@ -1,5 +1,5 @@
-import { AGENT_CONTEXT_CATEGORIES, type AgentContextCategory, type AgentContextState } from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import { AGENT_CONTEXT_CATEGORIES, type AgentContextCategory, type AgentContextState } from "@mesthibot/contracts/ipc";
+import type { MobileTextKey } from "@mesthibot/i18n/mobile";
 
 export interface ContextUsageView {
   usedTokens: number;

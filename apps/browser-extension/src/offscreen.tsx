@@ -1,7 +1,7 @@
-import type { XReplyPayload } from "@openbot/contracts/browser-extension-x";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { formatLocale, loadLocale, resolveLocale } from "@openbot/i18n";
-import { currentText, TextProvider } from "@openbot/ui/text";
+import type { XReplyPayload } from "@mesthibot/contracts/browser-extension-x";
+import { isDynamicRecord } from "@mesthibot/contracts/runtime-values";
+import { formatLocale, loadLocale, resolveLocale } from "@mesthibot/i18n";
+import { currentText, TextProvider } from "@mesthibot/ui/text";
 import { render } from "@solidjs/web";
 import { type ClientBrowserLink, createClientBrowserLink } from "./client-browser-link";
 import { BROWSER_HOLD_MESSAGE } from "./client-browser-messages";

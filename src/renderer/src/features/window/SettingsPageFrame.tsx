@@ -1,8 +1,8 @@
-import type { CentralAuthUser, ServerSummary } from "@openbot/contracts/ipc";
-import { Button, ChevronRight, Input, Search, UserAvatar, UserRound, X } from "@openbot/ui";
-import { ServerMark } from "@openbot/ui/features/servers/ServerRail";
-import type { SettingsPagePlacement } from "@openbot/ui/features/settings/SettingsDialogShell";
-import { useText } from "@openbot/ui/text";
+import type { CentralAuthUser, ServerSummary } from "@mesthibot/contracts/ipc";
+import { Button, ChevronRight, Input, Search, UserAvatar, UserRound, X } from "@mesthibot/ui";
+import { ServerMark } from "@mesthibot/ui/features/servers/ServerRail";
+import type { SettingsPagePlacement } from "@mesthibot/ui/features/settings/SettingsDialogShell";
+import { useText } from "@mesthibot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { flush, onSettled, Show } from "solid-js";
 

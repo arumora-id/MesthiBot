@@ -1,5 +1,5 @@
-import { canPreviewAttachment } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import { canPreviewAttachment } from "@mesthibot/contracts/ipc";
+import type { AppTextKey } from "@mesthibot/i18n";
 import {
   Badge,
   Button,
@@ -23,9 +23,9 @@ import {
   Skeleton,
   Trash2,
   TriangleAlert,
-} from "@openbot/ui";
-import type { AgentProfile } from "@openbot/ui/data";
-import { useText } from "@openbot/ui/text";
+} from "@mesthibot/ui";
+import type { AgentProfile } from "@mesthibot/ui/data";
+import { useText } from "@mesthibot/ui/text";
 import { Dynamic, type JSX } from "@solidjs/web";
 import { createMemo, createSignal, createStore, For, Show } from "solid-js";
 import { fileBadge } from "../conversation/AttachmentCards";

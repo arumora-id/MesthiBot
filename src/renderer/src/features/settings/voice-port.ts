@@ -1,9 +1,9 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { MesthiBotDesktopApi } from "@mesthibot/contracts/ipc";
 
 export interface VoicePort {
-  voice: OpenBotDesktopApi["voice"];
+  voice: MesthiBotDesktopApi["voice"];
 }
 
 export function voicePort(): VoicePort {
-  return window.openbot;
+  return window.mesthibot;
 }

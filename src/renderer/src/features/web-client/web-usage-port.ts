@@ -1,6 +1,6 @@
-import type { ServerSummary } from "@openbot/contracts/ipc";
-import { readHostAnalytics, runTeamEffect } from "@openbot/team-client";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+import type { ServerSummary } from "@mesthibot/contracts/ipc";
+import { readHostAnalytics, runTeamEffect } from "@mesthibot/team-client";
+import type { TeamApiRequest } from "@mesthibot/team-client/team-api-requests";
 import { Effect } from "effect";
 import { type Accessor, createEffect, untrack } from "solid-js";
 import type { UsagePort } from "../usage/usage-port";

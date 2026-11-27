@@ -34,17 +34,17 @@ import type {
   TeamPresenceSnapshot,
   TeamSessionSummary,
   UpdateStatus,
-} from "@openbot/contracts/ipc";
+} from "@mesthibot/contracts/ipc";
 import {
   CONVERSATION_PLAN_ITEM_TYPE,
   conversationPlanText,
   isAgentStatus,
   isForeignProviderId,
   isKnownAgentProvider,
-} from "@openbot/contracts/ipc";
-import type { AgentProfile } from "@openbot/ui/data";
-import type { AgentRuntimeSettings } from "@openbot/ui/features/conversation/AgentSettingsPanel";
-import type { MarketplacePluginDetail } from "@openbot/ui/features/settings/marketplace-plugins";
+} from "@mesthibot/contracts/ipc";
+import type { AgentProfile } from "@mesthibot/ui/data";
+import type { AgentRuntimeSettings } from "@mesthibot/ui/features/conversation/AgentSettingsPanel";
+import type { MarketplacePluginDetail } from "@mesthibot/ui/features/settings/marketplace-plugins";
 import type { McpServerConfig } from "../features/servers/mcp-servers";
 
 const STORY_NOW = "2026-08-19T10:00:00.000Z";
@@ -61,7 +61,7 @@ export const STORY_AGENT_SUMMARIES: ClientAgentSummary[] = [
     reasoningEffort: "medium",
     access: "full",
     threadId: "thread-chief",
-    workspacePath: "/mock/OpenBot/Agents/chief",
+    workspacePath: "/mock/MesthiBot/Agents/chief",
     preview: "I pulled together the latest project notes and next steps.",
     updatedAt: STORY_NOW,
     avatarSeed: "chief",
@@ -79,7 +79,7 @@ export const STORY_AGENT_SUMMARIES: ClientAgentSummary[] = [
     reasoningEffort: "high",
     access: "full",
     threadId: "thread-research",
-    workspacePath: "/mock/OpenBot/Agents/research",
+    workspacePath: "/mock/MesthiBot/Agents/research",
     preview: "Three useful sources are ready for your review.",
     updatedAt: "2026-08-18T16:32:00.000Z",
     avatarSeed: "research",
@@ -97,7 +97,7 @@ export const STORY_AGENT_SUMMARIES: ClientAgentSummary[] = [
     reasoningEffort: "medium",
     access: "workspace",
     threadId: "thread-sales",
-    workspacePath: "/mock/OpenBot/Agents/sales",
+    workspacePath: "/mock/MesthiBot/Agents/sales",
     preview: "The follow-up draft is ready to send.",
     updatedAt: "2026-08-17T09:20:00.000Z",
     avatarSeed: "sales-outbound",
@@ -407,7 +407,7 @@ export const STORY_CONVERSATION_MESSAGES: ConversationMessage[] = [
     id: "message-agent-1",
     author: "assistant",
     source: "assistant",
-    text: "Absolutely. I’ll structure the plan around the launch milestones and ask @Research to verify the supporting sources.\n\nThe first draft is ready here: https://openbot.run/docs",
+    text: "Absolutely. I’ll structure the plan around the launch milestones and ask @Research to verify the supporting sources.\n\nThe first draft is ready here: https://mesthibot.mesthi.com/docs",
     createdAt: "2026-08-19T09:43:00.000Z",
     status: "completed",
     attachments: STORY_ATTACHMENTS,
@@ -642,7 +642,7 @@ export const STORY_SERVERS: [ServerSummary, ...ServerSummary[]] = [
   },
   {
     id: "team",
-    name: "OpenBot team",
+    name: "MesthiBot team",
     logoUrl: null,
     notificationsMuted: false,
     notificationsMutedUntil: null,
@@ -676,8 +676,8 @@ export const STORY_SERVERS: [ServerSummary, ...ServerSummary[]] = [
 export const STORY_BROWSER_TABS: BrowserTab[] = [
   {
     id: "browser-tab-docs",
-    title: "OpenBot documentation",
-    url: "https://openbot.run/docs",
+    title: "MesthiBot documentation",
+    url: "https://mesthibot.mesthi.com/docs",
     loading: false,
     ownerThreadId: "thread-chief",
     ownerAgentId: "chief",
@@ -712,7 +712,7 @@ export const STORY_HOST_STATUS: HostStatus = {
   configured: true,
   enabledOnLaunch: true,
   serverId: "team",
-  serverName: "OpenBot team",
+  serverName: "MesthiBot team",
   logoUrl: null,
   appearance: null,
   apiUrl: "https://team.example.com",
@@ -880,7 +880,7 @@ export const STORY_UPDATE_STATUS: UpdateStatus = {
 };
 
 export const STORY_APP_INFO = {
-  name: "OpenBot",
+  name: "MesthiBot",
   version: "0.1.11",
   platform: "darwin" as const,
   variant: "production" as const,
@@ -899,7 +899,7 @@ export const STORY_MARKETPLACE_SKILLS: MarketplaceSkillSummary[] = [
     name: "Release notes",
     description: "Turns a range of commits into a changelog a reader outside the team can follow.",
     category: "documents",
-    creatorName: "OpenBot",
+    creatorName: "MesthiBot",
     version: 4,
     installs: 1_284,
     featured: true,
@@ -955,7 +955,7 @@ export const STORY_MARKETPLACE_SKILLS: MarketplaceSkillSummary[] = [
     name: "Source check",
     description: "Follows every citation in a draft and flags the ones that do not say what is claimed.",
     category: "research",
-    creatorName: "OpenBot",
+    creatorName: "MesthiBot",
     version: 3,
     installs: 209,
     featured: false,
@@ -1019,10 +1019,10 @@ export const STORY_MARKETPLACE_SKILL_DETAILS: Record<string, MarketplaceSkillDet
 export const STORY_INSTALLED_SKILLS: Record<string, InstalledSkill[]> = {
   chief: [
     {
-      skillId: "openbot-skill-creator",
-      slug: "openbot-skill-creator",
-      name: "openbot-skill-creator",
-      description: "Create or revise a reusable local OpenBot skill.",
+      skillId: "mesthibot-skill-creator",
+      slug: "mesthibot-skill-creator",
+      name: "mesthibot-skill-creator",
+      description: "Create or revise a reusable local MesthiBot skill.",
       installedVersion: 1,
       availableVersion: 1,
       state: "installed",
@@ -1030,9 +1030,9 @@ export const STORY_INSTALLED_SKILLS: Record<string, InstalledSkill[]> = {
       origin: "managed",
     },
     {
-      skillId: "openbot-site-hosting",
-      slug: "openbot-site-hosting",
-      name: "openbot-site-hosting",
+      skillId: "mesthibot-site-hosting",
+      slug: "mesthibot-site-hosting",
+      name: "mesthibot-site-hosting",
       installedVersion: 1,
       availableVersion: 1,
       state: "installed",
@@ -1093,7 +1093,7 @@ export const STORY_MCP_SERVERS: McpServerConfig[] = [
     transport: "stdio",
     enabled: true,
     command: "openai-dev-mcp",
-    args: ["serve-sqlite", "--database", "./openbot.db"],
+    args: ["serve-sqlite", "--database", "./mesthibot.db"],
     env: [{ key: "SQLITE_READONLY", value: "1" }],
     envPassthrough: ["HOME"],
     workingDirectory: "~/code",
@@ -1199,7 +1199,7 @@ export const STORY_MARKETPLACE_AGENTS: MarketplaceAgentSummary[] = [
     name: "Release Manager",
     title: "Ships the release",
     description: "Cuts the tag, writes the notes, and watches the rollout until it is green.",
-    creatorName: "OpenBot",
+    creatorName: "MesthiBot",
     version: 6,
     installs: 731,
     featured: true,
@@ -1397,7 +1397,7 @@ export const STORY_MARKETPLACE_AGENTS: MarketplaceAgentSummary[] = [
     name: "Contract Reader",
     title: "Finds the clause that matters",
     description: "Reads a long agreement and reports the dates, the duties, and the ways out.",
-    creatorName: "OpenBot",
+    creatorName: "MesthiBot",
     version: 3,
     installs: 245,
     featured: false,
@@ -1632,7 +1632,7 @@ const STORY_MARKETPLACE_PLUGIN_AAVE: MarketplacePluginDetail = {
   installs: 2_410,
   featured: true,
   updatedAt: "2026-09-02T11:30:00.000Z",
-  shareUrl: "https://openbot.run/plugins/aave",
+  shareUrl: "https://mesthibot.mesthi.com/plugins/aave",
   prompts: [
     { id: "prompt-stablecoin-yield", text: "Where can I earn the most on stablecoins across Aave right now?" },
     { id: "prompt-usdc-rates", text: "Which pays more for USDC right now, Aave V3 or V4 on Ethereum?" },
@@ -1711,7 +1711,7 @@ export const STORY_MARKETPLACE_PLUGINS: MarketplacePluginDetail[] = [
     installs: 5_180,
     featured: true,
     updatedAt: "2026-08-28T09:10:00.000Z",
-    shareUrl: "https://openbot.run/plugins/linear",
+    shareUrl: "https://mesthibot.mesthi.com/plugins/linear",
     prompts: [
       { id: "prompt-linear-cycle", text: "What is still open in the current cycle, and who is it on?" },
       { id: "prompt-linear-file", text: "File a bug for the crash I just described, on the Desktop team." },
@@ -1784,7 +1784,7 @@ export const STORY_MARKETPLACE_PLUGINS: MarketplacePluginDetail[] = [
     installs: 3_060,
     featured: false,
     updatedAt: "2026-09-08T16:45:00.000Z",
-    shareUrl: "https://openbot.run/plugins/figma",
+    shareUrl: "https://mesthibot.mesthi.com/plugins/figma",
     prompts: [
       { id: "prompt-figma-frames", text: "What frames are on the Settings page of this file?" },
       { id: "prompt-figma-tokens", text: "Which colour variables does the button component bind to?" },
@@ -1849,7 +1849,7 @@ export const STORY_MARKETPLACE_PLUGINS: MarketplacePluginDetail[] = [
     installs: 1_420,
     featured: false,
     updatedAt: "2026-09-30T10:20:00.000Z",
-    shareUrl: "https://openbot.run/plugins/resend",
+    shareUrl: "https://mesthibot.mesthi.com/plugins/resend",
     prompts: [
       { id: "prompt-resend-send", text: "Send the launch announcement draft to the beta list." },
       { id: "prompt-resend-status", text: "Did the invoice email reach the customer?" },
@@ -1907,7 +1907,7 @@ export const STORY_MARKETPLACE_PLUGINS: MarketplacePluginDetail[] = [
     installs: 4_270,
     featured: false,
     updatedAt: "2026-10-02T13:05:00.000Z",
-    shareUrl: "https://openbot.run/plugins/notion",
+    shareUrl: "https://mesthibot.mesthi.com/plugins/notion",
     prompts: [
       { id: "prompt-notion-spec", text: "Find the current launch spec and summarize the open questions." },
       { id: "prompt-notion-notes", text: "Turn these bullets into a structured meeting note in my team space." },
@@ -1948,7 +1948,7 @@ export const STORY_MARKETPLACE_PLUGINS: MarketplacePluginDetail[] = [
     installs: 640,
     featured: false,
     updatedAt: "2026-07-19T08:00:00.000Z",
-    shareUrl: "https://openbot.run/plugins/changelog-writer",
+    shareUrl: "https://mesthibot.mesthi.com/plugins/changelog-writer",
     prompts: [{ id: "prompt-changelog", text: "Write the release notes for everything merged since the last tag." }],
     apps: [],
     skills: [
@@ -2011,8 +2011,8 @@ export const STORY_AGENT_SUBMISSIONS: AgentSubmission[] = [
 export const STORY_HOSTED_SITES: HostedSiteSummary[] = [
   {
     id: "site-launch-notes",
-    hostname: "launch-notes.openbot.site",
-    url: "https://launch-notes.openbot.site",
+    hostname: "launch-notes.mesthibot.site",
+    url: "https://launch-notes.mesthibot.site",
     title: "Launch notes",
     description: "The public changelog for the 0.2 release.",
     framework: "astro",
@@ -2025,8 +2025,8 @@ export const STORY_HOSTED_SITES: HostedSiteSummary[] = [
   },
   {
     id: "site-design-review",
-    hostname: "design-review.openbot.site",
-    url: "https://design-review.openbot.site",
+    hostname: "design-review.mesthibot.site",
+    url: "https://design-review.mesthibot.site",
     title: "Design review",
     description: "A one-page mockup shared with the design studio.",
     framework: "vanilla",

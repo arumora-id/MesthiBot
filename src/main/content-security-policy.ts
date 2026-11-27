@@ -1,4 +1,4 @@
-import { isMobileConnectDevelopmentHost } from "@openbot/contracts/mobile-connect";
+import { isMobileConnectDevelopmentHost } from "@mesthibot/contracts/mobile-connect";
 
 export function buildContentSecurityPolicy(
   packaged: boolean,
@@ -15,12 +15,12 @@ export function buildContentSecurityPolicy(
     "default-src 'self'",
     "script-src 'self'",
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' data: openbot-attachment: openbot-remote-attachment: openbot-avatar: openbot-remote-avatar: openbot-server-logo: openbot-remote-server-logo: https:${developmentImageSources}`,
+    `img-src 'self' data: mesthibot-attachment: mesthibot-remote-attachment: mesthibot-avatar: mesthibot-remote-avatar: mesthibot-server-logo: mesthibot-remote-server-logo: https:${developmentImageSources}`,
     "font-src 'self' data:",
-    "media-src 'self' blob: openbot-attachment: openbot-remote-attachment:",
-    `connect-src 'self' openbot-attachment: openbot-remote-attachment: https://analytics.openbot.run ws://127.0.0.1:* wss://*.openbot.run${selfHostedSignalSource}${developmentSources}`,
+    "media-src 'self' blob: mesthibot-attachment: mesthibot-remote-attachment:",
+    `connect-src 'self' mesthibot-attachment: mesthibot-remote-attachment: https://mesthibot-analytics.mesthi.com ws://127.0.0.1:* wss://*.mesthi.com${selfHostedSignalSource}${developmentSources}`,
     "object-src 'none'",
-    "frame-src 'self' openbot-attachment: openbot-remote-attachment: openbot-visual: openbot-remote-visual: https://*.openbot.run http://127.0.0.1:* http://localhost:*",
+    "frame-src 'self' mesthibot-attachment: mesthibot-remote-attachment: mesthibot-visual: mesthibot-remote-visual: https://*.mesthi.com http://127.0.0.1:* http://localhost:*",
     "base-uri 'none'",
   ].join("; ");
 }
@@ -30,10 +30,10 @@ export function readSelfHostedSignalOrigin(
   signalUrl: string | undefined,
 ): string | null {
   if (!signalUrl) return null;
-  if (!authApiUrl) throw new Error("OPENBOT_REMOTE_SIGNAL_URL needs OPENBOT_AUTH_API_URL.");
+  if (!authApiUrl) throw new Error("MESTHIBOT_REMOTE_SIGNAL_URL needs MESTHIBOT_AUTH_API_URL.");
   const url = new URL(signalUrl);
   if (url.protocol !== "wss:" || url.username !== "" || url.password !== "") {
-    throw new Error("OPENBOT_REMOTE_SIGNAL_URL must be a wss: URL without credentials.");
+    throw new Error("MESTHIBOT_REMOTE_SIGNAL_URL must be a wss: URL without credentials.");
   }
   return url.origin;
 }

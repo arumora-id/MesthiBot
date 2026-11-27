@@ -1,16 +1,16 @@
-import { type CustomServerPlan, optionalCustomServerPayment } from "@openbot/contracts/custom-server-plans";
-import { type HostKeyHandover, optionalHostKeyHandovers } from "@openbot/contracts/host-key-handover";
+import { type CustomServerPlan, optionalCustomServerPayment } from "@mesthibot/contracts/custom-server-plans";
+import { type HostKeyHandover, optionalHostKeyHandovers } from "@mesthibot/contracts/host-key-handover";
 import {
   createInviteUrl,
   type InviteLinkOptions,
   inviteUseCount,
   isPermanentInvite,
-  OPENBOT_CONTROL_PLANE_ORIGIN,
-  OPENBOT_INVITE_ORIGIN,
+  MESTHIBOT_CONTROL_PLANE_ORIGIN,
+  MESTHIBOT_INVITE_ORIGIN,
   parseInviteUrl,
   selfHostedApiOrigin,
-} from "@openbot/contracts/invite-links";
-import type { MobileConnectHostBinding } from "@openbot/contracts/mobile-connect";
+} from "@mesthibot/contracts/invite-links";
+import type { MobileConnectHostBinding } from "@mesthibot/contracts/mobile-connect";
 import {
   type AcceptedOwnerTransfer,
   decodeAcceptedOwnerTransfer,
@@ -18,15 +18,15 @@ import {
   decodeOwnerTransfer,
   decodePendingOwnerTransfer,
   type OwnerTransfer,
-} from "@openbot/contracts/owner-transfer";
-import { decodeRemoteSession, decodeRemoteSessionTicket } from "@openbot/contracts/remote-control-plane";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+} from "@mesthibot/contracts/owner-transfer";
+import { decodeRemoteSession, decodeRemoteSessionTicket } from "@mesthibot/contracts/remote-control-plane";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@mesthibot/contracts/runtime-values";
 import {
   optionalServerAppearanceField,
   type ServerAppearance,
-} from "@openbot/contracts/team-protocol/host-appearance-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { referenceFrom, safeReference } from "@openbot/user-errors/reference";
+} from "@mesthibot/contracts/team-protocol/host-appearance-v1";
+import { sourceText } from "@mesthibot/i18n/source";
+import { referenceFrom, safeReference } from "@mesthibot/user-errors/reference";
 import { Deferred, Effect, Schema, Semaphore } from "effect";
 import { runTeamEffect } from "./effect-boundary";
 import {
@@ -483,8 +483,8 @@ export class RemoteTeamDirectoryClient {
 
   #inviteApiUrl(): string {
     const url = new URL(this.#apiUrl);
-    return this.#authentication.kind === "browser" && url.origin === OPENBOT_INVITE_ORIGIN
-      ? new URL(OPENBOT_CONTROL_PLANE_ORIGIN).toString()
+    return this.#authentication.kind === "browser" && url.origin === MESTHIBOT_INVITE_ORIGIN
+      ? new URL(MESTHIBOT_CONTROL_PLANE_ORIGIN).toString()
       : url.toString();
   }
 
@@ -501,8 +501,8 @@ export class RemoteTeamDirectoryClient {
       const origin = new URL(this.#apiUrl).origin;
       const publicWebsiteInvite =
         this.#authentication.kind === "browser" &&
-        origin === "https://openbot.run" &&
-        inviteOrigin === "https://api.openbot.run";
+        origin === "https://mesthibot.mesthi.com" &&
+        inviteOrigin === "https://mesthibot-api.mesthi.com";
       if (inviteOrigin !== origin && !publicWebsiteInvite) {
         return yield* directoryFailure(sourceText("error.remote.inviteOtherService"));
       }
@@ -633,7 +633,7 @@ export class RemoteTeamDirectoryClient {
                     ? { Authorization: `Bearer ${this.#authentication.token}` }
                     : {}),
                   ...(browser
-                    ? { "X-OpenBot-Browser": "1", "Content-Type": "application/json" }
+                    ? { "X-MesthiBot-Browser": "1", "Content-Type": "application/json" }
                     : options.body
                       ? { "Content-Type": "application/json" }
                       : {}),

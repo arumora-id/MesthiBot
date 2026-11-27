@@ -1,0 +1,6 @@
+[Unit]
+Description=Rotate the container logs of the MesthiBot instances
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/logrotate --state /var/lib/logrotate/mesthibot-docker.status /etc/mesthibot-docker/logrotate.conf

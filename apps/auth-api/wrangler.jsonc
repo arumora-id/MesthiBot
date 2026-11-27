@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "openbot-auth-api",
+  "name": "mesthibot-auth-api",
   "compatibility_date": "2026-08-18",
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/worker-entry.ts",
@@ -19,19 +19,19 @@
   },
   "routes": [
     {
-      "pattern": "openbot.run/*",
+      "pattern": "mesthibot.mesthi.com/*",
       "zone_id": "bac5e044ba951c390229f0e93673ebd3"
     },
     {
-      "pattern": "www.openbot.run/*",
+      "pattern": "mesthibot-www.mesthi.com/*",
       "zone_id": "bac5e044ba951c390229f0e93673ebd3"
     },
     {
-      "pattern": "api.openbot.run",
+      "pattern": "mesthibot-api.mesthi.com",
       "custom_domain": true
     },
     {
-      "pattern": "nearintents.openbot.run",
+      "pattern": "mesthibot-nearintents.mesthi.com",
       "custom_domain": true
     }
   ],
@@ -50,18 +50,18 @@
     "BROWSER_EXTENSION_IDS": "eggdpikcggoicfcfdpdihfkinajchpfj",
     "EMAIL_SMTP_HOST": "mail.privateemail.com",
     "EMAIL_SMTP_PORT": "465",
-    "EMAIL_SMTP_USERNAME": "no_reply@openbot.run",
-    "EMAIL_FROM": "no_reply@openbot.run",
-    "EMAIL_REPLY_TO": "hello@openbot.run",
-    "EMAIL_LICENSE_REPLY_TO": "licenses@openbot.run",
+    "EMAIL_SMTP_USERNAME": "no_reply@mesthibot.mesthi.com",
+    "EMAIL_FROM": "no_reply@mesthibot.mesthi.com",
+    "EMAIL_REPLY_TO": "hello@mesthibot.mesthi.com",
+    "EMAIL_LICENSE_REPLY_TO": "licenses@mesthibot.mesthi.com",
     "EMAIL_LICENSE_FROM": "",
-    "REMOTE_TICKET_KEY_ID": "openbot-remote-1",
-    "REMOTE_SIGNAL_URL": "wss://signal.openbot.run/v1/signal",
-    "REMOTE_SIGNAL_HOMES": "a=wss://signal1.openbot.run/v1/signal,b=wss://signal2.openbot.run/v1/signal,us=wss://signal-us.openbot.run/v1/signal,au=wss://signal-au.openbot.run/v1/signal,sg=wss://signal-sg.openbot.run/v1/signal",
+    "REMOTE_TICKET_KEY_ID": "mesthibot-remote-1",
+    "REMOTE_SIGNAL_URL": "wss://mesthibot-signal.mesthi.com/v1/signal",
+    "REMOTE_SIGNAL_HOMES": "a=wss://mesthibot-signal.mesthi.com/v1/signal,b=wss://mesthibot-signal.mesthi.com/v1/signal,us=wss://mesthibot-signal.mesthi.com/v1/signal,au=wss://mesthibot-signal.mesthi.com/v1/signal,sg=wss://mesthibot-signal.mesthi.com/v1/signal",
     "REMOTE_SIGNAL_HOME_LOCATIONS": "a=60.17:24.94,b=60.17:24.94,us=37.34:-121.89,au=-33.87:151.21,sg=1.35:103.82",
     "REMOTE_SIGNAL_HOME_COUNTRIES": "CN=us",
-    "REMOTE_AUTH_WEBHOOK_URL": "https://signal.openbot.run/internal/auth-events",
-    "REMOTE_AUTH_WEBHOOK_URLS": "https://signal1.openbot.run/internal/auth-events,https://signal2.openbot.run/internal/auth-events,https://signal-us.openbot.run/internal/auth-events,https://signal-au.openbot.run/internal/auth-events,https://signal-sg.openbot.run/internal/auth-events",
+    "REMOTE_AUTH_WEBHOOK_URL": "https://mesthibot-signal.mesthi.com/internal/auth-events",
+    "REMOTE_AUTH_WEBHOOK_URLS": "https://mesthibot-signal.mesthi.com/internal/auth-events,https://mesthibot-signal.mesthi.com/internal/auth-events,https://mesthibot-signal.mesthi.com/internal/auth-events,https://mesthibot-signal.mesthi.com/internal/auth-events,https://mesthibot-signal.mesthi.com/internal/auth-events",
     "SIGNAL_ENTRY_ZONE_ID": "bac5e044ba951c390229f0e93673ebd3",
     "HOSTED_SERVERS_ENABLED": "true",
     "HOSTED_SERVERS_ALLOWED_USER_IDS": "*",
@@ -70,28 +70,28 @@
     "GITHUB_APP_CLIENT_ID": "Iv23lik5pzHz70cb0RUL",
     "FEEDBACK_WITHDRAWN_REPOSITORY": "",
     "APNS_TEAM_ID": "8A47NKRZSJ",
-    "APNS_TOPIC": "run.openbot.mobile"
+    "APNS_TOPIC": "com.mesthi.mesthibot.mobile"
   },
   "services": [
     {
       "binding": "EMAIL_RELAY",
-      "service": "openbot-email-relay"
+      "service": "mesthibot-email-relay"
     },
     {
       "binding": "MEDIA_GATEWAY",
-      "service": "openbot-media-gateway"
+      "service": "mesthibot-media-gateway"
     }
   ],
   "send_email": [
     {
       "name": "EMAIL_FALLBACK",
-      "allowed_sender_addresses": ["no_reply@openbot.run"]
+      "allowed_sender_addresses": ["no_reply@mesthibot.mesthi.com"]
     }
   ],
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "openbot-auth",
+      "database_name": "mesthibot-auth",
       "database_id": "0cf7e5c1-63ad-4089-810a-e9eb67dd863d",
       "migrations_dir": "migrations"
     }
@@ -99,18 +99,18 @@
   "r2_buckets": [
     {
       "binding": "AVATARS",
-      "bucket_name": "openbot-avatars",
-      "preview_bucket_name": "openbot-avatars-test"
+      "bucket_name": "mesthibot-avatars",
+      "preview_bucket_name": "mesthibot-avatars-test"
     },
     {
       "binding": "SKILLS",
-      "bucket_name": "openbot-skills",
-      "preview_bucket_name": "openbot-skills-test"
+      "bucket_name": "mesthibot-skills",
+      "preview_bucket_name": "mesthibot-skills-test"
     },
     {
       "binding": "SITES",
-      "bucket_name": "openbot-sites",
-      "preview_bucket_name": "openbot-sites-test"
+      "bucket_name": "mesthibot-sites",
+      "preview_bucket_name": "mesthibot-sites-test"
     }
   ],
   "ratelimits": [
@@ -152,7 +152,7 @@
   ],
   "env": {
     "preview": {
-      "name": "openbot-landing-preview",
+      "name": "mesthibot-landing-preview",
       "workers_dev": true,
       "preview_urls": true,
       "routes": [],
@@ -166,14 +166,14 @@
         "AUTH_EXPOSE_DEVELOPMENT_CODE": "false",
         "EMAIL_SMTP_HOST": "mail.privateemail.com",
         "EMAIL_SMTP_PORT": "465",
-        "EMAIL_SMTP_USERNAME": "no_reply@openbot.run",
-        "EMAIL_FROM": "no_reply@openbot.run",
-        "EMAIL_REPLY_TO": "hello@openbot.run",
-        "EMAIL_LICENSE_REPLY_TO": "licenses@openbot.run",
+        "EMAIL_SMTP_USERNAME": "no_reply@mesthibot.mesthi.com",
+        "EMAIL_FROM": "no_reply@mesthibot.mesthi.com",
+        "EMAIL_REPLY_TO": "hello@mesthibot.mesthi.com",
+        "EMAIL_LICENSE_REPLY_TO": "licenses@mesthibot.mesthi.com",
         "EMAIL_LICENSE_FROM": "",
         "SITE_PUBLISH_ENABLED": "false",
         "SITE_COOKIE_ISOLATION_READY": "false",
-        "REMOTE_TICKET_KEY_ID": "openbot-remote-1",
+        "REMOTE_TICKET_KEY_ID": "mesthibot-remote-1",
         "REMOTE_SIGNAL_URL": "ws://127.0.0.1:8081/v1/signal",
         "REMOTE_SIGNAL_HOMES": "",
         "REMOTE_AUTH_WEBHOOK_URL": "http://127.0.0.1:8081/internal/auth-events",
@@ -183,7 +183,7 @@
       "d1_databases": [
         {
           "binding": "DB",
-          "database_name": "openbot-auth-test",
+          "database_name": "mesthibot-auth-test",
           "database_id": "38f1a836-6c70-44bb-bbf3-f0bbc5b766b3",
           "migrations_dir": "migrations"
         }
@@ -191,15 +191,15 @@
       "r2_buckets": [
         {
           "binding": "AVATARS",
-          "bucket_name": "openbot-avatars-test"
+          "bucket_name": "mesthibot-avatars-test"
         },
         {
           "binding": "SKILLS",
-          "bucket_name": "openbot-skills-test"
+          "bucket_name": "mesthibot-skills-test"
         },
         {
           "binding": "SITES",
-          "bucket_name": "openbot-sites-test"
+          "bucket_name": "mesthibot-sites-test"
         }
       ],
       "ratelimits": [
@@ -241,7 +241,7 @@
       ]
     },
     "test": {
-      "name": "openbot-auth-api-test",
+      "name": "mesthibot-auth-api-test",
       "workers_dev": true,
       "preview_urls": false,
       "routes": [],
@@ -262,28 +262,28 @@
         "AUTH_EXPOSE_DEVELOPMENT_CODE": "false",
         "EMAIL_SMTP_HOST": "mail.privateemail.com",
         "EMAIL_SMTP_PORT": "465",
-        "EMAIL_SMTP_USERNAME": "no_reply@openbot.run",
-        "EMAIL_FROM": "no_reply@openbot.run",
-        "EMAIL_REPLY_TO": "hello@openbot.run",
-        "EMAIL_LICENSE_REPLY_TO": "licenses@openbot.run",
+        "EMAIL_SMTP_USERNAME": "no_reply@mesthibot.mesthi.com",
+        "EMAIL_FROM": "no_reply@mesthibot.mesthi.com",
+        "EMAIL_REPLY_TO": "hello@mesthibot.mesthi.com",
+        "EMAIL_LICENSE_REPLY_TO": "licenses@mesthibot.mesthi.com",
         "EMAIL_LICENSE_FROM": "",
         "SITE_PUBLISH_ENABLED": "false",
         "SITE_COOKIE_ISOLATION_READY": "false",
-        "REMOTE_TICKET_KEY_ID": "openbot-remote-1",
-        "REMOTE_SIGNAL_URL": "wss://signal.openbot.run/v1/signal",
+        "REMOTE_TICKET_KEY_ID": "mesthibot-remote-1",
+        "REMOTE_SIGNAL_URL": "wss://mesthibot-signal.mesthi.com/v1/signal",
         "REMOTE_SIGNAL_HOMES": "",
-        "REMOTE_AUTH_WEBHOOK_URL": "https://signal.openbot.run/internal/auth-events",
+        "REMOTE_AUTH_WEBHOOK_URL": "https://mesthibot-signal.mesthi.com/internal/auth-events",
         "REMOTE_AUTH_WEBHOOK_URLS": "",
         "SIGNAL_ENTRY_ZONE_ID": "",
         "HOSTED_SERVERS_ENABLED": "true",
         "GITHUB_APP_CLIENT_ID": "Iv23lik5pzHz70cb0RUL",
         "APNS_TEAM_ID": "8A47NKRZSJ",
-        "APNS_TOPIC": "run.openbot.mobile"
+        "APNS_TOPIC": "com.mesthi.mesthibot.mobile"
       },
       "d1_databases": [
         {
           "binding": "DB",
-          "database_name": "openbot-auth-test",
+          "database_name": "mesthibot-auth-test",
           "database_id": "38f1a836-6c70-44bb-bbf3-f0bbc5b766b3",
           "migrations_dir": "migrations"
         }
@@ -291,15 +291,15 @@
       "r2_buckets": [
         {
           "binding": "AVATARS",
-          "bucket_name": "openbot-avatars-test"
+          "bucket_name": "mesthibot-avatars-test"
         },
         {
           "binding": "SKILLS",
-          "bucket_name": "openbot-skills-test"
+          "bucket_name": "mesthibot-skills-test"
         },
         {
           "binding": "SITES",
-          "bucket_name": "openbot-sites-test"
+          "bucket_name": "mesthibot-sites-test"
         }
       ],
       "ratelimits": [

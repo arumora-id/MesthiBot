@@ -26,7 +26,7 @@ export const messages = {
   "marketplace.description.agents": "Kendi talimatları ve becerileri olan hazır ajanlar.",
   "marketplace.description.skills": "Bir ajana bir görevi veya aracı öğreten talimatlar.",
 
-  "marketplace.plugins.missing": "Bu eklenti OpenBot kataloğunda yok.",
+  "marketplace.plugins.missing": "Bu eklenti MesthiBot kataloğunda yok.",
 
   "marketplace.agents.loadingDetail": "Ajan ayrıntıları yükleniyor…",
   "marketplace.agents.skills": "Beceriler",
@@ -38,16 +38,16 @@ export const messages = {
   "marketplace.agents.all": "Tüm ajanlar",
   "marketplace.agents.missing": "Bu ajan Pazaryerinde yok.",
   "marketplace.agents.trust.reviewed":
-    "Başka bir OpenBot kullanıcısı tarafından yapıldı. OpenBot yayınlanmadan önce inceledi.",
+    "Başka bir MesthiBot kullanıcısı tarafından yapıldı. MesthiBot yayınlanmadan önce inceledi.",
   "marketplace.agents.trust.reviewedBeforeAdd":
-    "Başka bir OpenBot kullanıcısı tarafından yapıldı. OpenBot yayınlanmadan önce inceledi. Eklendiğinde sizin adınıza işlem yapabilir.",
-  "marketplace.agents.trust.pending": "OpenBot incelemeden önce yapan kişi tarafından paylaşıldı.",
+    "Başka bir MesthiBot kullanıcısı tarafından yapıldı. MesthiBot yayınlanmadan önce inceledi. Eklendiğinde sizin adınıza işlem yapabilir.",
+  "marketplace.agents.trust.pending": "MesthiBot incelemeden önce yapan kişi tarafından paylaşıldı.",
   "marketplace.agents.trust.pendingBeforeAdd":
-    "OpenBot incelemeden önce yapan kişi tarafından paylaşıldı. Eklendiğinde sizin adınıza işlem yapabilir.",
+    "MesthiBot incelemeden önce yapan kişi tarafından paylaşıldı. Eklendiğinde sizin adınıza işlem yapabilir.",
   "marketplace.agents.source.pending": "Henüz incelenmedi",
 
   "marketplace.skill.loading": "Beceri yükleniyor",
-  "marketplace.try.readFailed": "OpenBot bu ajanın becerilerini okuyamadı. Tekrar deneyin.",
+  "marketplace.try.readFailed": "MesthiBot bu ajanın becerilerini okuyamadı. Tekrar deneyin.",
   "marketplace.try.enable": "Bu beceriyi denemek için ajan ayarlarından etkinleştirin.",
   "marketplace.try.repair": "Bu beceriyi denemek için ajan ayarlarından onarın.",
   "marketplace.try.update": "Bu sürümü denemek için bu beceriyi güncelleyin.",
@@ -114,47 +114,47 @@ export const messages = {
   "marketplace.app.bitwardenTagline": "Paylaşılan bir klasördeki oturum bilgileriyle sitelerde oturum açın",
   "marketplace.app.protonPassTagline": "Paylaşılan bir kasadaki oturum bilgileriyle sitelerde oturum açın",
   "marketplace.xApp.title": "X",
-  "marketplace.xApp.tagline": "X'te bir gönderiyi @openbot_ ile yanıtlayın, işi bir ajan yapsın",
+  "marketplace.xApp.tagline": "X'te bir gönderiyi @mesthibot_ ile yanıtlayın, işi bir ajan yapsın",
   "marketplace.xApp.description":
-    "X, bu sunucuya yine X adlı bir ajan ekler. X'te herhangi bir gönderiyi yanıtlayın ve ne istediğinizi yazarak @openbot_ hesabını etiketleyin: özetleme, çeviri, yanıt taslağı, not kaydetme veya hatırlatıcı kurma. Chrome için OpenBot uzantısı gönderiyi okur ve X ajanına gönderir; X de yanıtınızı her zamanki gibi yayınlar. Yanıt, OpenBot'taki X sohbetinde bekler. X ajanı X'te asla gönderi paylaşmaz, beğenmez, takip etmez veya mesaj göndermez.",
-  "marketplace.xApp.developer": "OpenBot",
+    "X, bu sunucuya yine X adlı bir ajan ekler. X'te herhangi bir gönderiyi yanıtlayın ve ne istediğinizi yazarak @mesthibot_ hesabını etiketleyin: özetleme, çeviri, yanıt taslağı, not kaydetme veya hatırlatıcı kurma. Chrome için MesthiBot uzantısı gönderiyi okur ve X ajanına gönderir; X de yanıtınızı her zamanki gibi yayınlar. Yanıt, MesthiBot'taki X sohbetinde bekler. X ajanı X'te asla gönderi paylaşmaz, beğenmez, takip etmez veya mesaj göndermez.",
+  "marketplace.xApp.developer": "MesthiBot",
   "marketplace.xApp.notSetUp": "Ayarlanmadı",
   "marketplace.xApp.setUp": "Ayarla",
   "marketplace.xApp.howTitle": "Nasıl çalışır",
   "marketplace.xApp.howReplyTitle": "X'te yanıtlayın.",
   "marketplace.xApp.howReply":
-    "Herhangi bir gönderiyi yanıtlayın ve ne istediğinizi yazarak @openbot_ hesabını etiketleyin, örneğin “@openbot_ bunu özetle”.",
+    "Herhangi bir gönderiyi yanıtlayın ve ne istediğinizi yazarak @mesthibot_ hesabını etiketleyin, örneğin “@mesthibot_ bunu özetle”.",
   "marketplace.xApp.howSendTitle": "Uzantı gönderir.",
   "marketplace.xApp.howSend":
-    "Chrome için OpenBot, gönderiyi ve üstündeki gönderileri okur ve X ajanına gönderir. X, yanıtınızı her zamanki gibi yayınlar.",
+    "Chrome için MesthiBot, gönderiyi ve üstündeki gönderileri okur ve X ajanına gönderir. X, yanıtınızı her zamanki gibi yayınlar.",
   "marketplace.xApp.howWorkTitle": "İşi X yapar.",
-  "marketplace.xApp.howWork": "Yanıt, OpenBot'taki X sohbetinde bekler. X'te OpenBot'tan hiçbir şey görünmez.",
+  "marketplace.xApp.howWork": "Yanıt, MesthiBot'taki X sohbetinde bekler. X'te MesthiBot'tan hiçbir şey görünmez.",
   "marketplace.xApp.agentTitle": "Ajan",
   "marketplace.xApp.agentDescription": "X, X'ten gönderdiğiniz her gönderiyi kendi sohbetinde yanıtlar.",
   "marketplace.xApp.extensionTitle": "Chrome'da",
-  "marketplace.xApp.extensionDescription": "X yalnızca Chrome için OpenBot uzantısıyla çalışır.",
-  "marketplace.xApp.extensionName": "Chrome için OpenBot",
+  "marketplace.xApp.extensionDescription": "X yalnızca Chrome için MesthiBot uzantısıyla çalışır.",
+  "marketplace.xApp.extensionName": "Chrome için MesthiBot",
   "marketplace.xApp.extensionNote":
-    "Yan panelini açın ve bu sunucuda oturum açın. Bir gönderiyi yalnızca @openbot_ ile yanıtladığınızda okur.",
+    "Yan panelini açın ve bu sunucuda oturum açın. Bir gönderiyi yalnızca @mesthibot_ ile yanıtladığınızda okur.",
   "marketplace.xApp.getExtension": "Uzantıyı edinin",
   "marketplace.xApp.stepExtension": "Uzantı",
   "marketplace.xApp.stepAgent": "Ajan",
   "marketplace.xApp.next": "İleri",
-  "marketplace.xApp.extensionStepTitle": "OpenBot'u Chrome'a ekleyin",
+  "marketplace.xApp.extensionStepTitle": "MesthiBot'u Chrome'a ekleyin",
   "marketplace.xApp.extensionStepDescription":
-    "Uzantı, @openbot_ ile yanıtladığınızda X'teki gönderiyi okur ve bu sunucuya gönderir.",
-  "marketplace.xApp.extensionStepStore": "Chrome Web Store'da OpenBot sayfasını açın",
+    "Uzantı, @mesthibot_ ile yanıtladığınızda X'teki gönderiyi okur ve bu sunucuya gönderir.",
+  "marketplace.xApp.extensionStepStore": "Chrome Web Store'da MesthiBot sayfasını açın",
   "marketplace.xApp.extensionStepAdd": "“Chrome'a ekle” düğmesini tıklayın",
-  "marketplace.xApp.extensionStepSignIn": "OpenBot yan panelini açın ve bu sunucuda oturum açın",
+  "marketplace.xApp.extensionStepSignIn": "MesthiBot yan panelini açın ve bu sunucuda oturum açın",
   "marketplace.xApp.agentStepTitle": "X ajanını ekleyin",
-  "marketplace.xApp.agentStepDescription": "X, X'ten gönderdiğiniz gönderileri alır. OpenBot onu bu sunucuya ekler.",
-  "marketplace.xApp.agentDoesReceive": "X'te @openbot_ ile yanıtladığınız her gönderiyi alır",
+  "marketplace.xApp.agentStepDescription": "X, X'ten gönderdiğiniz gönderileri alır. MesthiBot onu bu sunucuya ekler.",
+  "marketplace.xApp.agentDoesReceive": "X'te @mesthibot_ ile yanıtladığınız her gönderiyi alır",
   "marketplace.xApp.agentDoesWork": "Özetler, çevirir, yanıt taslakları yazar, not kaydeder ve hatırlatıcı kurar",
   "marketplace.xApp.agentDoesNoPost": "X'te asla paylaşım yapmaz: yanıt kendi sohbetinde bekler",
   "marketplace.xApp.addAgent": "Ajan ekle",
   "marketplace.xApp.doneTitle": "X hazır",
   "marketplace.xApp.doneDescription":
-    "X'te bir gönderiyi yanıtlayın ve @openbot_ hesabını etiketleyin. Yanıt X sohbetinde bekler.",
+    "X'te bir gönderiyi yanıtlayın ve @mesthibot_ hesabını etiketleyin. Yanıt X sohbetinde bekler.",
   "marketplace.app.onePasswordCategory": "Oturum açma ve kimlik bilgisi yönetimi",
   "marketplace.app.yourApps": "Uygulamalarınız",
   "marketplace.app.addCustom": "Özel ekle",
@@ -183,25 +183,25 @@ export const messages = {
   "marketplace.app.setup.account": "Tarayıcıda {name} hesabınızla oturum açın.",
   "marketplace.app.setup.key": "{name} hesabınızdan bir API anahtarı gerekir.",
   "marketplace.app.setup.keySaved": "{field}, {host} üzerinde kayıtlı.",
-  "marketplace.app.account.removeDescription": "OpenBot bu hesabın oturum bilgilerini {host} üzerinde siler.",
+  "marketplace.app.account.removeDescription": "MesthiBot bu hesabın oturum bilgilerini {host} üzerinde siler.",
   "marketplace.app.setup.desktop": "{name} masaüstü uygulamasında {address} adresinde çalışır.",
   "marketplace.app.setup.desktopConnected": "{address} adresine bağlı.",
   "marketplace.app.setup.open": "Oturum açma veya anahtar gerekmez.",
   "marketplace.app.blocked.update":
-    "{host} uygulama bağlayamayan eski bir OpenBot sürümü çalıştırıyor. {host} üzerindeki OpenBot'u güncelleyin veya sahibinden güncellemesini isteyin.",
+    "{host} uygulama bağlayamayan eski bir MesthiBot sürümü çalıştırıyor. {host} üzerindeki MesthiBot'u güncelleyin veya sahibinden güncellemesini isteyin.",
   "marketplace.app.blocked.member":
-    "{host} üzerinde yalnızca bir sahip veya yönetici uygulama bağlayabilir. Onlardan {name} uygulamasını bağlamalarını ya da üyelerin uygulama bağlayabilmesi için {host} üzerindeki OpenBot'u güncellemelerini isteyin.",
-  "marketplace.app.blocked.mac": "{name} yalnızca OpenBot çalıştıran bir Mac'te çalışır.",
+    "{host} üzerinde yalnızca bir sahip veya yönetici uygulama bağlayabilir. Onlardan {name} uygulamasını bağlamalarını ya da üyelerin uygulama bağlayabilmesi için {host} üzerindeki MesthiBot'u güncellemelerini isteyin.",
+  "marketplace.app.blocked.mac": "{name} yalnızca MesthiBot çalıştıran bir Mac'te çalışır.",
   "marketplace.app.connectAgain": "Tekrar bağlan",
   "marketplace.app.automation.askOnInstall": "Yüklerken macOS'ten erişim iste",
   "marketplace.app.automation.title": "Apple uygulamalarına erişim",
   "marketplace.app.automation.description":
     "macOS her uygulama için bir istem gösterir. Kapalı bir uygulama kısa bir süre açılır, sonra kapanır.",
   "marketplace.app.automation.request": "Erişim iste",
-  "marketplace.app.automation.allowed": "OpenBot artık tüm Apple uygulamalarını kontrol edebilir.",
+  "marketplace.app.automation.allowed": "MesthiBot artık tüm Apple uygulamalarını kontrol edebilir.",
   "marketplace.app.automation.refused":
-    "macOS şu uygulamalara erişim vermedi: {apps}. Sistem Ayarları › Gizlilik ve Güvenlik › Otomasyon'da OpenBot'a izin verin.",
-  "marketplace.app.automation.failed": "OpenBot, şu uygulamalar için macOS'e soramadı: {apps}. Tekrar deneyin.",
+    "macOS şu uygulamalara erişim vermedi: {apps}. Sistem Ayarları › Gizlilik ve Güvenlik › Otomasyon'da MesthiBot'a izin verin.",
+  "marketplace.app.automation.failed": "MesthiBot, şu uygulamalar için macOS'e soramadı: {apps}. Tekrar deneyin.",
   "marketplace.app.automation.app.calendar": "Takvim",
   "marketplace.app.automation.app.contacts": "Kişiler",
   "marketplace.app.automation.app.mail": "Mail",
@@ -263,7 +263,7 @@ export const messages = {
   "marketplace.plugin.cobrain.prompt.saveNote": "Bugün ne yaptığımızı ve neyin kaldığını Cobrain'e not olarak kaydet.",
   "marketplace.plugin.honcho.tagline": "Tüm yapay zekâ araçlarında hafızanız",
   "marketplace.plugin.honcho.description":
-    "Plastic Labs'in Honcho'su, ajanlara sizinle ilgili, bağladığınız diğer yapay zekâ araçlarının da paylaşabileceği uzun süreli bir hafıza verir. Ajanlar öğrendiklerini kaydeder, Honcho da bunlar üzerinde akıl yürüterek tercihlerinizin, hedeflerinizin ve çalışma biçimlerinizin bir modelini oluşturur. Ajanlar başlamadan önce ona sorular sorar. OpenBot ajanlarının kendi hafızası da vardır; Honcho sizi diğer araçlara da izleyen hafızadır. Ajanların kaydettiği mesajlar Honcho hesabınıza gider.",
+    "Plastic Labs'in Honcho'su, ajanlara sizinle ilgili, bağladığınız diğer yapay zekâ araçlarının da paylaşabileceği uzun süreli bir hafıza verir. Ajanlar öğrendiklerini kaydeder, Honcho da bunlar üzerinde akıl yürüterek tercihlerinizin, hedeflerinizin ve çalışma biçimlerinizin bir modelini oluşturur. Ajanlar başlamadan önce ona sorular sorar. MesthiBot ajanlarının kendi hafızası da vardır; Honcho sizi diğer araçlara da izleyen hafızadır. Ajanların kaydettiği mesajlar Honcho hesabınıza gider.",
   "marketplace.plugin.honcho.app":
     "Tek bir MCP sunucusu üzerinden Honcho çalışma alanlarınızda uzun süreli hafızayı kaydedin ve sorgulayın.",
   "marketplace.plugin.honcho.prompt.recall":
@@ -273,7 +273,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "app.honcho.dev adresinde bir anahtar oluşturun.",
   "marketplace.plugin.hindsight.tagline": "Zamanla öğrenen hafıza",
   "marketplace.plugin.hindsight.description":
-    "Vectorize'ın Hindsight'ı, ajanlara Hindsight Cloud'da uzun süreli bir hafıza verir. Ajanlar olguları ve olayları saklar, onları anlam, zaman ve varlığa göre hatırlar ve zihinsel modeller oluşturmak için üzerlerinde düşünür. Anılar bankalarda tutulur ve ajanlar her proje ya da kişi için bir banka oluşturabilir. OpenBot ajanlarının kendi hafızası da vardır; Hindsight, bağladığınız diğer yapay zekâ araçlarının paylaşabileceği hafızadır. Ajanların sakladıkları Hindsight Cloud hesabınıza gider.",
+    "Vectorize'ın Hindsight'ı, ajanlara Hindsight Cloud'da uzun süreli bir hafıza verir. Ajanlar olguları ve olayları saklar, onları anlam, zaman ve varlığa göre hatırlar ve zihinsel modeller oluşturmak için üzerlerinde düşünür. Anılar bankalarda tutulur ve ajanlar her proje ya da kişi için bir banka oluşturabilir. MesthiBot ajanlarının kendi hafızası da vardır; Hindsight, bağladığınız diğer yapay zekâ araçlarının paylaşabileceği hafızadır. Ajanların sakladıkları Hindsight Cloud hesabınıza gider.",
   "marketplace.plugin.hindsight.app":
     "Tek bir MCP sunucusu üzerinden Hindsight Cloud bankalarınızdaki anıları saklayın, hatırlayın ve üzerinde düşünün.",
   "marketplace.plugin.hindsight.prompt.recall":
@@ -292,7 +292,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "Pazarlama simgelerini uygulama paketi için 2x boyutunda dışa aktar.",
   "marketplace.plugin.paper.tagline": "HTML ve CSS üzerine kurulu tasarım tuvali",
   "marketplace.plugin.paper.description":
-    "Paper, ajanların Paper Desktop'ta açık olan tasarım dosyasını okuyup yazmasına olanak tanır: çizim yüzeylerini, seçimleri, hesaplanan stilleri, JSX'i ve token'ları inceler; çerçeveler, metinler ve stiller oluşturur veya değiştirir. Başlamadan önce Paper Desktop'u yükleyin, bir kez açın ve bir dosya açın. OpenBot, Paper Desktop'un yüklediği Paper CLI'yi başlatır. Paper anahtar gerektirmez. Yazma araçları açık dosyayı değiştirir, bu yüzden her yazmayı onaylamadan önce inceleyin.",
+    "Paper, ajanların Paper Desktop'ta açık olan tasarım dosyasını okuyup yazmasına olanak tanır: çizim yüzeylerini, seçimleri, hesaplanan stilleri, JSX'i ve token'ları inceler; çerçeveler, metinler ve stiller oluşturur veya değiştirir. Başlamadan önce Paper Desktop'u yükleyin, bir kez açın ve bir dosya açın. MesthiBot, Paper Desktop'un yüklediği Paper CLI'yi başlatır. Paper anahtar gerektirmez. Yazma araçları açık dosyayı değiştirir, bu yüzden her yazmayı onaylamadan önce inceleyin.",
   "marketplace.plugin.paper.app":
     "Açık Paper Desktop dosyasını, Paper CLI'nin aktardığı yerel MCP sunucusu üzerinden okur ve yazar. Bir dosyası açık Paper Desktop gerektirir.",
   "marketplace.plugin.paper.prompt.implement":
@@ -329,7 +329,7 @@ export const messages = {
   "marketplace.plugin.elevenlabs.prompt.conversations": "Destek sesli ajanımın son on konuşmasını özetle.",
   "marketplace.plugin.appleApps.tagline": "Mac'inizde Mail, Takvim ve daha fazlası",
   "marketplace.plugin.appleApps.description":
-    "Apple apps, ajanların bu Mac'te Mail, Takvim, Kişiler, Anımsatıcılar, Notlar, Mesajlar ve Safari'yi kullanmasını sağlar. Yalnızca macOS'te çalışır. OpenBot, Apple veya OpenBot tarafından yapılmamış bir topluluk sunucusu olan mcp-icloud'u başlatır. Sunucu uygulamaları bu bilgisayarda AppleScript ile kontrol eder ve hesap ya da anahtar gerektirmez. Yükleme sırasında OpenBot, macOS'ten bu uygulamaların tümüne tek seferde erişim isteyebilir; her uygulama için bir istem gösterilir. İstemezseniz, bir ajan bir uygulamayı ilk kez kullandığında macOS sorar. Bunu daha sonra değiştirmek için Sistem Ayarları › Gizlilik ve Güvenlik › Otomasyon'u açın. Ajanlar e-posta ve iMessage gönderebilir, etkinlikleri, kişileri ve anımsatıcıları değiştirebilir veya silebilir; bu yüzden her yazma işlemini onaylamadan önce gözden geçirin. Araçların okuduğu içerik, örneğin e-posta metni, ajanın model sağlayıcısına gider.",
+    "Apple apps, ajanların bu Mac'te Mail, Takvim, Kişiler, Anımsatıcılar, Notlar, Mesajlar ve Safari'yi kullanmasını sağlar. Yalnızca macOS'te çalışır. MesthiBot, Apple veya MesthiBot tarafından yapılmamış bir topluluk sunucusu olan mcp-icloud'u başlatır. Sunucu uygulamaları bu bilgisayarda AppleScript ile kontrol eder ve hesap ya da anahtar gerektirmez. Yükleme sırasında MesthiBot, macOS'ten bu uygulamaların tümüne tek seferde erişim isteyebilir; her uygulama için bir istem gösterilir. İstemezseniz, bir ajan bir uygulamayı ilk kez kullandığında macOS sorar. Bunu daha sonra değiştirmek için Sistem Ayarları › Gizlilik ve Güvenlik › Otomasyon'u açın. Ajanlar e-posta ve iMessage gönderebilir, etkinlikleri, kişileri ve anımsatıcıları değiştirebilir veya silebilir; bu yüzden her yazma işlemini onaylamadan önce gözden geçirin. Araçların okuduğu içerik, örneğin e-posta metni, ajanın model sağlayıcısına gider.",
   "marketplace.plugin.appleApps.app":
     "Yerel mcp-icloud sunucusu üzerinden Mail, Takvim, Kişiler, Anımsatıcılar, Notlar, Mesajlar ve Safari. macOS ve Otomasyon izni gerekir.",
   "marketplace.plugin.appleApps.prompt.unread": "Apple Mail'deki bugünkü okunmamış e-postalarımı özetle.",
@@ -620,8 +620,8 @@ export const messages = {
   "marketplace.skills.source.all": "Tümü",
   "marketplace.skills.source.verified": "Doğrulanmış",
   "marketplace.skills.source.public": "Herkese açık",
-  "marketplace.skills.source.verifiedLong": "OpenBot tarafından doğrulandı",
-  "marketplace.skills.source.publicLong": "OpenBot tarafından incelendi",
+  "marketplace.skills.source.verifiedLong": "MesthiBot tarafından doğrulandı",
+  "marketplace.skills.source.publicLong": "MesthiBot tarafından incelendi",
   "marketplace.skills.sortLabel": "Sırala",
   "marketplace.skills.sortName": "Sırala: {name}",
   "marketplace.skills.sort.installs": "En çok kullanılan",
@@ -644,7 +644,7 @@ export const messages = {
   "marketplace.skills.origin.github": "GitHub'dan · {repository}",
   "marketplace.skills.github.search": "Arayın veya bir GitHub bağlantısı yapıştırın",
   "marketplace.skills.github.reading": "Depoda beceriler aranıyor",
-  "marketplace.skills.github.trust": "OpenBot, GitHub'daki becerileri incelemedi. Bir beceriyi eklemeden önce okuyun.",
+  "marketplace.skills.github.trust": "MesthiBot, GitHub'daki becerileri incelemedi. Bir beceriyi eklemeden önce okuyun.",
   "marketplace.skills.github.source": "GitHub · {repository}, {commit} işlemesi",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "{repository} deposunu GitHub'da aç",

@@ -1,6 +1,6 @@
-import { sourceText } from "@openbot/i18n/source";
-import { base64ToBytes } from "@openbot/team-client/base64";
-import { referenceFrom } from "@openbot/user-errors";
+import { sourceText } from "@mesthibot/i18n/source";
+import { base64ToBytes } from "@mesthibot/team-client/base64";
+import { referenceFrom } from "@mesthibot/user-errors";
 import { CodedError } from "expo";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Linking } from "react-native";

@@ -1,6 +1,6 @@
-import { coordinatorText } from "@openbot/contracts/coordinator-text";
-import type { ChannelSummary } from "@openbot/contracts/ipc";
-import type { GlobalSearchChannel } from "@openbot/ui/components/GlobalSearch";
+import { coordinatorText } from "@mesthibot/contracts/coordinator-text";
+import type { ChannelSummary } from "@mesthibot/contracts/ipc";
+import type { GlobalSearchChannel } from "@mesthibot/ui/components/GlobalSearch";
 
 export function globalSearchChannels(
   channels: ChannelSummary[],

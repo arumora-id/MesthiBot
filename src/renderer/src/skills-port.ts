@@ -3,14 +3,14 @@ import {
   type InstalledSkill,
   type InstallSkillInput,
   LOCAL_SERVER_ID,
-  type OpenBotDesktopApi,
+  type MesthiBotDesktopApi,
   type SetEnabledSkillInput,
   type UninstallSkillInput,
-} from "@openbot/contracts/ipc";
+} from "@mesthibot/contracts/ipc";
 
 export interface SkillsPort {
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    MesthiBotDesktopApi["agent"],
     | "addMarketplaceAgent"
     | "cancelMcpSignIn"
     | "completeMcpSignInRelay"
@@ -39,11 +39,11 @@ export interface SkillsPort {
     | "testMcpServer"
     | "uninstallAgentSkill"
   >;
-  hostAdmin: Pick<OpenBotDesktopApi["hostAdmin"], "getAgentAccess">;
-  marketplaceAgents: Pick<OpenBotDesktopApi["marketplaceAgents"], "get" | "getListing" | "install" | "list">;
-  macAutomation: Pick<OpenBotDesktopApi["macAutomation"], "request">;
+  hostAdmin: Pick<MesthiBotDesktopApi["hostAdmin"], "getAgentAccess">;
+  marketplaceAgents: Pick<MesthiBotDesktopApi["marketplaceAgents"], "get" | "getListing" | "install" | "list">;
+  macAutomation: Pick<MesthiBotDesktopApi["macAutomation"], "request">;
   skills: Pick<
-    OpenBotDesktopApi["skills"],
+    MesthiBotDesktopApi["skills"],
     | "get"
     | "getBySlug"
     | "install"
@@ -58,7 +58,7 @@ export interface SkillsPort {
 }
 
 export function skillsPort(): SkillsPort {
-  return window.openbot;
+  return window.mesthibot;
 }
 
 export type SkillCatalogCalls = Pick<SkillsPort["skills"], "get" | "list">;

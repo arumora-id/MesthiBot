@@ -1,5 +1,5 @@
-import type { AppInfo } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import type { AppInfo } from "@mesthibot/contracts/ipc";
+import type { AppTextKey } from "@mesthibot/i18n";
 import {
   Bell,
   CircleArrowDown,
@@ -16,8 +16,8 @@ import {
   Settings,
   Smartphone,
   UserRound,
-} from "@openbot/ui";
-import { SHORTCUT_COMMANDS, SHORTCUT_TITLES } from "@openbot/ui/features/settings/keyboard-shortcuts";
+} from "@mesthibot/ui";
+import { SHORTCUT_COMMANDS, SHORTCUT_TITLES } from "@mesthibot/ui/features/settings/keyboard-shortcuts";
 
 export type SettingsTab =
   | "general"

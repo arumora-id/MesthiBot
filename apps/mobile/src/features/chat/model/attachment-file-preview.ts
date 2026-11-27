@@ -1,6 +1,6 @@
-import { attachmentFileExtension, attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
-import { isChatVisualMimeType } from "@openbot/contracts/chat-visual";
-import { type AttachmentSummary, filePreviewKindForFile } from "@openbot/contracts/ipc";
+import { attachmentFileExtension, attachmentMimeTypeForName } from "@mesthibot/contracts/attachment-files";
+import { isChatVisualMimeType } from "@mesthibot/contracts/chat-visual";
+import { type AttachmentSummary, filePreviewKindForFile } from "@mesthibot/contracts/ipc";
 import type { CodePreviewEntry } from "./code-preview-store";
 
 export type AttachmentPreviewKind = Extract<

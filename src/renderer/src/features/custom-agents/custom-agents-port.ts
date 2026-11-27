@@ -6,16 +6,16 @@ import {
   type CustomAgentUsage,
   type DeleteCustomAgentInput,
   LOCAL_SERVER_ID,
-  type OpenBotDesktopApi,
+  type MesthiBotDesktopApi,
   type SaveCustomAgentInput,
-} from "@openbot/contracts/ipc";
+} from "@mesthibot/contracts/ipc";
 
 interface CustomAgentsPort {
-  customAgents: OpenBotDesktopApi["customAgents"];
+  customAgents: MesthiBotDesktopApi["customAgents"];
 }
 
 function customAgentsPort(): CustomAgentsPort {
-  return window.openbot;
+  return window.mesthibot;
 }
 
 export interface CustomAgentsEndpointApi {

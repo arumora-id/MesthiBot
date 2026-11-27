@@ -4,8 +4,8 @@ import {
   parseCreditMediaBalance,
   parseCreditMediaCatalog,
   parseCreditMediaJob,
-} from "@openbot/contracts/credit-media";
-import { sourceText } from "@openbot/i18n/source";
+} from "@mesthibot/contracts/credit-media";
+import { sourceText } from "@mesthibot/i18n/source";
 import { Effect } from "effect";
 import {
   type CreditMediaGateway,

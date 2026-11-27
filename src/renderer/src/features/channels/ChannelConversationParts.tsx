@@ -1,15 +1,15 @@
-import type { ChannelPage } from "@openbot/contracts/ipc";
-import { Button, ErrorReference } from "@openbot/ui";
-import { SettingsPanel, SettingsPanelContent, SettingsPanelHeader } from "@openbot/ui/components/SettingsPanel";
-import { ChannelAvatar } from "@openbot/ui/features/channels/ChannelAvatar";
+import type { ChannelPage } from "@mesthibot/contracts/ipc";
+import { Button, ErrorReference } from "@mesthibot/ui";
+import { SettingsPanel, SettingsPanelContent, SettingsPanelHeader } from "@mesthibot/ui/components/SettingsPanel";
+import { ChannelAvatar } from "@mesthibot/ui/features/channels/ChannelAvatar";
 import {
   type ChannelFolderCalls,
   ChannelFoldersPage,
   createChannelFolders,
-} from "@openbot/ui/features/channels/ChannelFolders";
-import { ChannelStoppedTasks } from "@openbot/ui/features/channels/ChannelStoppedTasks";
-import { type HostFolderPick, HostFolderPicker } from "@openbot/ui/features/conversation/HostFolderPicker";
-import { useText } from "@openbot/ui/text";
+} from "@mesthibot/ui/features/channels/ChannelFolders";
+import { ChannelStoppedTasks } from "@mesthibot/ui/features/channels/ChannelStoppedTasks";
+import { type HostFolderPick, HostFolderPicker } from "@mesthibot/ui/features/conversation/HostFolderPicker";
+import { useText } from "@mesthibot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, For, Show, untrack } from "solid-js";
 import { createSidePanelWidth, readSidePanelWidth, saveSidePanelWidth } from "../../components/side-panel-width";
 import { AgentMemoriesSettings } from "../conversation/AgentMemoriesSettings";

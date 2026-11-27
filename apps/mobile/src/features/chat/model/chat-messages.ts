@@ -1,9 +1,9 @@
-import type { AgentProviderRef } from "@openbot/contracts/agent-providers";
-import { chatVisualReply } from "@openbot/contracts/chat-visual";
-import { isNarrationItemId, showsNarration } from "@openbot/contracts/conversation-narration";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import { itemTypeCountsAsUnread } from "@openbot/contracts/conversation-read";
-import { coordinatorText } from "@openbot/contracts/coordinator-text";
+import type { AgentProviderRef } from "@mesthibot/contracts/agent-providers";
+import { chatVisualReply } from "@mesthibot/contracts/chat-visual";
+import { isNarrationItemId, showsNarration } from "@mesthibot/contracts/conversation-narration";
+import { sortConversationMessages } from "@mesthibot/contracts/conversation-order";
+import { itemTypeCountsAsUnread } from "@mesthibot/contracts/conversation-read";
+import { coordinatorText } from "@mesthibot/contracts/coordinator-text";
 import type {
   AgentExchangeSummary,
   AttachmentSummary,
@@ -21,7 +21,7 @@ import type {
   RoutineConversationEventAction,
   RoutineRunStatus,
   VideoGenerationInfo,
-} from "@openbot/contracts/ipc";
+} from "@mesthibot/contracts/ipc";
 import {
   CONVERSATION_MEMORY_CHANGES_ITEM_TYPE,
   CONVERSATION_PLAN_ITEM_TYPE,
@@ -39,9 +39,9 @@ import {
   routineConversationEvent,
   routineRunConversationEvent,
   SETTING_LINK_ITEM_TYPE_PREFIX,
-} from "@openbot/contracts/ipc";
-import type { ConversationUiBlock } from "@openbot/contracts/ui-blocks";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@mesthibot/contracts/ipc";
+import type { ConversationUiBlock } from "@mesthibot/contracts/ui-blocks";
+import type { MobileTextKey } from "@mesthibot/i18n/mobile";
 import { MOBILE_PLUGINS } from "@/features/marketplace/model/plugin-catalog.generated";
 import { isMobileConnectorId } from "@/features/servers/model/connectors";
 import { thinkingRowId } from "./turn-thinking";

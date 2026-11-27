@@ -128,7 +128,7 @@ export interface InstalledSkill {
 
 export function isBuiltInSkill(skill: InstalledSkill): boolean {
   return (
-    skill.origin === "managed" || skill.slug === "openbot-site-hosting" || skill.skillId === "openbot-site-hosting"
+    skill.origin === "managed" || skill.slug === "mesthibot-site-hosting" || skill.skillId === "mesthibot-site-hosting"
   );
 }
 

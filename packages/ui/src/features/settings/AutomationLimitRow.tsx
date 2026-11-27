@@ -9,7 +9,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@openbot/ui";
+} from "@mesthibot/ui";
 import { createMemo } from "solid-js";
 import { useText } from "../../text";
 

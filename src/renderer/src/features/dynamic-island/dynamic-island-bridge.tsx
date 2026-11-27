@@ -1,6 +1,6 @@
-import type { DynamicIslandAction } from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import { useText } from "@openbot/ui/text";
+import type { DynamicIslandAction } from "@mesthibot/contracts/ipc";
+import { classifyFailure } from "@mesthibot/telemetry";
+import { useText } from "@mesthibot/ui/text";
 import { createEffect, onSettled, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { withoutAgent } from "../../app-message-projection";

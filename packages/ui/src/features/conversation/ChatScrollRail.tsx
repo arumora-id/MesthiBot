@@ -1,7 +1,7 @@
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
-import { Button } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+import { markdownPreviewText } from "@mesthibot/contracts/markdown-preview-text";
+import { Button } from "@mesthibot/ui";
+import { useText } from "@mesthibot/ui/text";
+import { prefersReducedMotion } from "@mesthibot/ui/utils";
 import { Portal } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, onSettled, Show, untrack } from "solid-js";
 import type { DayMarkerOptions } from "./chat-day-markers";

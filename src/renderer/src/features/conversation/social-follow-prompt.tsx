@@ -1,15 +1,15 @@
-import type { SentMessageStats } from "@openbot/contracts/ipc";
-import { dialogOpen, toast } from "@openbot/ui";
-import { type SocialFollowStep, SocialFollowToast } from "@openbot/ui/features/social-follow/SocialFollowToast";
-import type { SocialNetwork, SocialNetworkId } from "@openbot/ui/features/social-follow/social-networks";
-import { currentText } from "@openbot/ui/text";
+import type { SentMessageStats } from "@mesthibot/contracts/ipc";
+import { dialogOpen, toast } from "@mesthibot/ui";
+import { type SocialFollowStep, SocialFollowToast } from "@mesthibot/ui/features/social-follow/SocialFollowToast";
+import type { SocialNetwork, SocialNetworkId } from "@mesthibot/ui/features/social-follow/social-networks";
+import { currentText } from "@mesthibot/ui/text";
 import { Option, Schema } from "effect";
 import { createSignal } from "solid-js";
 import { appPort } from "../../app-port";
 import { writeClipboardText } from "../../clipboard";
 import { githubStarPromptShownThisSession } from "./github-star-prompt";
 
-const STORAGE_KEY = "openbot:social-follow-prompt";
+const STORAGE_KEY = "mesthibot:social-follow-prompt";
 const TOAST_ID = "social-follow-prompt";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -143,7 +143,7 @@ export function noteSocialFollowReplyCompleted(): void {
 }
 
 function copyDraftPost(): Promise<"copied" | "opened"> {
-  return writeClipboardText(currentText().t("app.socialFollow.draftPost", { site: "openbot.run" })).then(
+  return writeClipboardText(currentText().t("app.socialFollow.draftPost", { site: "mesthibot.mesthi.com" })).then(
     () => "copied",
     () => "opened",
   );

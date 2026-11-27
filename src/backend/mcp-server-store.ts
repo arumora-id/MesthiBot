@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
 import {
   createMcpServerId,
   isMcpKeyValue,
@@ -8,14 +8,14 @@ import {
   type McpServerConfig,
   mcpConfigErrors,
   normalizeMcpConfig,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, type Logger } from "@openbot/logging";
+} from "@mesthibot/contracts/ipc";
+import { type DynamicRecord, isString } from "@mesthibot/contracts/runtime-values";
+import { sourceText } from "@mesthibot/i18n/source";
+import { createMesthiBotLogger, type Logger } from "@mesthibot/logging";
 import { databaseRow, databaseRows, requiredNumberColumn, requiredStringColumn } from "./database/database-rows";
 import { withTransaction } from "./database/sqlite-transaction";
 import { registerMcpSecretValues } from "./mcp-redaction";
-import type { OpenBotDatabase } from "./openbot-database";
+import type { MesthiBotDatabase } from "./mesthibot-database";
 
 export class McpServerError extends Error {}
 
@@ -44,8 +44,8 @@ export class McpServerStore {
   private readonly reported = new Set<string>();
 
   constructor(
-    private readonly database: OpenBotDatabase,
-    private readonly logger: Pick<Logger, "warn"> = createOpenBotLogger("mcp-server-store"),
+    private readonly database: MesthiBotDatabase,
+    private readonly logger: Pick<Logger, "warn"> = createMesthiBotLogger("mcp-server-store"),
   ) {}
 
   list(): McpServerConfig[] {

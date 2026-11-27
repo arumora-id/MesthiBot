@@ -1,5 +1,5 @@
-import { browserAddressPasteSupported } from "@openbot/contracts/agent-providers";
-import { type AgentProviderId, agentProviderDescriptor, type ServerSummary } from "@openbot/contracts/ipc";
+import { browserAddressPasteSupported } from "@mesthibot/contracts/agent-providers";
+import { type AgentProviderId, agentProviderDescriptor, type ServerSummary } from "@mesthibot/contracts/ipc";
 import {
   hostSignInProviders,
   localCodeSignInProviders,

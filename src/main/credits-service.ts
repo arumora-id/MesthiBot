@@ -9,8 +9,8 @@ import {
   parseCreditCheckoutUrl,
   parseCreditRedeemResult,
   parseCreditsState,
-} from "@openbot/contracts/credits";
-import { sourceText } from "@openbot/i18n/source";
+} from "@mesthibot/contracts/credits";
+import { sourceText } from "@mesthibot/i18n/source";
 import { Effect, type Layer } from "effect";
 import {
   type AccountRequestClient,

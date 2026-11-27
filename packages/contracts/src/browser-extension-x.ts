@@ -1,6 +1,6 @@
 import { isDynamicRecord, isString } from "./runtime-values";
 
-export const X_AGENT_LISTING_ID = "openbot-curated-agent-x-desk";
+export const X_AGENT_LISTING_ID = "mesthibot-curated-agent-x-desk";
 
 export const X_EXTENSION_URL: string | null = null;
 
@@ -31,7 +31,7 @@ const SELECTORS_PER_PART = 12;
 const SELECTOR_LENGTH = 300;
 
 export const X_PAGE_RULES_DEFAULT: XPageRules = {
-  mention: "openbot_",
+  mention: "mesthibot_",
   selectors: {
     composer: [
       '[data-testid="tweetTextarea_0"]',

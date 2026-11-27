@@ -4,12 +4,12 @@ import {
   parseReadMediaApprovalInput,
   parseRespondToCreditsHoldInput,
   parseRespondToMediaApprovalInput,
-} from "@openbot/contracts/ipc";
+} from "@mesthibot/contracts/ipc";
 import {
   MEDIA_APPROVAL_CHOICE_CAPABILITY,
   MEDIA_APPROVAL_CHOICE_ROUTES,
-} from "@openbot/contracts/team-protocol/media-approval-choice-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@mesthibot/contracts/team-protocol/media-approval-choice-v1";
+import { sourceText } from "@mesthibot/i18n/source";
 import { ForbiddenAttentionAnswer, InactiveAttentionRequest } from "../../backend/agent/inactive-attention-request";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { CreditAsksControl } from "../media-approval-credits-preference-store";

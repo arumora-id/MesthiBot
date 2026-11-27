@@ -1,5 +1,5 @@
-import { ProviderLogo } from "@openbot/brand";
-import { isAgentProvider } from "@openbot/contracts/ipc";
+import { ProviderLogo } from "@mesthibot/brand";
+import { isAgentProvider } from "@mesthibot/contracts/ipc";
 import { Show } from "solid-js";
 
 export function UsageProviderMark(props: { provider: string }) {

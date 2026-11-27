@@ -1,27 +1,27 @@
-import { parseBillingSessionUrl, parseBillingState } from "@openbot/contracts/billing";
-import { parseBillingDetails } from "@openbot/contracts/billing-details";
+import { parseBillingSessionUrl, parseBillingState } from "@mesthibot/contracts/billing";
+import { parseBillingDetails } from "@mesthibot/contracts/billing-details";
 import {
   parseCreditActivity,
   parseCreditCheckoutUrl,
   parseCreditRedeemResult,
   parseCreditsState,
-} from "@openbot/contracts/credits";
+} from "@mesthibot/contracts/credits";
 import {
   PRICING_ORDER_PARAMS,
   type PricingOrder,
   parseLicenseCheckoutUrl,
   parseLicenseState,
   parsePricingOrder,
-} from "@openbot/contracts/license";
-import { readPromotionCode } from "@openbot/contracts/promotion-code";
-import { parseReferralState } from "@openbot/contracts/referral";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import type { BillingDetailsCalls } from "@openbot/ui/features/billing/BillingDetailsFields";
-import type { BillingCalls } from "@openbot/ui/features/billing/billing-store";
-import type { LicenseCalls } from "@openbot/ui/features/billing/license-store";
-import type { CreditsCalls } from "@openbot/ui/features/credits/credits-store";
-import type { ReferralCalls } from "@openbot/ui/features/referral/referral-store";
-import { currentText } from "@openbot/ui/text";
+} from "@mesthibot/contracts/license";
+import { readPromotionCode } from "@mesthibot/contracts/promotion-code";
+import { parseReferralState } from "@mesthibot/contracts/referral";
+import { isDynamicRecord, isString } from "@mesthibot/contracts/runtime-values";
+import type { BillingDetailsCalls } from "@mesthibot/ui/features/billing/BillingDetailsFields";
+import type { BillingCalls } from "@mesthibot/ui/features/billing/billing-store";
+import type { LicenseCalls } from "@mesthibot/ui/features/billing/license-store";
+import type { CreditsCalls } from "@mesthibot/ui/features/credits/credits-store";
+import type { ReferralCalls } from "@mesthibot/ui/features/referral/referral-store";
+import { currentText } from "@mesthibot/ui/text";
 
 const REQUEST_TIMEOUT_MS = 15_000;
 
@@ -149,7 +149,7 @@ function browserRequest(accountFetch: typeof fetch) {
       credentials: "same-origin",
       cache: "no-store",
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-      headers: post ? { "Content-Type": "application/json", "X-OpenBot-Browser": "1" } : {},
+      headers: post ? { "Content-Type": "application/json", "X-MesthiBot-Browser": "1" } : {},
       ...(post ? { body } : {}),
     }).catch(() => {
       throw new Error(errorMessage(null));

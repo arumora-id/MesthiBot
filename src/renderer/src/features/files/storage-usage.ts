@@ -4,13 +4,13 @@ import {
   type ServerSummary,
   STORAGE_CAPABILITY,
   type StorageUsage,
-} from "@openbot/contracts/ipc";
-import { BACKGROUND_PROCESSES_CAPABILITY } from "@openbot/contracts/team-protocol/background-processes-v1";
-import { STORAGE_CHANNEL_CAPABILITY } from "@openbot/contracts/team-protocol/storage-channel-v1";
-import { classifyFailure } from "@openbot/telemetry";
-import type { AgentProfile } from "@openbot/ui/data";
-import type { StoredFileAction, StoredFileRow } from "@openbot/ui/features/files/files-view";
-import { currentText } from "@openbot/ui/text";
+} from "@mesthibot/contracts/ipc";
+import { BACKGROUND_PROCESSES_CAPABILITY } from "@mesthibot/contracts/team-protocol/background-processes-v1";
+import { STORAGE_CHANNEL_CAPABILITY } from "@mesthibot/contracts/team-protocol/storage-channel-v1";
+import { classifyFailure } from "@mesthibot/telemetry";
+import type { AgentProfile } from "@mesthibot/ui/data";
+import type { StoredFileAction, StoredFileRow } from "@mesthibot/ui/features/files/files-view";
+import { currentText } from "@mesthibot/ui/text";
 import { type Accessor, createEffect, createSignal, createStore, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { toAgentProfile } from "../../app-message-projection";

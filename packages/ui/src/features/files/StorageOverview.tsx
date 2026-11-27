@@ -1,7 +1,7 @@
-import { agentProviderDescriptor, type ManagedProviderId } from "@openbot/contracts/agent-providers";
-import { CLEARABLE_STORAGE_CATEGORIES, type ClearableStorageCategory } from "@openbot/contracts/ipc";
-import { isOneOf } from "@openbot/contracts/runtime-values";
-import type { AppFormat, AppTextKey, AppTranslate } from "@openbot/i18n";
+import { agentProviderDescriptor, type ManagedProviderId } from "@mesthibot/contracts/agent-providers";
+import { CLEARABLE_STORAGE_CATEGORIES, type ClearableStorageCategory } from "@mesthibot/contracts/ipc";
+import { isOneOf } from "@mesthibot/contracts/runtime-values";
+import type { AppFormat, AppTextKey, AppTranslate } from "@mesthibot/i18n";
 import {
   Button,
   ChevronRight,
@@ -11,10 +11,10 @@ import {
   RefreshCw,
   Skeleton,
   TriangleAlert,
-} from "@openbot/ui";
-import { SettingsBackIcon } from "@openbot/ui/components/SettingsPanel";
-import type { AgentProfile } from "@openbot/ui/data";
-import { useText } from "@openbot/ui/text";
+} from "@mesthibot/ui";
+import { SettingsBackIcon } from "@mesthibot/ui/components/SettingsPanel";
+import type { AgentProfile } from "@mesthibot/ui/data";
+import { useText } from "@mesthibot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 import { AgentAvatar } from "../agents/AgentAvatar";
@@ -135,7 +135,7 @@ export function StorageOverview(props: StorageOverviewProps) {
           <div class="storage-summary-heading">
             <div>
               <h3 id={`${headingId}-summary`} class="storage-summary-label">
-                {t("files.storage.openBotOn", { host: props.hostName })}
+                {t("files.storage.mesthiBotOn", { host: props.hostName })}
               </h3>
               <Show
                 when={props.state !== "scanning" || total() > 0}

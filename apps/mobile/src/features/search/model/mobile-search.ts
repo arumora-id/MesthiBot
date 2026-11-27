@@ -1,4 +1,4 @@
-import { agentMentionRank } from "@openbot/contracts/agent-mention-rank";
+import { agentMentionRank } from "@mesthibot/contracts/agent-mention-rank";
 import type {
   ChannelSummary,
   ConversationFileSearchResult,
@@ -6,8 +6,8 @@ import type {
   ConversationSearchResult,
   RoutineCalendarOwner,
   RoutineCalendarRoutine,
-} from "@openbot/contracts/ipc";
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
+} from "@mesthibot/contracts/ipc";
+import { markdownPreviewText } from "@mesthibot/contracts/markdown-preview-text";
 import type { MobileAgent } from "@/features/workspace/context/mobile-workspace-context";
 
 export const MOBILE_SEARCH_FILTERS = [

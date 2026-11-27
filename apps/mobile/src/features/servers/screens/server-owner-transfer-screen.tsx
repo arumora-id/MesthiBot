@@ -1,6 +1,6 @@
-import type { OwnerTransfer } from "@openbot/contracts/owner-transfer";
-import { normalizeEmailAddress } from "@openbot/contracts/validation";
-import { runTeamEffect } from "@openbot/team-client";
+import type { OwnerTransfer } from "@mesthibot/contracts/owner-transfer";
+import { normalizeEmailAddress } from "@mesthibot/contracts/validation";
+import { runTeamEffect } from "@mesthibot/team-client";
 import { useQuery } from "@tanstack/react-query";
 import { useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";

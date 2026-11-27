@@ -26,10 +26,10 @@ import {
   encodeBrowserViewFrame,
   encodeBrowserViewHostMessage,
   isBrowserViewUserAction,
-} from "@openbot/contracts/team-protocol/browser-view-v1";
-import { REMOTE_DESKTOP_MAX_SIGNAL_BYTES } from "@openbot/contracts/team-protocol/remote-stream-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
+} from "@mesthibot/contracts/team-protocol/browser-view-v1";
+import { REMOTE_DESKTOP_MAX_SIGNAL_BYTES } from "@mesthibot/contracts/team-protocol/remote-stream-v1";
+import { sourceText } from "@mesthibot/i18n/source";
+import { redactText } from "@mesthibot/logging";
 import { Context, Deferred, Effect, Layer, Result, Semaphore } from "effect";
 import type * as Ws from "ws";
 import type { BrowserScreencastFrame } from "../backend/browser-cdp";
@@ -81,7 +81,7 @@ class BrowserViewPort extends Context.Service<
     copy(...args: Parameters<BrowserHost["copyViewSelection"]>): Effect.Effect<string | null, RemoteWorkflowError>;
     answerDialog(...args: Parameters<BrowserHost["answerViewDialog"]>): Effect.Effect<void, RemoteWorkflowError>;
   }
->()("openbot/main/BrowserViewPort") {
+>()("mesthibot/main/BrowserViewPort") {
   static layer(browser: BrowserViewGatewayOptions["browser"]) {
     return Layer.succeed(
       BrowserViewPort,
@@ -268,11 +268,11 @@ export class BrowserViewGateway {
   }
 
   #authorized(request: IncomingMessage, session: ManagedViewSession): boolean {
-    const remoteSession = request.headers["x-openbot-webrtc-session"];
+    const remoteSession = request.headers["x-mesthibot-webrtc-session"];
     if (remoteSession === session.teamSessionId) return true;
     const protocols = (request.headers["sec-websocket-protocol"] ?? "").split(",").map((value) => value.trim());
-    const encodedToken = protocols.find((value) => value.startsWith("openbot-token."));
-    const token = encodedToken?.slice("openbot-token.".length) ?? "";
+    const encodedToken = protocols.find((value) => value.startsWith("mesthibot-token."));
+    const token = encodedToken?.slice("mesthibot-token.".length) ?? "";
     if (!token || token.length > 512) return false;
     return this.#options.authenticate(token)?.id === session.memberId;
   }

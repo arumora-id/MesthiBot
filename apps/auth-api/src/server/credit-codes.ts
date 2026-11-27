@@ -5,8 +5,8 @@ import {
   creditsFromTenths,
   isCreditCode,
   normalizeCreditCode,
-} from "@openbot/contracts/credits";
-import { sourceText } from "@openbot/i18n/source";
+} from "@mesthibot/contracts/credits";
+import { sourceText } from "@mesthibot/i18n/source";
 import { Effect } from "effect";
 import { BillingError, type BillingOperationError, billingCall } from "./billing-errors";
 

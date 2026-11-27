@@ -1,10 +1,10 @@
-import { providerDisplayName } from "@openbot/contracts/agent-providers";
-import { expandAttachmentReferences } from "@openbot/contracts/attachment-references";
-import { expandChatTagReferences } from "@openbot/contracts/chat-tag-references";
-import type { QueueDelivery, QueueHold, QueueSteerFallback } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { Button, ConfirmDialog, LabelTooltip, LabelTooltipTrigger, Plus } from "@openbot/ui";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+import { providerDisplayName } from "@mesthibot/contracts/agent-providers";
+import { expandAttachmentReferences } from "@mesthibot/contracts/attachment-references";
+import { expandChatTagReferences } from "@mesthibot/contracts/chat-tag-references";
+import type { QueueDelivery, QueueHold, QueueSteerFallback } from "@mesthibot/contracts/ipc";
+import type { AppTextKey } from "@mesthibot/i18n";
+import { Button, ConfirmDialog, LabelTooltip, LabelTooltipTrigger, Plus } from "@mesthibot/ui";
+import { prefersReducedMotion } from "@mesthibot/ui/utils";
 import { createEffect, createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { createVerticalDragPreview } from "../../components/createVerticalDragPreview";
 import type { ComposerAgent, ComposerSkill } from "../../data";

@@ -1,12 +1,12 @@
 import type {
   MediaApprovalCreditsSetting,
   MediaApprovalCreditsUpdate,
-  OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
+  MesthiBotDesktopApi,
+} from "@mesthibot/contracts/ipc";
 import { createStore } from "solid-js";
 
 export type HostMediaApprovalCreditsCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  MesthiBotDesktopApi["hostAdmin"],
   "getMediaApprovalCredits" | "setMediaApprovalCredits"
 >;
 

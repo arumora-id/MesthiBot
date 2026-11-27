@@ -3,13 +3,13 @@ import type {
   BrowserTakeoverRequest,
   BrowserVaultSkipReason,
   LocalBrowserSecretResponse,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { Button, Checkbox, ErrorReference, Input, Lock, Maximize2, Monitor, ShieldCheck, X } from "@openbot/ui";
-import { OtpInput } from "@openbot/ui/features/account/OtpInput";
-import { BrowserTakeoverPreview } from "@openbot/ui/features/conversation/BrowserTakeoverPreview";
-import { useText } from "@openbot/ui/text";
-import { errorReference } from "@openbot/user-errors";
+} from "@mesthibot/contracts/ipc";
+import type { AppTextKey } from "@mesthibot/i18n";
+import { Button, Checkbox, ErrorReference, Input, Lock, Maximize2, Monitor, ShieldCheck, X } from "@mesthibot/ui";
+import { OtpInput } from "@mesthibot/ui/features/account/OtpInput";
+import { BrowserTakeoverPreview } from "@mesthibot/ui/features/conversation/BrowserTakeoverPreview";
+import { useText } from "@mesthibot/ui/text";
+import { errorReference } from "@mesthibot/user-errors";
 import { createEffect, createMemo, createSignal, createUniqueId, onCleanup, Show } from "solid-js";
 import { UiBlockCard } from "./ui-blocks/UiBlockCard";
 

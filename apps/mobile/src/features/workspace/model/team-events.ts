@@ -1,6 +1,6 @@
-import type { AgentEvent, TeamRealtimeEvent } from "@openbot/contracts/ipc";
-import { type PlanLimits, withUsageEvent } from "@openbot/team-client/plan-limits";
-import { reconcilePendingRequests } from "@openbot/team-client/runtime-attention";
+import type { AgentEvent, TeamRealtimeEvent } from "@mesthibot/contracts/ipc";
+import { type PlanLimits, withUsageEvent } from "@mesthibot/team-client/plan-limits";
+import { reconcilePendingRequests } from "@mesthibot/team-client/runtime-attention";
 import { type QueryClient, replaceEqualDeep } from "@tanstack/react-query";
 import { decodeMobileBrowserTabs, mobileHttpSignIns } from "@/features/browser/model/browser-tabs";
 import type { LiveWorkspaceStore } from "./live-workspace-store";

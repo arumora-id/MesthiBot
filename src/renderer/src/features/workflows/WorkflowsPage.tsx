@@ -1,6 +1,6 @@
-import { WORKFLOWS_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-v1";
-import { Spinner } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { WORKFLOWS_CAPABILITY } from "@mesthibot/contracts/team-protocol/workflows-v1";
+import { Spinner } from "@mesthibot/ui";
+import { useText } from "@mesthibot/ui/text";
 import { Show } from "solid-js";
 import { useTurns } from "../../turns";
 import { useAuth } from "../account/account-context";

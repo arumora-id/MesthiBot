@@ -4,15 +4,15 @@ import {
   DEFAULT_QUIT_GUARD,
   QUIT_GUARDS,
   type QuitGuard,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isOneOf } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@mesthibot/contracts/ipc";
+import { isDynamicRecord, isOneOf } from "@mesthibot/contracts/runtime-values";
+import { createMesthiBotLogger, toLogValue } from "@mesthibot/logging";
 import { Effect, Result, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/file-errors";
 import type { LoginItem, LoginItemFailure } from "./login-item";
 import { type PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preference-file";
 
-const logger = createOpenBotLogger("app-behavior");
+const logger = createMesthiBotLogger("app-behavior");
 
 export class AppBehaviorService {
   readonly #path: string;

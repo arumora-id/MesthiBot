@@ -6,9 +6,9 @@ import {
   type McpServerConfig,
   SKILL_CATEGORIES,
   type SkillCategory,
-} from "@openbot/contracts/ipc";
-import type { MarketplaceListingKind } from "@openbot/contracts/marketplace-links";
-import { errorReference } from "@openbot/user-errors";
+} from "@mesthibot/contracts/ipc";
+import type { MarketplaceListingKind } from "@mesthibot/contracts/marketplace-links";
+import { errorReference } from "@mesthibot/user-errors";
 import { createStore, onCleanup, onSettled, untrack } from "solid-js";
 import type { MarketplaceListing } from "./marketplace-listing";
 import type { MarketplaceApp, MarketplaceModel } from "./marketplace-model";

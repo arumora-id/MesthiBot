@@ -1,8 +1,8 @@
-import { ErrorReference, IconButton, X } from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import { PageHeader, type PageHeaderParent } from "@openbot/ui/features/window/PageHeader";
-import { useText } from "@openbot/ui/text";
-import { holdFlag } from "@openbot/ui/utils";
+import { ErrorReference, IconButton, X } from "@mesthibot/ui";
+import { createScrollFades } from "@mesthibot/ui/components/createScrollFades";
+import { PageHeader, type PageHeaderParent } from "@mesthibot/ui/features/window/PageHeader";
+import { useText } from "@mesthibot/ui/text";
+import { holdFlag } from "@mesthibot/ui/utils";
 import { createEffect, Match, onCleanup, onSettled, Show, Switch } from "solid-js";
 import { MarketplaceAgentPage } from "./MarketplaceAgentPage";
 import { AgentGroupPage } from "./MarketplaceAgents";

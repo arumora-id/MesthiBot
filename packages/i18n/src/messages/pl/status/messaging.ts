@@ -5,13 +5,13 @@ export const messages = {
   "status.messaging.working": "Pracuję nad tym…",
   "status.messaging.queued": "Oczekiwanie na zakończenie wcześniejszego żądania. Odpowiedź pojawi się tutaj.",
   "status.messaging.busy": "Czeka zbyt wiele żądań. Spróbuj ponownie później.",
-  "status.messaging.failed": "OpenBot nie mógł dokończyć tego żądania. Szczegóły są na hoście OpenBot.",
-  "status.messaging.noAnswer": "OpenBot zakończył pracę bez odpowiedzi tekstowej.",
-  "status.messaging.noAgent": "Żaden agent nie może tu jeszcze odpowiadać. Dodaj Slack Orchestrator w OpenBot.",
+  "status.messaging.failed": "MesthiBot nie mógł dokończyć tego żądania. Szczegóły są na hoście MesthiBot.",
+  "status.messaging.noAnswer": "MesthiBot zakończył pracę bez odpowiedzi tekstowej.",
+  "status.messaging.noAgent": "Żaden agent nie może tu jeszcze odpowiadać. Dodaj Slack Orchestrator w MesthiBot.",
   "status.messaging.delegated": "Członek zespołu nad tym pracuje. Odpowiedź pojawi się tutaj.",
   "status.messaging.stopped": "Zatrzymano.",
   "status.messaging.stop": "Zatrzymaj",
-  "status.messaging.approvalTitle": "OpenBot prosi o zatwierdzenie, aby kontynuować.",
+  "status.messaging.approvalTitle": "MesthiBot prosi o zatwierdzenie, aby kontynuować.",
   "status.messaging.approvalTitleTeammate": "Członek zespołu {agent} prosi o zatwierdzenie, aby kontynuować.",
   "status.messaging.approvalCommand": "Uruchomienie polecenia",
   "status.messaging.approvalFileChange": "Zmiana plików",
@@ -20,30 +20,30 @@ export const messages = {
   "status.messaging.deny": "Odrzuć",
   "status.messaging.approvedBy": "Zatwierdzone przez: {user}.",
   "status.messaging.deniedBy": "Odrzucone przez: {user}.",
-  "status.messaging.answeredOnHost": "Odpowiedziano na hoście OpenBot.",
+  "status.messaging.answeredOnHost": "Odpowiedziano na hoście MesthiBot.",
   "status.messaging.requestInactive": "To żądanie nie jest już aktywne.",
-  "status.messaging.onlyRequester": "Tylko {user} może to zrobić. Może też odpowiedzieć host OpenBot.",
-  "status.messaging.hostOnly": "Na to żądanie może odpowiedzieć tylko host OpenBot.",
+  "status.messaging.onlyRequester": "Tylko {user} może to zrobić. Może też odpowiedzieć host MesthiBot.",
+  "status.messaging.hostOnly": "Na to żądanie może odpowiedzieć tylko host MesthiBot.",
   "status.messaging.filesSkipped": "Niektóre pliki nie zostały wysłane: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "Odpowiada w Slacku i pyta zespół",
   "status.messaging.discordNoAgent":
-    "Żaden agent nie może tu jeszcze odpowiadać. Dodaj Discord Orchestrator w OpenBot.",
+    "Żaden agent nie może tu jeszcze odpowiadać. Dodaj Discord Orchestrator w MesthiBot.",
   "status.messaging.discordOrchestratorName": "Discord Orchestrator",
   "status.messaging.discordOrchestratorTitle": "Odpowiada na Discordzie i pyta zespół",
   "status.messaging.integrationsSection": "Integracje",
-  "status.messaging.signInReceived": "OpenBot otrzymał instalację Slack. Możesz zamknąć tę kartę.",
-  "status.messaging.signInUnknown": "OpenBot nie rozpoczął tej instalacji Slack. Rozpocznij ją ponownie w OpenBot.",
+  "status.messaging.signInReceived": "MesthiBot otrzymał instalację Slack. Możesz zamknąć tę kartę.",
+  "status.messaging.signInUnknown": "MesthiBot nie rozpoczął tej instalacji Slack. Rozpocznij ją ponownie w MesthiBot.",
   "status.messaging.telegramNoAgent":
-    "Żaden agent nie może tu jeszcze odpowiadać. W OpenBot otwórz Marketplace > Aplikacje > Telegram i kliknij Dodaj agenta.",
+    "Żaden agent nie może tu jeszcze odpowiadać. W MesthiBot otwórz Marketplace > Aplikacje > Telegram i kliknij Dodaj agenta.",
   "status.messaging.telegramLinked":
-    "OpenBot jest połączony z tym czatem. Oznacz {bot} lub odpowiedz na wiadomość OpenBot, aby zapytać agentów.",
+    "MesthiBot jest połączony z tym czatem. Oznacz {bot} lub odpowiedz na wiadomość MesthiBot, aby zapytać agentów.",
   "status.messaging.telegramNotLinked":
-    "OpenBot nie jest połączony z tym czatem. Aby go połączyć, otwórz aplikację OpenBot, przejdź do Marketplace → Aplikacje → Telegram i wybierz „Dodaj do grupy” lub „Otwórz czat prywatny”.",
+    "MesthiBot nie jest połączony z tym czatem. Aby go połączyć, otwórz aplikację MesthiBot, przejdź do Marketplace → Aplikacje → Telegram i wybierz „Dodaj do grupy” lub „Otwórz czat prywatny”.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Odpowiada w Telegramie i pyta zespół",
   "status.messaging.whatsappNoAgent":
-    "Żaden agent nie może tu jeszcze odpowiadać. Dodaj WhatsApp Orchestrator w OpenBot.",
+    "Żaden agent nie może tu jeszcze odpowiadać. Dodaj WhatsApp Orchestrator w MesthiBot.",
   "status.messaging.whatsappApprovalMenu": "Odpowiedz 1, aby zatwierdzić, lub 2, aby odrzucić.",
   "status.messaging.whatsappStopMenu": "Odpowiedz „stop”, aby zatrzymać.",
   "status.messaging.whatsappPairingCode":
@@ -51,13 +51,13 @@ export const messages = {
   "status.messaging.whatsappPairingApproved": "Możesz teraz wysyłać prośby na ten numer.",
   "status.messaging.whatsappOwnChat": "Wiadomość do siebie",
   "status.messaging.whatsappWelcomeOwn":
-    "👋 *OpenBot jest połączony*\n\nNapisz tutaj, aby poprosić swoich agentów. WhatsApp Orchestrator odpowiada albo przekazuje pracę właściwemu agentowi.\n\nWyślij *stop*, aby zatrzymać prośbę.",
+    "👋 *MesthiBot jest połączony*\n\nNapisz tutaj, aby poprosić swoich agentów. WhatsApp Orchestrator odpowiada albo przekazuje pracę właściwemu agentowi.\n\nWyślij *stop*, aby zatrzymać prośbę.",
   "status.messaging.whatsappWelcomeDedicated":
-    "👋 *OpenBot jest połączony*\n\nOsoby, na które pozwolisz w OpenBot, mogą już pisać na ten numer. Nowa osoba dostaje kod: zatwierdź go w OpenBot w sekcji Prośby.\n\nWyślij *stop*, aby zatrzymać prośbę.",
-  "status.messaging.whatsappOtherOpenBot":
-    "Z tym numerem WhatsApp jest połączony inny OpenBot, więc możesz dostać dwie odpowiedzi. Aby to naprawić, otwórz Połączone urządzenia w WhatsAppie na telefonie i wyloguj OpenBot, którego nie używasz.",
+    "👋 *MesthiBot jest połączony*\n\nOsoby, na które pozwolisz w MesthiBot, mogą już pisać na ten numer. Nowa osoba dostaje kod: zatwierdź go w MesthiBot w sekcji Prośby.\n\nWyślij *stop*, aby zatrzymać prośbę.",
+  "status.messaging.whatsappOtherMesthiBot":
+    "Z tym numerem WhatsApp jest połączony inny MesthiBot, więc możesz dostać dwie odpowiedzi. Aby to naprawić, otwórz Połączone urządzenia w WhatsAppie na telefonie i wyloguj MesthiBot, którego nie używasz.",
   "status.messaging.whatsappPaused":
-    "OpenBot przestał tu odpowiadać na 10 minut: w krótkim czasie przyszło za dużo wiadomości. Jeśli z tym numerem jest połączony inny OpenBot, otwórz Połączone urządzenia w WhatsAppie na telefonie i wyloguj OpenBot, którego nie używasz.",
+    "MesthiBot przestał tu odpowiadać na 10 minut: w krótkim czasie przyszło za dużo wiadomości. Jeśli z tym numerem jest połączony inny MesthiBot, otwórz Połączone urządzenia w WhatsAppie na telefonie i wyloguj MesthiBot, którego nie używasz.",
   "status.messaging.whatsappNotDelivered": "WhatsApp nie przyjął tej odpowiedzi, więc ta osoba jej nie dostała.",
   "status.messaging.whatsappPartlyDelivered":
     "WhatsApp nie przyjął całej tej odpowiedzi, więc ta osoba dostała tylko jej część.",

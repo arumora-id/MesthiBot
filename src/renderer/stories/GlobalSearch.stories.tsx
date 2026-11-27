@@ -1,4 +1,4 @@
-import { Bot, Hash, Palette, Settings, Store } from "@openbot/ui";
+import { Bot, Hash, Palette, Settings, Store } from "@mesthibot/ui";
 import {
   GlobalSearch,
   type GlobalSearchAction,
@@ -6,8 +6,8 @@ import {
   type GlobalSearchFile,
   type GlobalSearchPage,
   type GlobalSearchRoutine,
-} from "@openbot/ui/components/GlobalSearch";
-import type { AgentMessage, AgentProfile } from "@openbot/ui/data";
+} from "@mesthibot/ui/components/GlobalSearch";
+import type { AgentMessage, AgentProfile } from "@mesthibot/ui/data";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { requireFixture, STORY_AGENTS } from "../src/preview/fixtures";

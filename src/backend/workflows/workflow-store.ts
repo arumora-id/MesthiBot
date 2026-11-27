@@ -23,9 +23,9 @@ import {
   workflowGraphFormat,
   workflowGraphProblem,
   workflowUnknownFields,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord, isOneOf } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@mesthibot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord, isOneOf } from "@mesthibot/contracts/runtime-values";
+import { sourceText } from "@mesthibot/i18n/source";
 import { Schema } from "effect";
 import {
   checkedColumn,
@@ -35,7 +35,7 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "../database/database-rows";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { MesthiBotDatabase } from "../mesthibot-database";
 import { nodeTimezone } from "./workflow-graph";
 import { workflowTransaction } from "./workflow-transaction";
 
@@ -67,13 +67,13 @@ export interface DueWorkflowTrigger {
 }
 
 export interface WorkflowStoreOptions {
-  database: OpenBotDatabase;
+  database: MesthiBotDatabase;
   createId?: () => string;
   nextDueAt?: (schedule: RoutineSchedule, timezone: string | null, now: Date) => string | null;
 }
 
 export class WorkflowStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: MesthiBotDatabase;
   readonly #createId: () => string;
   readonly #nextDueAt: (schedule: RoutineSchedule, timezone: string | null, now: Date) => string | null;
 

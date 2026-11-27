@@ -1,7 +1,7 @@
-import { agentMentionRank } from "@openbot/contracts/agent-mention-rank";
-import { expandAttachmentReferences } from "@openbot/contracts/attachment-references";
-import { expandChatTagReferences } from "@openbot/contracts/chat-tag-references";
-import type { AppTextKey } from "@openbot/i18n";
+import { agentMentionRank } from "@mesthibot/contracts/agent-mention-rank";
+import { expandAttachmentReferences } from "@mesthibot/contracts/attachment-references";
+import { expandChatTagReferences } from "@mesthibot/contracts/chat-tag-references";
+import type { AppTextKey } from "@mesthibot/i18n";
 import {
   ArrowDown,
   ArrowRightToLine,
@@ -20,10 +20,10 @@ import {
   type Settings,
   Spinner,
   Tabs,
-} from "@openbot/ui";
-import type { AgentMessage, AgentProfile } from "@openbot/ui/data";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { useText } from "@openbot/ui/text";
+} from "@mesthibot/ui";
+import type { AgentMessage, AgentProfile } from "@mesthibot/ui/data";
+import { AgentAvatar } from "@mesthibot/ui/features/agents/AgentAvatar";
+import { useText } from "@mesthibot/ui/text";
 import { Dynamic, type JSX } from "@solidjs/web";
 import {
   type Accessor,

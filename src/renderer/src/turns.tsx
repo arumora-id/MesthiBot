@@ -10,10 +10,10 @@ import type {
   MediaApprovalRead,
   QueueSnapshot,
   RoutineFields,
-} from "@openbot/contracts/ipc";
-import type { AgentActiveQueues } from "@openbot/contracts/team-protocol/agent-active-queues-v1";
-import { approvalIsCut, withWholeApproval } from "@openbot/team-client/runtime-attention";
-import { currentText } from "@openbot/ui/text";
+} from "@mesthibot/contracts/ipc";
+import type { AgentActiveQueues } from "@mesthibot/contracts/team-protocol/agent-active-queues-v1";
+import { approvalIsCut, withWholeApproval } from "@mesthibot/team-client/runtime-attention";
+import { currentText } from "@mesthibot/ui/text";
 import { createEffect, createMemo, createSignal, createStore, untrack } from "solid-js";
 import { desktopAnalytics } from "./analytics";
 import { useAnsweredPrompts } from "./answered-prompts";

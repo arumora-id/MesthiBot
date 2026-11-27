@@ -1,10 +1,10 @@
-export const WEBHOOK_ROUTE_AUDIENCE = "openbot-webhook-route";
+export const WEBHOOK_ROUTE_AUDIENCE = "mesthibot-webhook-route";
 
 export const WEBHOOK_EVENTS_PATH = "/v1/webhooks";
 
-export const WEBHOOK_TIMESTAMP_HEADER = "x-openbot-timestamp";
-export const WEBHOOK_DELIVERY_ID_HEADER = "x-openbot-delivery-id";
-export const WEBHOOK_SIGNATURE_HEADER = "x-openbot-signature";
+export const WEBHOOK_TIMESTAMP_HEADER = "x-mesthibot-timestamp";
+export const WEBHOOK_DELIVERY_ID_HEADER = "x-mesthibot-delivery-id";
+export const WEBHOOK_SIGNATURE_HEADER = "x-mesthibot-signature";
 
 export const WEBHOOK_MAX_CLOCK_SKEW_SECONDS = 5 * 60;
 

@@ -2,7 +2,7 @@ import { createHmac } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { redactText } from "@openbot/logging";
+import { redactText } from "@mesthibot/logging";
 import { Schema } from "effect";
 import { connectClickHouse, credentials, type QueryResult, runQuery } from "./openpanel-sql";
 import { readScriptArguments } from "./script-arguments";
@@ -17,7 +17,7 @@ Options:
   --state <file>        with --discord: post the same worse rows of a release only once
   --max-age <hours>     stop with code 0 when <version> is older than this (for the scheduled run)`;
 
-const REPOSITORY = "nightly-labs/openbot";
+const REPOSITORY = "arumora-id/MesthiBot";
 const MAX_WINDOW_HOURS = 72;
 const MIN_STARTS = 200;
 const MIN_INSTALLS = 50;
@@ -160,7 +160,7 @@ async function publishedReleases(): Promise<Release[]> {
     response = await fetch(`https://api.github.com/repos/${REPOSITORY}/releases?per_page=50`, {
       headers: {
         Accept: "application/vnd.github+json",
-        "User-Agent": "openbot-release-health",
+        "User-Agent": "mesthibot-release-health",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       signal: AbortSignal.timeout(NETWORK_TIMEOUT_MS),
@@ -558,7 +558,7 @@ ${verdict(report)}
 
 function buildDirectory(): string {
   const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-  return join(projectRoot, ".openbot-build", "release-health");
+  return join(projectRoot, ".mesthibot-build", "release-health");
 }
 
 async function writeReport(report: Report): Promise<string> {

@@ -1,5 +1,5 @@
-import { isDetectionFolder, PROVIDER_DETECTION_LIMITS } from "@openbot/contracts/ipc";
-import { ItemGroup, SettingsSection, SwitchField, Text } from "@openbot/ui";
+import { isDetectionFolder, PROVIDER_DETECTION_LIMITS } from "@mesthibot/contracts/ipc";
+import { ItemGroup, SettingsSection, SwitchField, Text } from "@mesthibot/ui";
 import { createStore, flush, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { endpointUrlError } from "./custom-provider-form";

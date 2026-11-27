@@ -1,25 +1,25 @@
-import { agentTemplateIdFromWebAppSearch, WEB_APP_AGENT_TEMPLATE_PARAM } from "@openbot/contracts/agent-template-links";
-import { companySignInErrorKey, WEB_APP_COMPANY_SIGN_IN_ERROR_PARAM } from "@openbot/contracts/company-sign-in";
-import { type FirstTouch, readFirstTouch } from "@openbot/contracts/first-touch";
-import { inviteUrlFromWebAppSearch, WEB_APP_INVITE_FIELDS } from "@openbot/contracts/invite-links";
-import { type AppVariant, type CentralAuthState, type CentralAuthUser, isAvatarColor } from "@openbot/contracts/ipc";
+import { agentTemplateIdFromWebAppSearch, WEB_APP_AGENT_TEMPLATE_PARAM } from "@mesthibot/contracts/agent-template-links";
+import { companySignInErrorKey, WEB_APP_COMPANY_SIGN_IN_ERROR_PARAM } from "@mesthibot/contracts/company-sign-in";
+import { type FirstTouch, readFirstTouch } from "@mesthibot/contracts/first-touch";
+import { inviteUrlFromWebAppSearch, WEB_APP_INVITE_FIELDS } from "@mesthibot/contracts/invite-links";
+import { type AppVariant, type CentralAuthState, type CentralAuthUser, isAvatarColor } from "@mesthibot/contracts/ipc";
 import {
   type MarketplaceListingLink,
   marketplaceListingFromWebAppSearch,
   WEB_APP_MARKETPLACE_AGENT_PARAM,
   WEB_APP_MARKETPLACE_SKILL_PARAM,
-} from "@openbot/contracts/marketplace-links";
-import { pluginSlugFromWebAppSearch, WEB_APP_PLUGIN_PARAM } from "@openbot/contracts/plugin-links";
-import { forgetReferralCode, readReferralCode } from "@openbot/contracts/referral";
-import { isBoolean, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { formatLocale, resolveLocale } from "@openbot/i18n";
-import { sourceText } from "@openbot/i18n/source";
-import { markRemoteSync } from "@openbot/team-client/sync-profile";
-import { classifyFailure } from "@openbot/telemetry";
-import { NotificationObserver, Toaster, toast } from "@openbot/ui";
-import { AccountLogin } from "@openbot/ui/features/account/AccountLogin";
-import { AppLoadingScreen } from "@openbot/ui/features/account/AppLoadingScreen";
-import { currentText } from "@openbot/ui/text";
+} from "@mesthibot/contracts/marketplace-links";
+import { pluginSlugFromWebAppSearch, WEB_APP_PLUGIN_PARAM } from "@mesthibot/contracts/plugin-links";
+import { forgetReferralCode, readReferralCode } from "@mesthibot/contracts/referral";
+import { isBoolean, isDynamicRecord, isString } from "@mesthibot/contracts/runtime-values";
+import { formatLocale, resolveLocale } from "@mesthibot/i18n";
+import { sourceText } from "@mesthibot/i18n/source";
+import { markRemoteSync } from "@mesthibot/team-client/sync-profile";
+import { classifyFailure } from "@mesthibot/telemetry";
+import { NotificationObserver, Toaster, toast } from "@mesthibot/ui";
+import { AccountLogin } from "@mesthibot/ui/features/account/AccountLogin";
+import { AppLoadingScreen } from "@mesthibot/ui/features/account/AppLoadingScreen";
+import { currentText } from "@mesthibot/ui/text";
 import { Dynamic } from "@solidjs/web";
 import { createEffect, createSignal, createStore, onSettled, Show } from "solid-js";
 import type { DesktopAnalyticsProperties } from "../../analytics";
@@ -298,7 +298,7 @@ function WebAppContent(props: { createRuntime?: WebRuntimeFactory }) {
       headers: body
         ? {
             "Content-Type": "application/json",
-            "X-OpenBot-Browser": "1",
+            "X-MesthiBot-Browser": "1",
             ...(send?.idempotencyKey ? { "Idempotency-Key": send.idempotencyKey } : {}),
           }
         : {},
@@ -499,7 +499,7 @@ function WebAppContent(props: { createRuntime?: WebRuntimeFactory }) {
       method: "POST",
       credentials: "same-origin",
       cache: "no-store",
-      headers: { "Content-Type": "application/json", "X-OpenBot-Browser": "1" },
+      headers: { "Content-Type": "application/json", "X-MesthiBot-Browser": "1" },
       body: JSON.stringify({ email }),
     });
     const value = await response.json().catch(() => null);
@@ -551,7 +551,7 @@ function WebAppContent(props: { createRuntime?: WebRuntimeFactory }) {
     channel?.postMessage("session-changed");
   }
   onSettled(() => {
-    channel = new BroadcastChannel("openbot.web.session");
+    channel = new BroadcastChannel("mesthibot.web.session");
     channel.onmessage = () => {
       clearSession();
       void checkSession();

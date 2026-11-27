@@ -10,20 +10,20 @@
 }:
 
 let
-  pname = "openbot";
+  pname = "mesthibot";
   inherit (sources) version;
   system = stdenvNoCC.hostPlatform.system;
-  asset = sources.assets.${system} or (throw "OpenBot has no release for ${system}");
+  asset = sources.assets.${system} or (throw "MesthiBot has no release for ${system}");
 
   src = fetchurl {
-    url = "https://github.com/nightly-labs/openbot/releases/download/v${version}/${asset.name}";
+    url = "https://github.com/arumora-id/MesthiBot/releases/download/v${version}/${asset.name}";
     inherit (asset) hash;
   };
 
   meta = {
     description = "Local-first multi-agent desktop workspace for Codex, Claude, Grok and other coding agents";
-    homepage = "https://github.com/nightly-labs/openbot";
-    changelog = "https://github.com/nightly-labs/openbot/releases/tag/v${version}";
+    homepage = "https://github.com/arumora-id/MesthiBot";
+    changelog = "https://github.com/arumora-id/MesthiBot/releases/tag/v${version}";
     license = {
       shortName = "polyform-nc-10";
       fullName = "PolyForm Noncommercial License 1.0.0";
@@ -34,7 +34,7 @@ let
     };
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
     platforms = builtins.attrNames sources.assets;
-    mainProgram = "openbot";
+    mainProgram = "mesthibot";
   };
 
   contents = appimageTools.extract {
@@ -49,13 +49,13 @@ let
     // {
       inherit pname version meta;
       targetPkgs = pkgs: appimageTools.defaultFhsEnvArgs.targetPkgs pkgs ++ [ pkgs.libsecret ];
-      runScript = "${contents}/openbot";
+      runScript = "${contents}/mesthibot";
       extraInstallCommands = ''
-        install -Dm444 ${contents}/openbot.desktop $out/share/applications/openbot.desktop
-        substituteInPlace $out/share/applications/openbot.desktop \
-          --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=openbot %U'
+        install -Dm444 ${contents}/mesthibot.desktop $out/share/applications/mesthibot.desktop
+        substituteInPlace $out/share/applications/mesthibot.desktop \
+          --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=mesthibot %U'
         # The AppImage has only a 1600x1600 icon, a size that no icon theme lists.
-        install -Dm444 ${contents}/openbot.png $out/share/pixmaps/openbot.png
+        install -Dm444 ${contents}/mesthibot.png $out/share/pixmaps/mesthibot.png
       '';
     }
   );
@@ -82,8 +82,8 @@ let
     installPhase = ''
       runHook preInstall
       mkdir -p $out/Applications
-      cp -R OpenBot.app $out/Applications/
-      makeWrapper $out/Applications/OpenBot.app/Contents/MacOS/OpenBot $out/bin/openbot
+      cp -R MesthiBot.app $out/Applications/
+      makeWrapper $out/Applications/MesthiBot.app/Contents/MacOS/MesthiBot $out/bin/mesthibot
       runHook postInstall
     '';
   };

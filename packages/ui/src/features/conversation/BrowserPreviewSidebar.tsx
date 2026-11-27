@@ -1,9 +1,9 @@
-import type { BrowserPreview, BrowserTab } from "@openbot/contracts/ipc";
-import { Button, Maximize2, Monitor, Skeleton, X } from "@openbot/ui";
-import { PanelResizer } from "@openbot/ui/components/PanelResizer";
-import { SETTINGS_PANEL_DEFAULT } from "@openbot/ui/components/SettingsPanel";
-import { useText } from "@openbot/ui/text";
-import { holdFlag } from "@openbot/ui/utils";
+import type { BrowserPreview, BrowserTab } from "@mesthibot/contracts/ipc";
+import { Button, Maximize2, Monitor, Skeleton, X } from "@mesthibot/ui";
+import { PanelResizer } from "@mesthibot/ui/components/PanelResizer";
+import { SETTINGS_PANEL_DEFAULT } from "@mesthibot/ui/components/SettingsPanel";
+import { useText } from "@mesthibot/ui/text";
+import { holdFlag } from "@mesthibot/ui/utils";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, onSettled, Show, untrack } from "solid-js";
 

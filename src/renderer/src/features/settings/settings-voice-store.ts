@@ -19,9 +19,9 @@ import {
   type VoiceSettings,
   type VoiceTurnPause,
   type XaiSpeechVoice,
-} from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
-import { currentText } from "@openbot/ui/text";
+} from "@mesthibot/contracts/ipc";
+import { toast } from "@mesthibot/ui";
+import { currentText } from "@mesthibot/ui/text";
 import { createEffect, createStore } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 import { readAloud, stopSpeech } from "../speech/speech-playback";

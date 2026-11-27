@@ -5,53 +5,53 @@
 .github-star-toast {
   position: relative;
   display: grid;
-  gap: var(--openbot-space-2);
-  padding: var(--openbot-space-4);
-  border-radius: var(--openbot-radius-card);
-  background: var(--openbot-bg-surface-raised);
-  box-shadow: 0 0 0 1px var(--openbot-border);
-  color: var(--openbot-text-primary);
-  font-family: var(--openbot-font-sans);
-  font-size: var(--openbot-text-md);
-  line-height: var(--openbot-leading-md);
+  gap: var(--mesthibot-space-2);
+  padding: var(--mesthibot-space-4);
+  border-radius: var(--mesthibot-radius-card);
+  background: var(--mesthibot-bg-surface-raised);
+  box-shadow: 0 0 0 1px var(--mesthibot-border);
+  color: var(--mesthibot-text-primary);
+  font-family: var(--mesthibot-font-sans);
+  font-size: var(--mesthibot-text-md);
+  line-height: var(--mesthibot-leading-md);
 }
 
 .github-star-toast:has(.github-star-toast-actions) {
-  padding-bottom: var(--openbot-space-2);
+  padding-bottom: var(--mesthibot-space-2);
 }
 
 .github-star-toast-head {
   display: flex;
   align-items: center;
-  gap: var(--openbot-space-2);
-  padding-inline-end: var(--openbot-space-1);
+  gap: var(--mesthibot-space-2);
+  padding-inline-end: var(--mesthibot-space-1);
 }
 
 .github-star-toast-head > strong {
-  font-weight: var(--openbot-weight-semibold);
+  font-weight: var(--mesthibot-weight-semibold);
   text-wrap: balance;
 }
 
 .github-star-toast-mark {
-  width: var(--openbot-icon-lg);
-  height: var(--openbot-icon-lg);
+  width: var(--mesthibot-icon-lg);
+  height: var(--mesthibot-icon-lg);
   flex: none;
 }
 
 .github-star-toast-star {
-  color: var(--openbot-star-edge);
-  fill: var(--openbot-star);
+  color: var(--mesthibot-star-edge);
+  fill: var(--mesthibot-star);
 }
 
 .github-star-toast-body {
   margin: 0;
-  padding-inline-start: calc(var(--openbot-icon-lg) + var(--openbot-space-2));
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
+  padding-inline-start: calc(var(--mesthibot-icon-lg) + var(--mesthibot-space-2));
+  color: var(--mesthibot-text-secondary);
+  font-size: var(--mesthibot-text-sm);
+  line-height: var(--mesthibot-leading-sm);
   text-wrap: pretty;
 }
 
 .github-star-toast-actions {
-  margin-top: var(--openbot-space-1);
+  margin-top: var(--mesthibot-space-1);
 }

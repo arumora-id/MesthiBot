@@ -2,25 +2,25 @@ import type {
   InstanceTransferPreview,
   InstanceTransferResult,
   InstanceTransferSummary,
-  OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
+  MesthiBotDesktopApi,
+} from "@mesthibot/contracts/ipc";
+import { toast } from "@mesthibot/ui";
 import type {
   InstanceExportOptions,
   InstanceExportPhase,
   InstanceImportPhase,
   InstanceTransferScreen,
   TransferUploadState,
-} from "@openbot/ui/features/transfer/InstanceTransferView";
-import { currentText } from "@openbot/ui/text";
+} from "@mesthibot/ui/features/transfer/InstanceTransferView";
+import { currentText } from "@mesthibot/ui/text";
 import { createEffect, createStore, onCleanup } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 
 export type ServerTransferCalls = Omit<
-  OpenBotDesktopApi["instanceTransfer"],
+  MesthiBotDesktopApi["instanceTransfer"],
   "showExport" | "copy" | "onUploadProgress"
 > &
-  Partial<Pick<OpenBotDesktopApi["instanceTransfer"], "showExport" | "onUploadProgress">>;
+  Partial<Pick<MesthiBotDesktopApi["instanceTransfer"], "showExport" | "onUploadProgress">>;
 
 interface ServerTransferState {
   screen: InstanceTransferScreen;

@@ -1,4 +1,4 @@
-import type { AppAppearancePreference, AppFontFamily } from "@openbot/contracts/app-appearance";
+import type { AppAppearancePreference, AppFontFamily } from "@mesthibot/contracts/app-appearance";
 import { type Accessor, createSignal, onSettled } from "solid-js";
 import { appPort } from "./app-port";
 
@@ -7,8 +7,8 @@ function quotedFontFamily(font: AppFontFamily): string {
 }
 
 const FONT_PROPERTIES = [
-  { property: "--openbot-font-sans", fallback: "var(--openbot-font-sans-default)", field: "interfaceFont" },
-  { property: "--openbot-font-mono", fallback: "var(--openbot-font-mono-default)", field: "codeFont" },
+  { property: "--mesthibot-font-sans", fallback: "var(--mesthibot-font-sans-default)", field: "interfaceFont" },
+  { property: "--mesthibot-font-mono", fallback: "var(--mesthibot-font-mono-default)", field: "codeFont" },
 ] as const;
 
 export function applyAppFonts(preference: Pick<AppAppearancePreference, "interfaceFont" | "codeFont">): void {

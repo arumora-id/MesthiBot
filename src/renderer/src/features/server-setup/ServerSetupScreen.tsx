@@ -1,8 +1,8 @@
-import { AppLogo } from "@openbot/brand";
-import type { AppVariant, CentralAuthIssue, CentralAuthState } from "@openbot/contracts/ipc";
-import { Button } from "@openbot/ui";
-import { AccountLogin } from "@openbot/ui/features/account/AccountLogin";
-import { useText } from "@openbot/ui/text";
+import { AppLogo } from "@mesthibot/brand";
+import type { AppVariant, CentralAuthIssue, CentralAuthState } from "@mesthibot/contracts/ipc";
+import { Button } from "@mesthibot/ui";
+import { AccountLogin } from "@mesthibot/ui/features/account/AccountLogin";
+import { useText } from "@mesthibot/ui/text";
 import { createEffect, createStore, onCleanup, onSettled, Show } from "solid-js";
 import {
   NO_ANSWER,
@@ -15,9 +15,9 @@ import {
   text,
 } from "./server-setup-port";
 
-const APP_URL = "https://openbot.run/app";
-const PRODUCT_NAME = "OpenBot";
-const DEFAULT_SERVER_NAME = "OpenBot";
+const APP_URL = "https://mesthibot.mesthi.com/app";
+const PRODUCT_NAME = "MesthiBot";
+const DEFAULT_SERVER_NAME = "MesthiBot";
 const STATUS_POLL_MS = 2_000;
 const ERROR_POLL_MS = 10_000;
 

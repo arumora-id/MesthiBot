@@ -1,5 +1,5 @@
-import type { ServerSummary } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import type { ServerSummary } from "@mesthibot/contracts/ipc";
+import type { AppTextKey } from "@mesthibot/i18n";
 import {
   AppWindow,
   BellOff,
@@ -14,8 +14,8 @@ import {
   PanelLeft,
   Plus,
   Server,
-} from "@openbot/ui";
-import { SwapLabel } from "@openbot/ui/components/SwapLabel";
+} from "@mesthibot/ui";
+import { SwapLabel } from "@mesthibot/ui/components/SwapLabel";
 import { createEffect, createSignal, For, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { CreditAmount, CreditIcon } from "../credits/CreditIcon";

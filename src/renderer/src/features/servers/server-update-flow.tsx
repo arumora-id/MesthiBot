@@ -1,5 +1,5 @@
-import type { HostUpdateStatus, UpdateRestartMode } from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
+import type { HostUpdateStatus, UpdateRestartMode } from "@mesthibot/contracts/ipc";
+import { toast } from "@mesthibot/ui";
 import {
   type ServerUpdateBusy,
   ServerUpdateDialog,
@@ -7,9 +7,9 @@ import {
   type ServerUpdateFailure,
   type ServerUpdateStage,
   type ServerUpdateView,
-} from "@openbot/ui/features/servers/ServerUpdateDialog";
-import { restartReasonKey } from "@openbot/ui/features/updates/restart-reasons";
-import { currentText } from "@openbot/ui/text";
+} from "@mesthibot/ui/features/servers/ServerUpdateDialog";
+import { restartReasonKey } from "@mesthibot/ui/features/updates/restart-reasons";
+import { currentText } from "@mesthibot/ui/text";
 import { createEffect, createRoot, createSignal, createStore, onSettled, untrack } from "solid-js";
 import type { HostRestartView } from "../updates/host-restart-toast";
 import type { HostUpdateCalls } from "./ServerUpdatePanel";

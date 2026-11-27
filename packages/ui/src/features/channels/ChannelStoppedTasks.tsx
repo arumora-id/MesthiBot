@@ -1,6 +1,6 @@
-import { CHANNEL_ASSIGNMENT_LIMIT_ERROR, type ChannelMember, type ChannelTask } from "@openbot/contracts/ipc";
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
-import { Button, buttonVariants, DropdownMenu } from "@openbot/ui";
+import { CHANNEL_ASSIGNMENT_LIMIT_ERROR, type ChannelMember, type ChannelTask } from "@mesthibot/contracts/ipc";
+import { markdownPreviewText } from "@mesthibot/contracts/markdown-preview-text";
+import { Button, buttonVariants, DropdownMenu } from "@mesthibot/ui";
 import { For, Show } from "solid-js";
 import { useText } from "../../text";
 

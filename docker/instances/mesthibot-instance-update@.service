@@ -1,0 +1,8 @@
+[Unit]
+Description=Update MesthiBot instance %i
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/mesthibot-docker/instances/mesthibot-instance update-request %i
+TimeoutStartSec=45min

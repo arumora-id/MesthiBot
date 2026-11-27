@@ -1,17 +1,17 @@
-# @openbot/ui
+# @mesthibot/ui
 
-Internal SolidJS component library for OpenBot desktop, public web, and Storybook.
+Internal SolidJS component library for MesthiBot desktop, public web, and Storybook.
 The source files are moved from the desktop renderer; there is one implementation.
 
 ```tsx
-import { Button, Input } from "@openbot/ui";
-import { cx } from "@openbot/ui/utils";
-import { Sidebar } from "@openbot/ui/features/sidebar/Sidebar";
-import { AccountLogin } from "@openbot/ui/features/account/AccountLogin";
-import { ComposerEditor } from "@openbot/ui/features/conversation/ComposerEditor";
+import { Button, Input } from "@mesthibot/ui";
+import { cx } from "@mesthibot/ui/utils";
+import { Sidebar } from "@mesthibot/ui/features/sidebar/Sidebar";
+import { AccountLogin } from "@mesthibot/ui/features/account/AccountLogin";
+import { ComposerEditor } from "@mesthibot/ui/features/conversation/ComposerEditor";
 ```
 
-Load `@openbot/brand/tokens.css` and `@openbot/ui/styles.css` in the consumer stylesheet.
+Load `@mesthibot/brand/tokens.css` and `@mesthibot/ui/styles.css` in the consumer stylesheet.
 Tailwind consumers must scan `packages/ui/src`. Application styles still supply feature
 layouts and theme aliases. Use the repository's pinned Solid 2 runtime and patched Kobalte.
 

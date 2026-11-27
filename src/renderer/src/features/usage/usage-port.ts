@@ -1,10 +1,10 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { MesthiBotDesktopApi } from "@mesthibot/contracts/ipc";
 
 export interface UsagePort {
-  agent: Pick<OpenBotDesktopApi["agent"], "getHostAnalytics" | "listAgents" | "onScopedEvent">;
-  servers: Pick<OpenBotDesktopApi["servers"], "onEvent">;
+  agent: Pick<MesthiBotDesktopApi["agent"], "getHostAnalytics" | "listAgents" | "onScopedEvent">;
+  servers: Pick<MesthiBotDesktopApi["servers"], "onEvent">;
 }
 
 export function usagePort(): UsagePort {
-  return window.openbot;
+  return window.mesthibot;
 }

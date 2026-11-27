@@ -17,7 +17,7 @@ import {
   type VaultStatus,
   type VaultTwoStepCode,
   vaultItemAllows,
-} from "@openbot/contracts/ipc";
+} from "@mesthibot/contracts/ipc";
 import {
   normalizeTwoStepKey,
   parseTwoStepKey,
@@ -25,9 +25,9 @@ import {
   twoStepCode,
   twoStepKeySecret,
   twoStepRemainingMs,
-} from "@openbot/contracts/two-step-code";
-import { type SourceMessages, sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, registerSecretValues } from "@openbot/logging";
+} from "@mesthibot/contracts/two-step-code";
+import { type SourceMessages, sourceText } from "@mesthibot/i18n/source";
+import { createMesthiBotLogger, registerSecretValues } from "@mesthibot/logging";
 import { Effect, Semaphore } from "effect";
 import { type PasswordVault, PasswordVaultError, websiteMatchesOrigin, websiteUrl } from "../backend/password-vault";
 import type {
@@ -298,7 +298,7 @@ function replaceOrAdd<T extends { id: string }>(items: readonly T[], item: T): T
 
 export const VAULT_CSV_LIMIT = 4 * 1024 * 1024;
 
-const logger = createOpenBotLogger("vault");
+const logger = createMesthiBotLogger("vault");
 
 export interface VaultServiceOptions {
   store: VaultStore;

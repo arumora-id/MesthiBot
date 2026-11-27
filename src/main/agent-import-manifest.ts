@@ -1,11 +1,11 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { AGENT_IMPORT_LIMITS, isAgentImportKey, isRoutineSchedule, type RoutineSchedule } from "@openbot/contracts/ipc";
-import { isBoolean, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+import { INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
+import { AGENT_IMPORT_LIMITS, isAgentImportKey, isRoutineSchedule, type RoutineSchedule } from "@mesthibot/contracts/ipc";
+import { isBoolean, isDynamicRecord, isString } from "@mesthibot/contracts/runtime-values";
+import { sourceText } from "@mesthibot/i18n/source";
 import { isUnsafeArchivePath } from "./skill-package";
 
-export const AGENT_IMPORT_MANIFEST = "openbot-import.json";
-const FORMAT = "openbot-agent-import";
+export const AGENT_IMPORT_MANIFEST = "mesthibot-import.json";
+const FORMAT = "mesthibot-agent-import";
 const VERSION = 1;
 
 interface ImportRoutine {

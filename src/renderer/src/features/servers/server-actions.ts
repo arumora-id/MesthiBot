@@ -1,8 +1,8 @@
-import type { ServerSummary } from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import type { ServerActionCallbacks } from "@openbot/ui/features/servers/ServerActionItems";
-import type { HiddenServer } from "@openbot/ui/features/servers/ServerRail";
-import { useText } from "@openbot/ui/text";
+import type { ServerSummary } from "@mesthibot/contracts/ipc";
+import { classifyFailure } from "@mesthibot/telemetry";
+import type { ServerActionCallbacks } from "@mesthibot/ui/features/servers/ServerActionItems";
+import type { HiddenServer } from "@mesthibot/ui/features/servers/ServerRail";
+import { useText } from "@mesthibot/ui/text";
 import { actionToast } from "../../action-toast";
 import { usePlatform } from "../../platform";
 import { useSettings } from "../settings/settings-context";

@@ -1,0 +1,7 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+profile mesthibot "/{home/*/{Applications,Desktop,Downloads,.local/bin},opt/MesthiBot}/MesthiBot*.AppImage" flags=(unconfined) {
+  userns,
+  include if exists <local/mesthibot>
+}

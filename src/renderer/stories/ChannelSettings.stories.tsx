@@ -1,4 +1,4 @@
-import { Button, buttonVariants, Input, ItemActions, ItemGroup, Plus, Textarea } from "@openbot/ui";
+import { Button, buttonVariants, Input, ItemActions, ItemGroup, Plus, Textarea } from "@mesthibot/ui";
 import {
   SettingsField,
   SettingsLinkGroup,
@@ -6,16 +6,16 @@ import {
   SettingsPanel,
   SettingsPanelContent,
   SettingsPanelHeader,
-} from "@openbot/ui/components/SettingsPanel";
-import { ChannelContextActions } from "@openbot/ui/features/channels/ChannelContextActions";
-import { ChannelMemberRow } from "@openbot/ui/features/channels/ChannelMemberRow";
+} from "@mesthibot/ui/components/SettingsPanel";
+import { ChannelContextActions } from "@mesthibot/ui/features/channels/ChannelContextActions";
+import { ChannelMemberRow } from "@mesthibot/ui/features/channels/ChannelMemberRow";
 import { onCleanup } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { saveSidePanelWidth } from "../src/components/side-panel-width";
 import AgentSettingsPanel from "../src/features/conversation/AgentSettingsPanel";
 import { STORY_AGENT, STORY_AGENT_STATUS, STORY_AGENTS, STORY_MODELS, storyRuntimeSettings } from "./fixtures";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockMesthiBot } from "./mock-mesthibot";
 
 const members = STORY_AGENTS.slice(0, 4);
 
@@ -93,12 +93,12 @@ function ChannelPanelStory(props: { title: string; body: () => ReturnType<typeof
 }
 
 function AgentPanelStory() {
-  const previousApi = window.openbot;
-  const mock = createMockOpenBot({});
-  window.openbot = mock.api;
+  const previousApi = window.mesthibot;
+  const mock = createMockMesthiBot({});
+  window.mesthibot = mock.api;
   onCleanup(() => {
     mock.dispose();
-    window.openbot = previousApi;
+    window.mesthibot = previousApi;
   });
   return (
     <main class="conversation-panel agent-memories-story-stage" style="--settings-panel-width: 296px">

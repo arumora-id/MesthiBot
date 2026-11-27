@@ -1,6 +1,6 @@
-import { type AgentProviderId, agentProviderName } from "@openbot/contracts/agent-providers";
-import type { AppFormat } from "@openbot/i18n";
-import { Button, ErrorReference, Info, TriangleAlert } from "@openbot/ui";
+import { type AgentProviderId, agentProviderName } from "@mesthibot/contracts/agent-providers";
+import type { AppFormat } from "@mesthibot/i18n";
+import { Button, ErrorReference, Info, TriangleAlert } from "@mesthibot/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, Show } from "solid-js";
 import { createCodeSignInFallback } from "../../components/createCodeSignInFallback";

@@ -1,6 +1,6 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { LOCAL_SERVER_ID, type TestCompanySignInInput } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import { INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
+import { LOCAL_SERVER_ID, type TestCompanySignInInput } from "@mesthibot/contracts/ipc";
+import { sourceText } from "@mesthibot/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { CentralAuthManager } from "../central-auth-manager";
 import type { HostService } from "../host-service";

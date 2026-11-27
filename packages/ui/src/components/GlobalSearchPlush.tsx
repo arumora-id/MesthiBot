@@ -1,4 +1,4 @@
-import { PlushMascot } from "@openbot/ui";
+import { PlushMascot } from "@mesthibot/ui";
 import { createEffect, createSignal, onSettled } from "solid-js";
 import { prefersReducedMotion } from "../utils";
 

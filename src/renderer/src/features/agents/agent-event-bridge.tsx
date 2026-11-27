@@ -1,19 +1,19 @@
-import { providerDisplayName } from "@openbot/contracts/agent-providers";
+import { providerDisplayName } from "@mesthibot/contracts/agent-providers";
 import {
   type AgentEvent,
   type AgentRuntimeSnapshot,
   type AttachmentSummary,
   type ConversationMessage,
   LOCAL_SERVER_ID,
-} from "@openbot/contracts/ipc";
-import { cleanAgentMessageText } from "@openbot/team-client/agent-message-text";
-import { agentNotificationLevel } from "@openbot/team-client/agent-notifications";
-import { reconcileQueuesWithRuntimeWork } from "@openbot/team-client/dynamic-island-coordinator";
-import { approvalIsCut } from "@openbot/team-client/runtime-attention";
-import { classifyFailure } from "@openbot/telemetry";
-import { toast } from "@openbot/ui";
-import { currentText } from "@openbot/ui/text";
-import { classifyUserError } from "@openbot/user-errors";
+} from "@mesthibot/contracts/ipc";
+import { cleanAgentMessageText } from "@mesthibot/team-client/agent-message-text";
+import { agentNotificationLevel } from "@mesthibot/team-client/agent-notifications";
+import { reconcileQueuesWithRuntimeWork } from "@mesthibot/team-client/dynamic-island-coordinator";
+import { approvalIsCut } from "@mesthibot/team-client/runtime-attention";
+import { classifyFailure } from "@mesthibot/telemetry";
+import { toast } from "@mesthibot/ui";
+import { currentText } from "@mesthibot/ui/text";
+import { classifyUserError } from "@mesthibot/user-errors";
 import { flush, onSettled } from "solid-js";
 import { showNewAgentBackdrop } from "../../agent-backdrops";
 import { withoutAgent } from "../../app-message-projection";

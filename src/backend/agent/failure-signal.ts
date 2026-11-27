@@ -1,5 +1,5 @@
-import type { AgentProviderId } from "@openbot/contracts/agent-providers";
-import type { CauseCode } from "@openbot/telemetry";
+import type { AgentProviderId } from "@mesthibot/contracts/agent-providers";
+import type { CauseCode } from "@mesthibot/telemetry";
 
 export interface FailureContext {
   causeCode?: CauseCode;

@@ -1,6 +1,6 @@
-import { isFixedSourceText, sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
-import { type CauseCode, classifyFailure } from "@openbot/telemetry";
+import { isFixedSourceText, sourceText } from "@mesthibot/i18n/source";
+import { redactText } from "@mesthibot/logging";
+import { type CauseCode, classifyFailure } from "@mesthibot/telemetry";
 import type { AgentProvider } from "../agent-client";
 import { isSpentBalanceDiagnostic } from "./provider-diagnostics";
 import { providerLabel } from "./thread-items";

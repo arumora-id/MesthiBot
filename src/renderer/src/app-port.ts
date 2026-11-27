@@ -1,31 +1,31 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { MesthiBotDesktopApi } from "@mesthibot/contracts/ipc";
 import type { CompanySignInCalls } from "./features/servers/ServerCompanySignInSection";
 
 export interface AppPort {
-  getAppInfo: OpenBotDesktopApi["getAppInfo"];
-  getAppAppearancePreference: OpenBotDesktopApi["getAppAppearancePreference"];
-  getAppInterfaceSizePreference: OpenBotDesktopApi["getAppInterfaceSizePreference"];
-  getAppLanguagePreference: OpenBotDesktopApi["getAppLanguagePreference"];
-  getAppLogoColorPreference: OpenBotDesktopApi["getAppLogoColorPreference"];
-  listInstalledFonts: OpenBotDesktopApi["listInstalledFonts"];
-  onAppAppearancePreference: OpenBotDesktopApi["onAppAppearancePreference"];
-  onAppInterfaceSizePreference: OpenBotDesktopApi["onAppInterfaceSizePreference"];
-  onAppLanguagePreference: OpenBotDesktopApi["onAppLanguagePreference"];
-  onAppLogoColorPreference: OpenBotDesktopApi["onAppLogoColorPreference"];
-  openExternal: OpenBotDesktopApi["openExternal"];
-  getSentMessageStats: OpenBotDesktopApi["getSentMessageStats"];
-  reportRendererTiming: OpenBotDesktopApi["reportRendererTiming"];
-  openUrl: OpenBotDesktopApi["openUrl"];
-  openChatWindow: OpenBotDesktopApi["openChatWindow"];
-  getChatWindows: OpenBotDesktopApi["getChatWindows"];
-  onChatWindows: OpenBotDesktopApi["onChatWindows"];
-  onQuitShortcutHint: OpenBotDesktopApi["onQuitShortcutHint"];
-  setAppAppearancePreference: OpenBotDesktopApi["setAppAppearancePreference"];
-  setAppInterfaceSizePreference: OpenBotDesktopApi["setAppInterfaceSizePreference"];
-  setAppLanguagePreference: OpenBotDesktopApi["setAppLanguagePreference"];
-  setAppLogoColorPreference: OpenBotDesktopApi["setAppLogoColorPreference"];
+  getAppInfo: MesthiBotDesktopApi["getAppInfo"];
+  getAppAppearancePreference: MesthiBotDesktopApi["getAppAppearancePreference"];
+  getAppInterfaceSizePreference: MesthiBotDesktopApi["getAppInterfaceSizePreference"];
+  getAppLanguagePreference: MesthiBotDesktopApi["getAppLanguagePreference"];
+  getAppLogoColorPreference: MesthiBotDesktopApi["getAppLogoColorPreference"];
+  listInstalledFonts: MesthiBotDesktopApi["listInstalledFonts"];
+  onAppAppearancePreference: MesthiBotDesktopApi["onAppAppearancePreference"];
+  onAppInterfaceSizePreference: MesthiBotDesktopApi["onAppInterfaceSizePreference"];
+  onAppLanguagePreference: MesthiBotDesktopApi["onAppLanguagePreference"];
+  onAppLogoColorPreference: MesthiBotDesktopApi["onAppLogoColorPreference"];
+  openExternal: MesthiBotDesktopApi["openExternal"];
+  getSentMessageStats: MesthiBotDesktopApi["getSentMessageStats"];
+  reportRendererTiming: MesthiBotDesktopApi["reportRendererTiming"];
+  openUrl: MesthiBotDesktopApi["openUrl"];
+  openChatWindow: MesthiBotDesktopApi["openChatWindow"];
+  getChatWindows: MesthiBotDesktopApi["getChatWindows"];
+  onChatWindows: MesthiBotDesktopApi["onChatWindows"];
+  onQuitShortcutHint: MesthiBotDesktopApi["onQuitShortcutHint"];
+  setAppAppearancePreference: MesthiBotDesktopApi["setAppAppearancePreference"];
+  setAppInterfaceSizePreference: MesthiBotDesktopApi["setAppInterfaceSizePreference"];
+  setAppLanguagePreference: MesthiBotDesktopApi["setAppLanguagePreference"];
+  setAppLogoColorPreference: MesthiBotDesktopApi["setAppLogoColorPreference"];
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    MesthiBotDesktopApi["agent"],
     | "readConversationPage"
     | "searchConversationMessages"
     | "searchConversationFiles"
@@ -33,29 +33,29 @@ export interface AppPort {
     | "listAgents"
     | "onScopedEvent"
   >;
-  agentTemplates: Pick<OpenBotDesktopApi["agentTemplates"], "onOpenLink" | "takePendingLink">;
-  acpRegistry: OpenBotDesktopApi["acpRegistry"];
-  hostedSites: OpenBotDesktopApi["hostedSites"];
-  billing: OpenBotDesktopApi["billing"];
-  credits: OpenBotDesktopApi["credits"];
-  referral: OpenBotDesktopApi["referral"];
-  license: OpenBotDesktopApi["license"];
+  agentTemplates: Pick<MesthiBotDesktopApi["agentTemplates"], "onOpenLink" | "takePendingLink">;
+  acpRegistry: MesthiBotDesktopApi["acpRegistry"];
+  hostedSites: MesthiBotDesktopApi["hostedSites"];
+  billing: MesthiBotDesktopApi["billing"];
+  credits: MesthiBotDesktopApi["credits"];
+  referral: MesthiBotDesktopApi["referral"];
+  license: MesthiBotDesktopApi["license"];
   auth: CompanySignInCalls &
     Pick<
-      OpenBotDesktopApi["auth"],
+      MesthiBotDesktopApi["auth"],
       "listOwnerTransfers" | "acceptOwnerTransfer" | "declineOwnerTransfer" | "onOwnerTransfersChanged"
     >;
-  hostedServers: OpenBotDesktopApi["hostedServers"];
-  routineFeed: OpenBotDesktopApi["routineFeed"];
-  events: OpenBotDesktopApi["events"];
-  plugins: Pick<OpenBotDesktopApi["plugins"], "onOpenListing" | "takePendingListing">;
-  marketplace: Pick<OpenBotDesktopApi["marketplace"], "onOpenListing" | "takePendingListing">;
+  hostedServers: MesthiBotDesktopApi["hostedServers"];
+  routineFeed: MesthiBotDesktopApi["routineFeed"];
+  events: MesthiBotDesktopApi["events"];
+  plugins: Pick<MesthiBotDesktopApi["plugins"], "onOpenListing" | "takePendingListing">;
+  marketplace: Pick<MesthiBotDesktopApi["marketplace"], "onOpenListing" | "takePendingListing">;
   servers: Pick<
-    OpenBotDesktopApi["servers"],
+    MesthiBotDesktopApi["servers"],
     "onInvite" | "takePendingInvite" | "getOwnerTransfer" | "startOwnerTransfer" | "cancelOwnerTransfer"
   >;
 }
 
 export function appPort(): AppPort {
-  return window.openbot;
+  return window.mesthibot;
 }

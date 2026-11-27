@@ -1,9 +1,9 @@
-import { Button } from "@openbot/ui";
-import type { AgentProfile } from "@openbot/ui/data";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { StopIcon } from "@openbot/ui/features/conversation/ConversationIcons";
-import { VoiceWaveform } from "@openbot/ui/features/conversation/VoiceRecordingMorph";
-import { useText } from "@openbot/ui/text";
+import { Button } from "@mesthibot/ui";
+import type { AgentProfile } from "@mesthibot/ui/data";
+import { AgentAvatar } from "@mesthibot/ui/features/agents/AgentAvatar";
+import { StopIcon } from "@mesthibot/ui/features/conversation/ConversationIcons";
+import { VoiceWaveform } from "@mesthibot/ui/features/conversation/VoiceRecordingMorph";
+import { useText } from "@mesthibot/ui/text";
 
 export interface SpeakingBarProps {
   agent: AgentProfile;

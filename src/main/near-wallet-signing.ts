@@ -2,14 +2,14 @@ import { createHash, createPublicKey, randomBytes, timingSafeEqual, verify } fro
 import { createServer, type Server } from "node:http";
 import type { Socket } from "node:net";
 import type { Intent, SignedData } from "@near-intents-agent-api/sdk";
-import type { NearOwnerAction, NearPasskeyBackup } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { NearOwnerAction, NearPasskeyBackup } from "@mesthibot/contracts/ipc";
+import { sourceText } from "@mesthibot/i18n/source";
 import { z } from "zod";
 import { parseDeepLink } from "./deep-link-router";
 import type { NearOwner } from "./near-wallet-store";
 
 export const NEAR_SIGNING_PATH = "/near/sign";
-export const NEAR_PASSKEY_WALLET_ORIGIN = "https://nearintents.openbot.run";
+export const NEAR_PASSKEY_WALLET_ORIGIN = "https://mesthibot-nearintents.mesthi.com";
 const NEAR_SIGNATURE_DEV_PATH = "/near-signature";
 const NEAR_SIGNING_TIMEOUT_MS = 10 * 60_000;
 const LOOPBACK_ADDRESSES = new Set(["127.0.0.1", "[::1]"]);
@@ -343,7 +343,7 @@ export class NearOwnerSigning {
 
   #returnedLink(method: string | undefined, url: string | undefined): { nonce: string; data: string } | null {
     if (method !== "GET" || !url?.startsWith(`${NEAR_SIGNATURE_DEV_PATH}?`)) return null;
-    const link = parseDeepLink(`openbot://${url.replace(/^\/+/u, "")}`);
+    const link = parseDeepLink(`mesthibot://${url.replace(/^\/+/u, "")}`);
     const session = this.#session;
     if (link?.kind !== "near-signature" || !session || !timingSafeEqualText(session.nonce, link.nonce)) return null;
     return { nonce: link.nonce, data: link.data };

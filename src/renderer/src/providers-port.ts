@@ -1,30 +1,30 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { MesthiBotDesktopApi } from "@mesthibot/contracts/ipc";
 
 export interface ProvidersPort {
-  cancelProviderCodeLogin: OpenBotDesktopApi["cancelProviderCodeLogin"];
-  connectProvider: OpenBotDesktopApi["connectProvider"];
-  connectProviderInMainlandChina: OpenBotDesktopApi["connectProviderInMainlandChina"];
-  cancelProviderSignIn: OpenBotDesktopApi["cancelProviderSignIn"];
-  refreshAgentProviders: OpenBotDesktopApi["refreshAgentProviders"];
-  setProviderOn: OpenBotDesktopApi["setProviderOn"];
-  restartProvider: OpenBotDesktopApi["restartProvider"];
-  cancelProviderRestart: OpenBotDesktopApi["cancelProviderRestart"];
-  chooseInstalledCli: OpenBotDesktopApi["chooseInstalledCli"];
-  startProviderCodeLogin: OpenBotDesktopApi["startProviderCodeLogin"];
-  providerRuntimes: OpenBotDesktopApi["providerRuntimes"];
-  connectProviderAccount: OpenBotDesktopApi["connectProviderAccount"];
-  connectProviderAccountKey: OpenBotDesktopApi["connectProviderAccountKey"];
-  cancelProviderAccountSignIn: OpenBotDesktopApi["cancelProviderAccountSignIn"];
-  renameProviderAccount: OpenBotDesktopApi["renameProviderAccount"];
-  removeProviderAccount: OpenBotDesktopApi["removeProviderAccount"];
-  setProviderAccountPool: OpenBotDesktopApi["setProviderAccountPool"];
-  setLiveVoiceAccount: OpenBotDesktopApi["setLiveVoiceAccount"];
-  signOutProvider: OpenBotDesktopApi["signOutProvider"];
-  providerUsageResets: OpenBotDesktopApi["providerUsageResets"];
-  resetProviderUsage: OpenBotDesktopApi["resetProviderUsage"];
-  providerAdmin: OpenBotDesktopApi["providerAdmin"];
+  cancelProviderCodeLogin: MesthiBotDesktopApi["cancelProviderCodeLogin"];
+  connectProvider: MesthiBotDesktopApi["connectProvider"];
+  connectProviderInMainlandChina: MesthiBotDesktopApi["connectProviderInMainlandChina"];
+  cancelProviderSignIn: MesthiBotDesktopApi["cancelProviderSignIn"];
+  refreshAgentProviders: MesthiBotDesktopApi["refreshAgentProviders"];
+  setProviderOn: MesthiBotDesktopApi["setProviderOn"];
+  restartProvider: MesthiBotDesktopApi["restartProvider"];
+  cancelProviderRestart: MesthiBotDesktopApi["cancelProviderRestart"];
+  chooseInstalledCli: MesthiBotDesktopApi["chooseInstalledCli"];
+  startProviderCodeLogin: MesthiBotDesktopApi["startProviderCodeLogin"];
+  providerRuntimes: MesthiBotDesktopApi["providerRuntimes"];
+  connectProviderAccount: MesthiBotDesktopApi["connectProviderAccount"];
+  connectProviderAccountKey: MesthiBotDesktopApi["connectProviderAccountKey"];
+  cancelProviderAccountSignIn: MesthiBotDesktopApi["cancelProviderAccountSignIn"];
+  renameProviderAccount: MesthiBotDesktopApi["renameProviderAccount"];
+  removeProviderAccount: MesthiBotDesktopApi["removeProviderAccount"];
+  setProviderAccountPool: MesthiBotDesktopApi["setProviderAccountPool"];
+  setLiveVoiceAccount: MesthiBotDesktopApi["setLiveVoiceAccount"];
+  signOutProvider: MesthiBotDesktopApi["signOutProvider"];
+  providerUsageResets: MesthiBotDesktopApi["providerUsageResets"];
+  resetProviderUsage: MesthiBotDesktopApi["resetProviderUsage"];
+  providerAdmin: MesthiBotDesktopApi["providerAdmin"];
 }
 
 export function providersPort(): ProvidersPort {
-  return window.openbot;
+  return window.mesthibot;
 }

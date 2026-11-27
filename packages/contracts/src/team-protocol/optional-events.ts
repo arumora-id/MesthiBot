@@ -21,7 +21,7 @@ import { type LibraryFoldersEvent, libraryFoldersEvent } from "./library-folders
 import { type LiveVoiceEvent, liveVoiceEvent } from "./live-voice-v1";
 import { type MachineAlertEvent, machineAlertEvent } from "./machine-resources-v1";
 import { type MessagePinsEvent, messagePinsEvent } from "./message-pins-v1";
-import { type OpenBotCreditsEvent, openBotCreditsEvent } from "./openbot-credits-events-v1";
+import { type MesthiBotCreditsEvent, mesthiBotCreditsEvent } from "./mesthibot-credits-events-v1";
 import { type QuietTurnCompletedEvent, quietTurnEvent } from "./quiet-turn-v1";
 import { type RoutineFlowsEvent, routineFlowsEvent } from "./routine-flows-v1";
 import { type SidebarFoldersEvent, sidebarFoldersEvent } from "./sidebar-folders-v1";
@@ -54,7 +54,7 @@ export type OptionalTeamEvent =
   | LiveVoiceEvent
   | MachineAlertEvent
   | MessagePinsEvent
-  | OpenBotCreditsEvent
+  | MesthiBotCreditsEvent
   | SidebarPinsEvent
   | SidebarFoldersEvent
   | SkillsEvent
@@ -93,7 +93,7 @@ export function optionalTeamEvent(value: unknown, options?: OptionalTeamEventOpt
     liveVoiceEvent(value) ??
     machineAlertEvent(value) ??
     messagePinsEvent(value) ??
-    openBotCreditsEvent(value) ??
+    mesthiBotCreditsEvent(value) ??
     sidebarPinsEvent(value) ??
     sidebarFoldersEvent(value) ??
     skillsEvent(value) ??

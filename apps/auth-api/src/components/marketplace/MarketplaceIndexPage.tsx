@@ -1,10 +1,10 @@
-import type { MarketplaceAgentSummary, MarketplaceSkillSummary } from "@openbot/contracts/ipc";
-import { SKILL_CATEGORIES, type SkillCategory } from "@openbot/contracts/ipc-skills";
-import type { MarketplaceListingLink } from "@openbot/contracts/marketplace-links";
-import type { AppTextKey, AppTranslate, TranslatedLocale } from "@openbot/i18n";
-import { CATEGORY_LABELS } from "@openbot/ui/features/marketplace/marketplace-listing";
-import { Search } from "@openbot/ui/icons";
-import { useText } from "@openbot/ui/text";
+import type { MarketplaceAgentSummary, MarketplaceSkillSummary } from "@mesthibot/contracts/ipc";
+import { SKILL_CATEGORIES, type SkillCategory } from "@mesthibot/contracts/ipc-skills";
+import type { MarketplaceListingLink } from "@mesthibot/contracts/marketplace-links";
+import type { AppTextKey, AppTranslate, TranslatedLocale } from "@mesthibot/i18n";
+import { CATEGORY_LABELS } from "@mesthibot/ui/features/marketplace/marketplace-listing";
+import { Search } from "@mesthibot/ui/icons";
+import { useText } from "@mesthibot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { Link } from "@tanstack/solid-router";
 import { createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";

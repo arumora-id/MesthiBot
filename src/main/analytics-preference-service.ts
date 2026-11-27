@@ -1,5 +1,5 @@
-import type { CentralAuthState, CentralAuthUser } from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import type { CentralAuthState, CentralAuthUser } from "@mesthibot/contracts/ipc";
+import { createMesthiBotLogger, toLogValue } from "@mesthibot/logging";
 import { Effect, Semaphore } from "effect";
 import {
   readAnalyticsPreference,
@@ -9,7 +9,7 @@ import {
   writeAnalyticsPreference,
 } from "./analytics-preference-store";
 
-const logger = createOpenBotLogger("analytics-preference");
+const logger = createMesthiBotLogger("analytics-preference");
 
 export interface AnalyticsAccount {
   getState(): CentralAuthState;

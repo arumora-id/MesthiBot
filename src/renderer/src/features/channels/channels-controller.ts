@@ -5,10 +5,10 @@ import {
   type ChannelSummary,
   closedChannelTaskSequences,
   mergeChannelTasks,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import type { AgentProfile } from "@openbot/ui/data";
-import { currentText } from "@openbot/ui/text";
+} from "@mesthibot/contracts/ipc";
+import type { AppTextKey } from "@mesthibot/i18n";
+import type { AgentProfile } from "@mesthibot/ui/data";
+import { currentText } from "@mesthibot/ui/text";
 import { createEffect, createStore, flush, onSettled, reconcile, snapshot, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";

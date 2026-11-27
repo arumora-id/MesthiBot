@@ -1,9 +1,9 @@
-import type { BillingPlanId } from "@openbot/contracts/billing";
-import { type LicenseTier, pricingOrderSearch } from "@openbot/contracts/license";
-import type { TranslatedLocale } from "@openbot/i18n";
-import { Checkbox } from "@openbot/ui/checkbox";
-import { OrderForm, type OrderFormOrder } from "@openbot/ui/features/billing/OrderForm";
-import { TextProvider, useText } from "@openbot/ui/text";
+import type { BillingPlanId } from "@mesthibot/contracts/billing";
+import { type LicenseTier, pricingOrderSearch } from "@mesthibot/contracts/license";
+import type { TranslatedLocale } from "@mesthibot/i18n";
+import { Checkbox } from "@mesthibot/ui/checkbox";
+import { OrderForm, type OrderFormOrder } from "@mesthibot/ui/features/billing/OrderForm";
+import { TextProvider, useText } from "@mesthibot/ui/text";
 import { Link } from "@tanstack/solid-router";
 import { type Accessor, createSignal, createUniqueId, onSettled, Show } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";

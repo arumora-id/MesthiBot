@@ -1,11 +1,11 @@
-import { CHAT_VISUAL_PAGE_LIMIT, isChatVisualMimeType } from "@openbot/contracts/chat-visual";
+import { CHAT_VISUAL_PAGE_LIMIT, isChatVisualMimeType } from "@mesthibot/contracts/chat-visual";
 
 export function chatVisualPageUrl(previewUrl: string | null | undefined): string | undefined {
   if (!previewUrl) return undefined;
-  const local = /^openbot-attachment:\/\/file\/([^/?#]+)$/.exec(previewUrl);
-  if (local) return `openbot-visual://file/${local[1]}`;
-  const remote = /^openbot-remote-attachment:\/\/([^/?#]+)\/([^/?#]+)$/.exec(previewUrl);
-  if (remote) return `openbot-remote-visual://${remote[1]}/${remote[2]}`;
+  const local = /^mesthibot-attachment:\/\/file\/([^/?#]+)$/.exec(previewUrl);
+  if (local) return `mesthibot-visual://file/${local[1]}`;
+  const remote = /^mesthibot-remote-attachment:\/\/([^/?#]+)\/([^/?#]+)$/.exec(previewUrl);
+  if (remote) return `mesthibot-remote-visual://${remote[1]}/${remote[2]}`;
   return undefined;
 }
 

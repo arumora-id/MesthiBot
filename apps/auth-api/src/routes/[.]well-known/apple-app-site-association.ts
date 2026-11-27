@@ -5,15 +5,15 @@ const APPLE_APP_SITE_ASSOCIATION = {
     apps: [],
     details: [
       {
-        appID: "ZTRDTUL87R.app.openbot.desktop",
+        appID: "ZTRDTUL87R.app.mesthibot.desktop",
         paths: ["/join"],
       },
       {
-        appID: "ZTRDTUL87R.run.openbot.mobile",
+        appID: "ZTRDTUL87R.com.mesthi.mesthibot.mobile",
         paths: ["/join", "/agents/*"],
       },
       {
-        appID: "8A47NKRZSJ.run.openbot.mobile",
+        appID: "8A47NKRZSJ.com.mesthi.mesthibot.mobile",
         paths: ["/join", "/agents/*"],
       },
     ],

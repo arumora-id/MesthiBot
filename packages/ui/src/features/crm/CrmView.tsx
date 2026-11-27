@@ -1,7 +1,7 @@
-import type { CrmCustomer } from "@openbot/contracts/ipc";
-import { buttonVariants, CreditCard, DropdownMenu, IconButton, Plug, Plus, SlidingTabs, UsersRound } from "@openbot/ui";
-import { FileSearch } from "@openbot/ui/features/files/FileList";
-import { useText } from "@openbot/ui/text";
+import type { CrmCustomer } from "@mesthibot/contracts/ipc";
+import { buttonVariants, CreditCard, DropdownMenu, IconButton, Plug, Plus, SlidingTabs, UsersRound } from "@mesthibot/ui";
+import { FileSearch } from "@mesthibot/ui/features/files/FileList";
+import { useText } from "@mesthibot/ui/text";
 import { createEffect, createMemo, For, Show } from "solid-js";
 import { CrmCustomerPanel } from "./CrmCustomerPanel";
 import { CrmCustomers } from "./CrmCustomers";

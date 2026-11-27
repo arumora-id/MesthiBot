@@ -1,8 +1,8 @@
 import { version } from "../../../../package.json";
-import channelScreenshot from "../content/guides/media/openbot-101/a-channel.webp";
-import { OPENBOT_SITE_URL, openBotSoftwareApplication } from "./site-metadata";
+import channelScreenshot from "../content/guides/media/mesthibot-101/a-channel.webp";
+import { MESTHIBOT_SITE_URL, mesthiBotSoftwareApplication } from "./site-metadata";
 
-export const OPENBOT_SOFTWARE_APPLICATION = openBotSoftwareApplication({
+export const MESTHIBOT_SOFTWARE_APPLICATION = mesthiBotSoftwareApplication({
   version,
-  screenshot: new URL(channelScreenshot, OPENBOT_SITE_URL).toString(),
+  screenshot: new URL(channelScreenshot, MESTHIBOT_SITE_URL).toString(),
 });

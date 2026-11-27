@@ -1,8 +1,8 @@
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createMesthiBotLogger, toLogValue } from "@mesthibot/logging";
 import { Effect, Result } from "effect";
 import { type PasswordVault, PasswordVaultError, type VaultLogin } from "./password-vault";
 
-const logger = createOpenBotLogger("password-vault");
+const logger = createMesthiBotLogger("password-vault");
 
 export interface PasswordVaultSource {
   prefix: string;

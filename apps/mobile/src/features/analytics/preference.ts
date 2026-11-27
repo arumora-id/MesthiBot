@@ -1,14 +1,14 @@
-import { isBoolean, isDynamicRecord, isNumber } from "@openbot/contracts/runtime-values";
-import { currentAnalyticsInstallId, newAnalyticsInstallId } from "@openbot/telemetry";
+import { isBoolean, isDynamicRecord, isNumber } from "@mesthibot/contracts/runtime-values";
+import { currentAnalyticsInstallId, newAnalyticsInstallId } from "@mesthibot/telemetry";
 import { randomUUID } from "expo-crypto";
 import * as SecureStore from "expo-secure-store";
 import { create } from "zustand";
 import { mobileAnalytics } from "./mobile-analytics";
 
-const key = "openbot.mobile.analytics.v1";
-const accountPendingKey = "openbot.mobile.analytics.account-pending.v1";
-const keepOffKey = "openbot.mobile.analytics.keep-off.v1";
-const installIdKey = "openbot.mobile.analytics.install-id.v1";
+const key = "mesthibot.mobile.analytics.v1";
+const accountPendingKey = "mesthibot.mobile.analytics.account-pending.v1";
+const keepOffKey = "mesthibot.mobile.analytics.keep-off.v1";
+const installIdKey = "mesthibot.mobile.analytics.install-id.v1";
 const OPT_OUT_EVENT_LIMIT_MS = 2_000;
 export const useAnalyticsPreference = create<{ enabled: boolean; ready: boolean; saving: boolean }>(() => ({
   enabled: false,

@@ -1,8 +1,8 @@
 import * as SecureStore from "expo-secure-store";
 import { create } from "zustand";
 
-const key = "openbot.mobile.haptics.v1";
-const repliesKey = "openbot.mobile.haptics.replies.v1";
+const key = "mesthibot.mobile.haptics.v1";
+const repliesKey = "mesthibot.mobile.haptics.replies.v1";
 
 export const useHapticsPreference = create<{ enabled: boolean; replies: boolean; ready: boolean; saving: boolean }>(
   () => ({

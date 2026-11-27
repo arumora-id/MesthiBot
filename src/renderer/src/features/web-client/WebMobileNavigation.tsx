@@ -1,6 +1,6 @@
-import type { AppTextKey } from "@openbot/i18n";
-import { Button, Globe2, MessageCircle } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { AppTextKey } from "@mesthibot/i18n";
+import { Button, Globe2, MessageCircle } from "@mesthibot/ui";
+import { useText } from "@mesthibot/ui/text";
 import { Dynamic } from "@solidjs/web";
 import { For } from "solid-js";
 

@@ -1,11 +1,11 @@
-import { isUpdateActivePhase } from "@openbot/contracts/ipc";
-import { AGENT_TASKS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-tasks-v1";
-import { CRM_CAPABILITY } from "@openbot/contracts/team-protocol/crm-v1";
-import { creditsRailWallet } from "@openbot/ui/features/credits/credits-store";
-import { RailMoveCreditsDialog } from "@openbot/ui/features/credits/MoveCreditsDialog";
-import { ServerMenu } from "@openbot/ui/features/servers/ServerMenu";
-import { PageRail, type PageRailPage } from "@openbot/ui/features/window/PageRail";
-import { useText } from "@openbot/ui/text";
+import { isUpdateActivePhase } from "@mesthibot/contracts/ipc";
+import { AGENT_TASKS_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-tasks-v1";
+import { CRM_CAPABILITY } from "@mesthibot/contracts/team-protocol/crm-v1";
+import { creditsRailWallet } from "@mesthibot/ui/features/credits/credits-store";
+import { RailMoveCreditsDialog } from "@mesthibot/ui/features/credits/MoveCreditsDialog";
+import { ServerMenu } from "@mesthibot/ui/features/servers/ServerMenu";
+import { PageRail, type PageRailPage } from "@mesthibot/ui/features/window/PageRail";
+import { useText } from "@mesthibot/ui/text";
 import { createSignal, Show } from "solid-js";
 import { appPort } from "../../app-port";
 import { useLayout } from "../../layout";
@@ -88,10 +88,10 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
   const creditAgents = createCreditAgentsRail({
     server: activeServer,
     shown: () => windowPage.creditsAvailable(),
-    calls: window.openbot.hostAdmin,
+    calls: window.mesthibot.hostAdmin,
     asks: {
-      readMuted: (serverId) => window.openbot.agent.readCreditsAskMuted(serverId),
-      setMuted: (muted, serverId) => window.openbot.agent.setCreditsAskMuted({ muted }, serverId),
+      readMuted: (serverId) => window.mesthibot.agent.readCreditsAskMuted(serverId),
+      setMuted: (muted, serverId) => window.mesthibot.agent.setCreditsAskMuted({ muted }, serverId),
     },
   });
   function crmConnectorsAction(): ((button: HTMLElement) => void) | undefined {

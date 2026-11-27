@@ -5,9 +5,9 @@ import rootPackage from "../../package.json" with { type: "json" };
 import { X_PAGE_RULES_ROUTE } from "../../packages/contracts/src/browser-extension-x";
 import { lazyLanguageCatalogs } from "../../packages/i18n/src/vite-plugin";
 
-const PRODUCTION_API_URL = "https://api.openbot.run";
-const PRODUCTION_WEB_URL = "https://openbot.run";
-const PRODUCTION_ANALYTICS_URL = "https://analytics.openbot.run/api";
+const PRODUCTION_API_URL = "https://mesthibot-api.mesthi.com";
+const PRODUCTION_WEB_URL = "https://mesthibot.mesthi.com";
+const PRODUCTION_ANALYTICS_URL = "https://mesthibot-analytics.mesthi.com/api";
 
 function loopbackCaptureUrl(value: string | undefined): string | null {
   if (!value || !URL.canParse(value)) return null;
@@ -16,7 +16,7 @@ function loopbackCaptureUrl(value: string | undefined): string | null {
 }
 
 function analyticsUrl(apiUrl: string, development: boolean): string {
-  const capture = loopbackCaptureUrl(process.env.OPENBOT_ANALYTICS_CAPTURE_URL);
+  const capture = loopbackCaptureUrl(process.env.MESTHIBOT_ANALYTICS_CAPTURE_URL);
   if (capture) return capture;
   return !development && apiUrl === PRODUCTION_API_URL ? PRODUCTION_ANALYTICS_URL : "";
 }
@@ -25,17 +25,17 @@ const X_CONTENT_SCRIPT = "x-content.js";
 
 function extensionManifest(apiUrl: string, webUrl: string, development: boolean): Plugin {
   return {
-    name: "openbot-extension-manifest",
+    name: "mesthibot-extension-manifest",
     generateBundle() {
       const hostPermissions = [`${new URL(apiUrl).origin}/*`];
       if (development) hostPermissions.push("http://localhost/*", "http://127.0.0.1/*");
       const manifest = {
         manifest_version: 3,
-        name: development ? "OpenBot (Dev)" : "OpenBot",
-        description: "Chat with your OpenBot agents beside any page.",
+        name: development ? "MesthiBot (Dev)" : "MesthiBot",
+        description: "Chat with your MesthiBot agents beside any page.",
         version: rootPackage.version,
         icons: { 16: "icons/icon-16.png", 32: "icons/icon-32.png", 48: "icons/icon-48.png", 128: "icons/icon-128.png" },
-        action: { default_title: "OpenBot", default_icon: { 16: "icons/icon-16.png", 32: "icons/icon-32.png" } },
+        action: { default_title: "MesthiBot", default_icon: { 16: "icons/icon-16.png", 32: "icons/icon-32.png" } },
         side_panel: { default_path: "sidepanel.html" },
         background: { service_worker: "background.js", type: "module" },
         permissions: [
@@ -77,19 +77,19 @@ function extensionManifest(apiUrl: string, webUrl: string, development: boolean)
 
 function xContentScript(development: boolean): Plugin {
   return {
-    name: "openbot-x-content-script",
+    name: "mesthibot-x-content-script",
     apply: "build",
     async closeBundle() {
       await build({
         configFile: false,
         logLevel: "warn",
-        define: { __OPENBOT_X_NOTES__: JSON.stringify(development) },
+        define: { __MESTHIBOT_X_NOTES__: JSON.stringify(development) },
         build: {
           outDir: "dist",
           emptyOutDir: false,
           minify: !development,
           sourcemap: development ? "inline" : false,
-          lib: { entry: "src/x-content.ts", formats: ["iife"], name: "openbotX", fileName: () => X_CONTENT_SCRIPT },
+          lib: { entry: "src/x-content.ts", formats: ["iife"], name: "mesthibotX", fileName: () => X_CONTENT_SCRIPT },
         },
       });
     },
@@ -98,16 +98,16 @@ function xContentScript(development: boolean): Plugin {
 
 export default defineConfig(({ mode }) => {
   const development = mode === "development";
-  const apiUrl = process.env.VITE_OPENBOT_API_URL ?? PRODUCTION_API_URL;
-  const webUrl = process.env.VITE_OPENBOT_WEB_URL ?? (process.env.VITE_OPENBOT_API_URL ? apiUrl : PRODUCTION_WEB_URL);
+  const apiUrl = process.env.VITE_MESTHIBOT_API_URL ?? PRODUCTION_API_URL;
+  const webUrl = process.env.VITE_MESTHIBOT_WEB_URL ?? (process.env.VITE_MESTHIBOT_API_URL ? apiUrl : PRODUCTION_WEB_URL);
   return {
     base: "./",
     define: {
-      "import.meta.env.VITE_OPENBOT_API_URL": JSON.stringify(apiUrl),
-      "import.meta.env.VITE_OPENBOT_WEB_URL": JSON.stringify(webUrl),
-      "import.meta.env.VITE_OPENBOT_ANALYTICS_URL": JSON.stringify(analyticsUrl(apiUrl, development)),
-      "import.meta.env.VITE_OPENBOT_X_RULES_URL": JSON.stringify(
-        (development && process.env.VITE_OPENBOT_X_RULES_URL) || `${apiUrl}${X_PAGE_RULES_ROUTE}`,
+      "import.meta.env.VITE_MESTHIBOT_API_URL": JSON.stringify(apiUrl),
+      "import.meta.env.VITE_MESTHIBOT_WEB_URL": JSON.stringify(webUrl),
+      "import.meta.env.VITE_MESTHIBOT_ANALYTICS_URL": JSON.stringify(analyticsUrl(apiUrl, development)),
+      "import.meta.env.VITE_MESTHIBOT_X_RULES_URL": JSON.stringify(
+        (development && process.env.VITE_MESTHIBOT_X_RULES_URL) || `${apiUrl}${X_PAGE_RULES_ROUTE}`,
       ),
     },
     resolve: { dedupe: ["solid-js", "@solidjs/web", "@solidjs/signals"] },

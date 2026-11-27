@@ -11,11 +11,11 @@ export interface SocialNetwork {
 }
 
 export const SOCIAL_NETWORKS: Record<SocialNetworkId, SocialNetwork> = {
-  x: { id: "x", name: "X", handle: "@OpenBot_", kind: "profile", compose: "text" },
-  threads: { id: "threads", name: "Threads", handle: "@openbot.run", kind: "profile", compose: "text" },
-  linkedin: { id: "linkedin", name: "LinkedIn", handle: "OpenBot", kind: "profile", compose: "link" },
-  reddit: { id: "reddit", name: "Reddit", handle: "r/OpenBot_", kind: "community", compose: "text" },
-  instagram: { id: "instagram", name: "Instagram", handle: "@openbot.run", kind: "profile", compose: "copy" },
-  tiktok: { id: "tiktok", name: "TikTok", handle: "@openbot.run", kind: "profile", compose: "copy" },
-  facebook: { id: "facebook", name: "Facebook", handle: "OpenBot", kind: "profile", compose: "link" },
+  x: { id: "x", name: "X", handle: "@MesthiBot_", kind: "profile", compose: "text" },
+  threads: { id: "threads", name: "Threads", handle: "@mesthibot.mesthi.com", kind: "profile", compose: "text" },
+  linkedin: { id: "linkedin", name: "LinkedIn", handle: "MesthiBot", kind: "profile", compose: "link" },
+  reddit: { id: "reddit", name: "Reddit", handle: "r/MesthiBot_", kind: "community", compose: "text" },
+  instagram: { id: "instagram", name: "Instagram", handle: "@mesthibot.mesthi.com", kind: "profile", compose: "copy" },
+  tiktok: { id: "tiktok", name: "TikTok", handle: "@mesthibot.mesthi.com", kind: "profile", compose: "copy" },
+  facebook: { id: "facebook", name: "Facebook", handle: "MesthiBot", kind: "profile", compose: "link" },
 };

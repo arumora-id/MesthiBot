@@ -6,11 +6,11 @@ import {
   isAgentAnswer,
   latestTurnAnswer,
   type SpeechLanguage,
-} from "@openbot/contracts/ipc";
-import { speechLanguageOf } from "@openbot/contracts/speech-language";
-import { speechTextFromMarkdown } from "@openbot/contracts/speech-text";
-import { toast } from "@openbot/ui";
-import { currentText } from "@openbot/ui/text";
+} from "@mesthibot/contracts/ipc";
+import { speechLanguageOf } from "@mesthibot/contracts/speech-language";
+import { speechTextFromMarkdown } from "@mesthibot/contracts/speech-text";
+import { toast } from "@mesthibot/ui";
+import { currentText } from "@mesthibot/ui/text";
 import { desktopAnalytics } from "../../analytics";
 import { followSpeechModel, speechModelFindsLanguage } from "./speech-model";
 import {

@@ -1,14 +1,14 @@
-import { avatarHeadColor } from "@openbot/brand/bloub-avatar";
-import type { AgentEvent, AvatarColor, DynamicIslandAgentIdentity, TeamRealtimeEvent } from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+import { avatarHeadColor } from "@mesthibot/brand/bloub-avatar";
+import type { AgentEvent, AvatarColor, DynamicIslandAgentIdentity, TeamRealtimeEvent } from "@mesthibot/contracts/ipc";
+import { TEAM_API_ROUTES } from "@mesthibot/contracts/team-api-routes";
 import {
   LIVE_ACTIVITY_PUSH_ROUTES,
   type LiveActivityPushRegistration,
-} from "@openbot/contracts/team-protocol/live-activity-push-v1";
-import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import type { MobileTextKey, MobileTranslate } from "@openbot/i18n/mobile";
-import { redactText } from "@openbot/logging";
-import { DynamicIslandCoordinator } from "@openbot/team-client/dynamic-island-coordinator";
+} from "@mesthibot/contracts/team-protocol/live-activity-push-v1";
+import type { TeamProtocolV2Json } from "@mesthibot/contracts/team-protocol/v2";
+import type { MobileTextKey, MobileTranslate } from "@mesthibot/i18n/mobile";
+import { redactText } from "@mesthibot/logging";
+import { DynamicIslandCoordinator } from "@mesthibot/team-client/dynamic-island-coordinator";
 import {
   type AgentLiveActivityProps,
   fitLiveActivityProps,
@@ -21,8 +21,8 @@ import {
   liveActivityFileName,
   liveActivityIslandText,
   liveActivityView,
-} from "@openbot/team-client/live-activity-props";
-import { encodeLiveActivityBytes } from "@openbot/team-client/live-activity-seal";
+} from "@mesthibot/team-client/live-activity-props";
+import { encodeLiveActivityBytes } from "@mesthibot/team-client/live-activity-seal";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Alert } from "react-native";
 import { showFailureAlert } from "@/features/analytics/failure-reports";

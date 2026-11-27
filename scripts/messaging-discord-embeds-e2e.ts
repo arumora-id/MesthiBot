@@ -3,13 +3,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord } from "@mesthibot/contracts/runtime-values";
 import {
   DISCORD_MESSAGE_TEXT_LIMIT,
   type DiscordApiErrorCode,
   type DiscordApiRequest,
-} from "@openbot/contracts/signal-protocol/discord-api";
-import { registerSecretValue } from "@openbot/logging";
+} from "@mesthibot/contracts/signal-protocol/discord-api";
+import { registerSecretValue } from "@mesthibot/logging";
 import { Effect } from "effect";
 import {
   type DiscordRestRequest,
@@ -31,12 +31,12 @@ import {
   MessagingAdapterError,
   type MessagingIngress,
 } from "../src/backend/messaging/messaging-types";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { MesthiBotDatabase } from "../src/backend/mesthibot-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/messaging-discord-embeds-e2e");
+const OUT = resolve(import.meta.dirname, "../.mesthibot-build/messaging-discord-embeds-e2e");
 const REPORT = join(OUT, "report.json");
-const root = await mkdtemp(join(tmpdir(), "openbot-messaging-discord-embeds-"));
+const root = await mkdtemp(join(tmpdir(), "mesthibot-messaging-discord-embeds-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const APP = "300000000000000001";
@@ -118,7 +118,7 @@ const gateway = (t: string, d: unknown): Parameters<DiscordState["handle"]>[0] =
 signal.handle(
   gateway("READY", {
     v: 10,
-    user: { id: APP, username: "OpenBot", bot: true },
+    user: { id: APP, username: "MesthiBot", bot: true },
     application: { id: APP, flags: 0 },
     guilds: [{ id: GUILD, unavailable: true }],
     session_id: "session",
@@ -164,7 +164,7 @@ const credentials: MessagingCredentials = {
 };
 
 async function boot<T>(use: (threads: MessagingThreads) => Promise<T>): Promise<T> {
-  const database = new OpenBotDatabase(userData);
+  const database = new MesthiBotDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
@@ -240,13 +240,13 @@ async function post(threads: MessagingThreads, connection: string, args: Dynamic
 const embed = {
   title: "  Nightly report  ",
   description: `All checks passed. Key ${SECRET} is set.`,
-  url: "https://openbot.run/report",
+  url: "https://mesthibot.mesthi.com/report",
   color: 0x5865f2,
   timestamp: "2026-11-09T10:00:00.000Z",
-  author: { name: "OpenBot", icon_url: "https://openbot.run/icon.png" },
+  author: { name: "MesthiBot", icon_url: "https://mesthibot.mesthi.com/icon.png" },
   footer: { text: "Routine: nightly" },
-  thumbnail: { url: "https://openbot.run/thumb.png" },
-  image: { url: "https://openbot.run/chart.png" },
+  thumbnail: { url: "https://mesthibot.mesthi.com/thumb.png" },
+  image: { url: "https://mesthibot.mesthi.com/chart.png" },
   fields: [
     { name: "Passed", value: "41", inline: true },
     { name: "Failed", value: "0", inline: true },
@@ -335,7 +335,7 @@ try {
         { embeds: [{}] },
         { embeds: [{ title: "Link", url: "javascript:alert(1)" }] },
         { embeds: [{ title: "Color", color: 0x1000000 }] },
-        { embeds: [{ title: "Unknown", video: { url: "https://openbot.run/v.mp4" } }] },
+        { embeds: [{ title: "Unknown", video: { url: "https://mesthibot.mesthi.com/v.mp4" } }] },
         { embeds: Array.from({ length: 11 }, () => ({ title: "Many" })) },
         { embeds: [{ description: "d".repeat(4_000) }, { description: "d".repeat(2_001) }] },
       ];

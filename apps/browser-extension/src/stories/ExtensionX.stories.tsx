@@ -17,7 +17,7 @@ function ReplyArea(props: { state?: "armed" | "leaving"; text: string; label: st
       <span class="ext-story-x-label">{props.label}</span>
       <div class="ext-story-x-row">
         <div class="ext-story-x-box">{props.text}</div>
-        <button type="button" class="ext-story-x-button" data-openbot-x={props.state}>
+        <button type="button" class="ext-story-x-button" data-mesthibot-x={props.state}>
           Reply
         </button>
       </div>
@@ -26,11 +26,11 @@ function ReplyArea(props: { state?: "armed" | "leaving"; text: string; label: st
 }
 
 export const ReplyButton: Story = {
-  render: () => <ReplyArea text="Nice thread, thanks." label="Without @OpenBot_" />,
+  render: () => <ReplyArea text="Nice thread, thanks." label="Without @MesthiBot_" />,
 };
 
-export const ReplyButtonOpenBot: Story = {
-  render: () => <ReplyArea state="armed" text="@OpenBot_ is the claim in this thread true?" label="With @OpenBot_" />,
+export const ReplyButtonMesthiBot: Story = {
+  render: () => <ReplyArea state="armed" text="@MesthiBot_ is the claim in this thread true?" label="With @MesthiBot_" />,
 };
 
 export const ReplyButtonLeaving: Story = {

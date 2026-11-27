@@ -1,7 +1,7 @@
-import { type AppAppearance, isAppAppearance } from "@openbot/contracts/app-appearance";
-import type { AppLanguage } from "@openbot/contracts/app-language";
-import type { AvatarColor, CentralAuthUser } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import { type AppAppearance, isAppAppearance } from "@mesthibot/contracts/app-appearance";
+import type { AppLanguage } from "@mesthibot/contracts/app-language";
+import type { AvatarColor, CentralAuthUser } from "@mesthibot/contracts/ipc";
+import type { AppTextKey } from "@mesthibot/i18n";
 import {
   Button,
   CreditCard,
@@ -19,25 +19,25 @@ import {
   Tabs,
   toast,
   UserRound,
-} from "@openbot/ui";
-import { documentColorScheme } from "@openbot/ui/document-color-scheme";
-import { ReferralPanel } from "@openbot/ui/features/referral/ReferralPanel";
-import { createReferralStore, type ReferralCalls } from "@openbot/ui/features/referral/referral-store";
-import { AppearanceSelect } from "@openbot/ui/features/settings/AppearanceSelect";
-import { ACTION_SOUND_CHOICES, TASK_SOUND_CHOICES } from "@openbot/ui/features/settings/app-settings";
-import { ChatBackgroundSetting } from "@openbot/ui/features/settings/ChatBackgroundSetting";
-import { ChatBubbleStyleSelect } from "@openbot/ui/features/settings/ChatBubbleStyleSelect";
-import { OwnChatColorTrigger } from "@openbot/ui/features/settings/ChatColorSetting";
-import { LanguageSelect } from "@openbot/ui/features/settings/LanguageSelect";
-import { NotificationMatrix, NotificationScopeTitle } from "@openbot/ui/features/settings/NotificationMatrix";
-import { SendShortcutSelect } from "@openbot/ui/features/settings/SendShortcutSelect";
-import { SettingsDialogShell, type SettingsPagePlacement } from "@openbot/ui/features/settings/SettingsDialogShell";
-import { SettingsProfileTab } from "@openbot/ui/features/settings/SettingsProfileTab";
-import { SidebarChatOrderSelect } from "@openbot/ui/features/settings/SidebarChatOrderSelect";
-import { SoundChoiceSelect } from "@openbot/ui/features/settings/SoundChoiceSelect";
-import { createSettingsProfileStore } from "@openbot/ui/features/settings/stores/profile-store";
-import { TalkKeyRecorder } from "@openbot/ui/features/settings/TalkKeyRecorder";
-import { useText } from "@openbot/ui/text";
+} from "@mesthibot/ui";
+import { documentColorScheme } from "@mesthibot/ui/document-color-scheme";
+import { ReferralPanel } from "@mesthibot/ui/features/referral/ReferralPanel";
+import { createReferralStore, type ReferralCalls } from "@mesthibot/ui/features/referral/referral-store";
+import { AppearanceSelect } from "@mesthibot/ui/features/settings/AppearanceSelect";
+import { ACTION_SOUND_CHOICES, TASK_SOUND_CHOICES } from "@mesthibot/ui/features/settings/app-settings";
+import { ChatBackgroundSetting } from "@mesthibot/ui/features/settings/ChatBackgroundSetting";
+import { ChatBubbleStyleSelect } from "@mesthibot/ui/features/settings/ChatBubbleStyleSelect";
+import { OwnChatColorTrigger } from "@mesthibot/ui/features/settings/ChatColorSetting";
+import { LanguageSelect } from "@mesthibot/ui/features/settings/LanguageSelect";
+import { NotificationMatrix, NotificationScopeTitle } from "@mesthibot/ui/features/settings/NotificationMatrix";
+import { SendShortcutSelect } from "@mesthibot/ui/features/settings/SendShortcutSelect";
+import { SettingsDialogShell, type SettingsPagePlacement } from "@mesthibot/ui/features/settings/SettingsDialogShell";
+import { SettingsProfileTab } from "@mesthibot/ui/features/settings/SettingsProfileTab";
+import { SidebarChatOrderSelect } from "@mesthibot/ui/features/settings/SidebarChatOrderSelect";
+import { SoundChoiceSelect } from "@mesthibot/ui/features/settings/SoundChoiceSelect";
+import { createSettingsProfileStore } from "@mesthibot/ui/features/settings/stores/profile-store";
+import { TalkKeyRecorder } from "@mesthibot/ui/features/settings/TalkKeyRecorder";
+import { useText } from "@mesthibot/ui/text";
 import { createEffect, createSignal, onCleanup, Show } from "solid-js";
 import { readActionSoundChoice, setActionSoundChoice } from "../../action-sounds";
 import { setShowAgentSteps, useShowAgentSteps } from "../../agent-steps-preference";

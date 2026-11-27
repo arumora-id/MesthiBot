@@ -4,8 +4,8 @@ import {
   agentProviderName,
   agentSteersTurns,
   foreignProvider,
-} from "@openbot/contracts/agent-providers";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+} from "@mesthibot/contracts/agent-providers";
+import { INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
 import {
   type AgentBackupModels,
   type AgentBrowserProfile,
@@ -42,8 +42,8 @@ import {
   type UpdateAgentInput,
   widensAgentPermission,
   workspaceAccessEnforced,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@mesthibot/contracts/ipc";
+import type { AppTextKey } from "@mesthibot/i18n";
 import {
   ArrowLeftRight,
   Bell,
@@ -68,8 +68,8 @@ import {
   Switch,
   Text,
   toast,
-} from "@openbot/ui";
-import { normalizeAvatarFile } from "@openbot/ui/avatar-image";
+} from "@mesthibot/ui";
+import { normalizeAvatarFile } from "@mesthibot/ui/avatar-image";
 import {
   AVATAR_COLOR_CHOICES,
   AVATAR_EXPRESSIONS,
@@ -84,10 +84,10 @@ import {
   isAvatarColorChoice,
   SUPPORTED_AVATAR_SILHOUETTES,
   type SupportedAvatarSilhouetteId,
-} from "@openbot/ui/bloub-avatar";
-import { ProviderModelPicker } from "@openbot/ui/components/ProviderModelPicker";
-import { findModelOption } from "@openbot/ui/components/provider-accounts";
-import { ResizableTextarea } from "@openbot/ui/components/ResizableTextarea";
+} from "@mesthibot/ui/bloub-avatar";
+import { ProviderModelPicker } from "@mesthibot/ui/components/ProviderModelPicker";
+import { findModelOption } from "@mesthibot/ui/components/provider-accounts";
+import { ResizableTextarea } from "@mesthibot/ui/components/ResizableTextarea";
 import {
   SettingsField,
   SettingsLinkGroup,
@@ -95,16 +95,16 @@ import {
   SettingsPanel,
   SettingsPanelContent,
   SettingsPanelHeader,
-} from "@openbot/ui/components/SettingsPanel";
-import type { AgentProfile } from "@openbot/ui/data";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { InstructionsLimit, instructionsTooLong } from "@openbot/ui/features/agents/InstructionsLimit";
+} from "@mesthibot/ui/components/SettingsPanel";
+import type { AgentProfile } from "@mesthibot/ui/data";
+import { AgentAvatar } from "@mesthibot/ui/features/agents/AgentAvatar";
+import { InstructionsLimit, instructionsTooLong } from "@mesthibot/ui/features/agents/InstructionsLimit";
 import {
   type BrowserProfileChoice,
   BrowserProfileSelect,
   type BrowserProfileSelectProfile,
-} from "@openbot/ui/features/browser/BrowserProfileSelect";
-import { errorReference } from "@openbot/user-errors";
+} from "@mesthibot/ui/features/browser/BrowserProfileSelect";
+import { errorReference } from "@mesthibot/user-errors";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,

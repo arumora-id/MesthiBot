@@ -1,8 +1,8 @@
-import { type AgentTemplatePreview, isAgentTemplateCardPng } from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import { toast } from "@openbot/ui";
-import { PublishAgentDialog } from "@openbot/ui/features/agents/PublishAgentDialog";
-import { currentText } from "@openbot/ui/text";
+import { type AgentTemplatePreview, isAgentTemplateCardPng } from "@mesthibot/contracts/ipc";
+import { classifyFailure } from "@mesthibot/telemetry";
+import { toast } from "@mesthibot/ui";
+import { PublishAgentDialog } from "@mesthibot/ui/features/agents/PublishAgentDialog";
+import { currentText } from "@mesthibot/ui/text";
 import { createStore } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";

@@ -5,8 +5,8 @@ import {
   type AgentAccessLevels,
   type AgentAccessRole,
   agentAccessRank,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@mesthibot/contracts/ipc";
+import type { AppTextKey } from "@mesthibot/i18n";
 import {
   Button,
   buttonVariants,
@@ -32,7 +32,7 @@ import {
   ShieldCheck,
   Text,
   UsersRound,
-} from "@openbot/ui";
+} from "@mesthibot/ui";
 import type { JSX } from "@solidjs/web";
 import { createSignal, For, Show } from "solid-js";
 import type { AgentProfile } from "../../data";

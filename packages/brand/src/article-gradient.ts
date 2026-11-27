@@ -12,18 +12,18 @@ const DIM = "#6a6a6a";
 const CANVAS = "#1a1a1a";
 
 export const ARTICLE_GRADIENT_BRAND_HEXES = {
-  "--openbot-logo-production": LOGO_PRODUCTION,
-  "--openbot-warning": LOGO_DEV,
-  "--openbot-success": LOGO_PREVIEW,
-  "--openbot-accent": ACCENT,
-  "--openbot-unread-surface": UNREAD,
-  "--openbot-onboarding-desktop-indigo": INDIGO,
-  "--openbot-chart-series-grok": CYAN,
-  "--openbot-provider-claude": TERRACOTTA,
-  "--openbot-danger-text": CORAL,
-  "--openbot-badge-new": MAGENTA,
-  "--openbot-text-dim": DIM,
-  "--openbot-bg-canvas": CANVAS,
+  "--mesthibot-logo-production": LOGO_PRODUCTION,
+  "--mesthibot-warning": LOGO_DEV,
+  "--mesthibot-success": LOGO_PREVIEW,
+  "--mesthibot-accent": ACCENT,
+  "--mesthibot-unread-surface": UNREAD,
+  "--mesthibot-onboarding-desktop-indigo": INDIGO,
+  "--mesthibot-chart-series-grok": CYAN,
+  "--mesthibot-provider-claude": TERRACOTTA,
+  "--mesthibot-danger-text": CORAL,
+  "--mesthibot-badge-new": MAGENTA,
+  "--mesthibot-text-dim": DIM,
+  "--mesthibot-bg-canvas": CANVAS,
 } as const;
 
 const VIOLET_DEEP = "#7b3fa8";

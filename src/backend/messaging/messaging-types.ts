@@ -1,12 +1,12 @@
-import { AGENT_PROVIDERS, agentProviderName } from "@openbot/contracts/agent-providers";
-import type { MessagingConnectionState, MessagingPlatform } from "@openbot/contracts/ipc";
-import type { DiscordApiRequest, DiscordDelivery, DiscordEmbed } from "@openbot/contracts/signal-protocol/discord-api";
+import { AGENT_PROVIDERS, agentProviderName } from "@mesthibot/contracts/agent-providers";
+import type { MessagingConnectionState, MessagingPlatform } from "@mesthibot/contracts/ipc";
+import type { DiscordApiRequest, DiscordDelivery, DiscordEmbed } from "@mesthibot/contracts/signal-protocol/discord-api";
 import type {
   TelegramCallMethod,
   TelegramCallParams,
   TelegramCallResult,
-} from "@openbot/contracts/signal-protocol/telegram-route";
-import { isFixedSourceText, matchingSourceKeys, sourceText } from "@openbot/i18n/source";
+} from "@mesthibot/contracts/signal-protocol/telegram-route";
+import { isFixedSourceText, matchingSourceKeys, sourceText } from "@mesthibot/i18n/source";
 import { type Effect, Schema } from "effect";
 import type { MessagingOperationFailed } from "./messaging-service";
 import type { MessagingAnswerFile } from "./messaging-threads";

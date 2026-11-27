@@ -4,11 +4,11 @@ import { EventEmitter } from "node:events";
 import { access, open, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, isAbsolute, join, resolve } from "node:path";
-import { agentProviderName, type KeyOnlyProviderId } from "@openbot/contracts/agent-providers";
-import { type DynamicRecord, isBoolean, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, type LogValue, redactSecrets, redactText } from "@openbot/logging";
-import { type CauseCode, classifyFailure, httpStatusCause, structuredCause } from "@openbot/telemetry";
+import { agentProviderName, type KeyOnlyProviderId } from "@mesthibot/contracts/agent-providers";
+import { type DynamicRecord, isBoolean, isString } from "@mesthibot/contracts/runtime-values";
+import { sourceText } from "@mesthibot/i18n/source";
+import { createMesthiBotLogger, type LogValue, redactSecrets, redactText } from "@mesthibot/logging";
+import { type CauseCode, classifyFailure, httpStatusCause, structuredCause } from "@mesthibot/telemetry";
 import { Cause, Effect, Exit, Option, Schema, Scope, Semaphore } from "effect";
 import { CONTEXT_COMPACTION_THRESHOLD } from "./agent/context-compaction";
 import { withoutTurnContext } from "./agent/developer-instructions";
@@ -78,7 +78,7 @@ import type {
 } from "./provider-history";
 import { stopProcessTree } from "./windows-process-tree";
 
-const logger = createOpenBotLogger("provider-runtime");
+const logger = createMesthiBotLogger("provider-runtime");
 
 const extensionModels = new Set<string>();
 
@@ -1025,7 +1025,7 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
 
   #notify(method: string, thread: PiThread, params: DynamicRecord): void {
     const safe =
-      method === "openbot/usage" ||
+      method === "mesthibot/usage" ||
       method === "thread/tokenUsage/updated" ||
       method === "turn/started" ||
       method === "turn/completed"
@@ -1176,7 +1176,7 @@ export class PiAgentClient extends EventEmitter<ClientEvents> implements AgentCl
         }));
       }),
       Effect.map(({ tokens, cost }) =>
-        this.#notify("openbot/usage", thread, {
+        this.#notify("mesthibot/usage", thread, {
           usage: {
             inputTokens: tokens.input + tokens.cacheRead + tokens.cacheWrite,
             outputTokens: tokens.output,

@@ -1,4 +1,4 @@
-name: openbot-remote-dev
+name: mesthibot-remote-dev
 
 services:
   remote-api:

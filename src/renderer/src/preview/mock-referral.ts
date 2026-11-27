@@ -1,4 +1,4 @@
-import type { ReferralDesktopApi } from "@openbot/contracts/ipc";
+import type { ReferralDesktopApi } from "@mesthibot/contracts/ipc";
 import {
   REFERRAL_FRIEND_STATUSES,
   REFERRAL_PAGE_SIZE,
@@ -7,7 +7,7 @@ import {
   type ReferralFriendStatus,
   type ReferralState,
   referralMinimum,
-} from "@openbot/contracts/referral";
+} from "@mesthibot/contracts/referral";
 
 const OWN_CODE = "k7m2p9qx";
 
@@ -81,7 +81,7 @@ export function createMockReferral(friendCount = 45, now = Date.now()): Referral
       const page = Math.min(request.page, lastPage);
       return {
         available: true,
-        link: `https://openbot.run/?ref=${OWN_CODE}`,
+        link: `https://mesthibot.mesthi.com/?ref=${OWN_CODE}`,
         credit: [{ currency: "eur", amountMinor: 1240 }],
         earned: [{ currency: "eur", amountMinor: 8600 }],
         pending: [{ currency: "eur", amountMinor: 190 }],

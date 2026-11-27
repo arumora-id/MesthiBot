@@ -1,6 +1,6 @@
-import type { AgentProfile } from "@openbot/ui/data";
-import type { AgentStepsTrace } from "@openbot/ui/features/conversation/AgentSteps";
-import { useText } from "@openbot/ui/text";
+import type { AgentProfile } from "@mesthibot/ui/data";
+import type { AgentStepsTrace } from "@mesthibot/ui/features/conversation/AgentSteps";
+import { useText } from "@mesthibot/ui/text";
 import { currentDevicePlatform } from "../../send-shortcut-preference";
 import type { createTurnSteps } from "./turn-steps";
 

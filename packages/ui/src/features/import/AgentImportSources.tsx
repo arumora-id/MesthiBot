@@ -1,5 +1,5 @@
-import { ProviderLogo } from "@openbot/brand";
-import { Button, ChevronRight, Monitor } from "@openbot/ui";
+import { ProviderLogo } from "@mesthibot/brand";
+import { Button, ChevronRight, Monitor } from "@mesthibot/ui";
 import type { JSX } from "@solidjs/web";
 import { createUniqueId, Show } from "solid-js";
 import { useText } from "../../text";

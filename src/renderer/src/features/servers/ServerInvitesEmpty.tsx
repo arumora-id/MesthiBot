@@ -1,7 +1,7 @@
-import type { TeamInviteSummary } from "@openbot/contracts/ipc";
-import { Button, Heading } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+import type { TeamInviteSummary } from "@mesthibot/contracts/ipc";
+import { Button, Heading } from "@mesthibot/ui";
+import { useText } from "@mesthibot/ui/text";
+import { prefersReducedMotion } from "@mesthibot/ui/utils";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, onSettled } from "solid-js";
 

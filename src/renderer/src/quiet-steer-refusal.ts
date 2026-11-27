@@ -1,5 +1,5 @@
-import { matchingSourceKeys } from "@openbot/i18n";
-import { normalizeMessage } from "@openbot/user-errors/reference";
+import { matchingSourceKeys } from "@mesthibot/i18n";
+import { normalizeMessage } from "@mesthibot/user-errors/reference";
 
 const QUIET_STEER_REFUSALS: ReadonlySet<string> = new Set([
   "error.backend.steerRoutineRun",

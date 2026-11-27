@@ -1,7 +1,7 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AgentWait } from "@openbot/contracts/ipc";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+import { INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
+import type { AgentWait } from "@mesthibot/contracts/ipc";
+import type { DynamicRecord } from "@mesthibot/contracts/runtime-values";
+import { sourceText } from "@mesthibot/i18n/source";
 import {
   databaseRow,
   databaseRows,
@@ -9,14 +9,14 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "../database/database-rows";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { MesthiBotDatabase } from "../mesthibot-database";
 
 export class AgentWaitError extends Error {}
 
 export class AgentWaitLimitError extends AgentWaitError {}
 
 export interface AgentWaitStoreOptions {
-  database: OpenBotDatabase;
+  database: MesthiBotDatabase;
   createId?: () => string;
   now?: () => Date;
 }
@@ -30,7 +30,7 @@ export interface OpenAgentWaitInput {
 }
 
 export class AgentWaitStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: MesthiBotDatabase;
   readonly #createId: () => string;
   readonly #now: () => Date;
 

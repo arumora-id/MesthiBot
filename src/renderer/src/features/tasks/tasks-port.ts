@@ -5,7 +5,7 @@ import type {
   AgentTasksSnapshot,
   ConversationSnapshot,
   StartAgentTaskInput,
-} from "@openbot/contracts/ipc";
+} from "@mesthibot/contracts/ipc";
 import { noteAgentRequest } from "../../agent-requests";
 
 export type TaskEvent = Extract<
@@ -37,25 +37,25 @@ export interface TasksSource {
 
 export function desktopTasksSource(): TasksSource {
   return {
-    list: (agentId, serverId) => window.openbot.agent.listTasks(agentId, serverId),
-    read: (input, serverId) => window.openbot.agent.readTask(input, serverId),
+    list: (agentId, serverId) => window.mesthibot.agent.listTasks(agentId, serverId),
+    read: (input, serverId) => window.mesthibot.agent.readTask(input, serverId),
     start: (input, serverId) => {
       noteAgentRequest(serverId, input.agentId);
-      return window.openbot.agent.startTask(input, serverId);
+      return window.mesthibot.agent.startTask(input, serverId);
     },
     send: (input, serverId) => {
       noteAgentRequest(serverId, input.agentId);
-      return window.openbot.agent.sendMessage(input, serverId);
+      return window.mesthibot.agent.sendMessage(input, serverId);
     },
-    stop: (input, serverId) => window.openbot.agent.stopTask(input, serverId),
-    close: (input, serverId) => window.openbot.agent.closeTask(input, serverId),
-    reopen: (input, serverId) => window.openbot.agent.reopenTask(input, serverId),
+    stop: (input, serverId) => window.mesthibot.agent.stopTask(input, serverId),
+    close: (input, serverId) => window.mesthibot.agent.closeTask(input, serverId),
+    reopen: (input, serverId) => window.mesthibot.agent.reopenTask(input, serverId),
     onEvent(serverId, apply, reload) {
-      const unsubscribe = window.openbot.agent.onScopedEvent((scoped) => {
+      const unsubscribe = window.mesthibot.agent.onScopedEvent((scoped) => {
         if (scoped.serverId === serverId && isTaskEvent(scoped.event)) apply(scoped.event);
       });
       let online = true;
-      const reconnect = window.openbot.servers.onEvent((servers) => {
+      const reconnect = window.mesthibot.servers.onEvent((servers) => {
         const now = servers.some((server) => server.id === serverId && server.state === "online");
         if (now && !online) reload();
         online = now;

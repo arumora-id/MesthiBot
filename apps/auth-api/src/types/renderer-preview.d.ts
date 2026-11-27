@@ -1,10 +1,10 @@
-declare module "@openbot/renderer-preview" {
+declare module "@mesthibot/renderer-preview" {
   import type { JSX } from "@solidjs/web";
 
-  export interface OpenBotPlaygroundProps {
+  export interface MesthiBotPlaygroundProps {
     variant?: "default" | "landing";
     theme?: "dark" | "light";
   }
 
-  export function OpenBotPlayground(props: OpenBotPlaygroundProps): JSX.Element;
+  export function MesthiBotPlayground(props: MesthiBotPlaygroundProps): JSX.Element;
 }

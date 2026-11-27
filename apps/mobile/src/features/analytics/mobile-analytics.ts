@@ -1,4 +1,4 @@
-import { ANALYTICS_GENERATIONS } from "@openbot/telemetry";
+import { ANALYTICS_GENERATIONS } from "@mesthibot/telemetry";
 import type { TrackHandlerPayload } from "@openpanel/react-native";
 import { Platform } from "react-native";
 import { nativeApplication, nativeApplicationVersion, nativeBuildVersion } from "@/shared/lib/native-application";
@@ -56,7 +56,7 @@ export const mobileAnalytics = new MobileAnalytics(() => {
     return null;
   const { OpenPanel }: typeof import("@openpanel/react-native") = require("@openpanel/react-native");
   const client = new OpenPanel({
-    apiUrl: "https://analytics.openbot.run/api",
+    apiUrl: "https://mesthibot-analytics.mesthi.com/api",
     clientId,
     clientSecret,
     filter: filterMobilePayload,

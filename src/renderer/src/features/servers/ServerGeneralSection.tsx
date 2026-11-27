@@ -1,5 +1,5 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AvatarImageInput, ServerAppearance } from "@openbot/contracts/ipc";
+import { INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
+import type { AvatarImageInput, ServerAppearance } from "@mesthibot/contracts/ipc";
 import {
   Button,
   buttonVariants,
@@ -16,13 +16,13 @@ import {
   Popover,
   SettingsSection,
   Text,
-} from "@openbot/ui";
-import { avatarImageDataUrl, normalizeAvatarFile } from "@openbot/ui/avatar-image";
-import { LeaveServerDialog } from "@openbot/ui/features/servers/LeaveServerDialog";
-import { ServerAppearancePicker } from "@openbot/ui/features/servers/ServerAppearancePicker";
-import { ServerLogo } from "@openbot/ui/features/servers/ServerLogo";
-import { ServerPlushLogo } from "@openbot/ui/server-plush-logo";
-import { useText } from "@openbot/ui/text";
+} from "@mesthibot/ui";
+import { avatarImageDataUrl, normalizeAvatarFile } from "@mesthibot/ui/avatar-image";
+import { LeaveServerDialog } from "@mesthibot/ui/features/servers/LeaveServerDialog";
+import { ServerAppearancePicker } from "@mesthibot/ui/features/servers/ServerAppearancePicker";
+import { ServerLogo } from "@mesthibot/ui/features/servers/ServerLogo";
+import { ServerPlushLogo } from "@mesthibot/ui/server-plush-logo";
+import { useText } from "@mesthibot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { type Accessor, createStore, Show, snapshot } from "solid-js";
 import { actionToast } from "../../action-toast";

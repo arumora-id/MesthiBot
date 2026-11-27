@@ -1,8 +1,8 @@
-import type { OpenBotDesktopApi, ServerSummary } from "@openbot/contracts/ipc";
+import type { MesthiBotDesktopApi, ServerSummary } from "@mesthibot/contracts/ipc";
 
 export interface ServersPort {
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    MesthiBotDesktopApi["agent"],
     | "getStatus"
     | "listAgents"
     | "listConversationReads"
@@ -26,20 +26,20 @@ export interface ServersPort {
     | "saveMcpSignInApp"
     | "removeMcpSignInApp"
   >;
-  events: OpenBotDesktopApi["events"];
-  auth: Pick<OpenBotDesktopApi["auth"], "onEvent">;
-  browser: Pick<OpenBotDesktopApi["browser"], "setVisible">;
+  events: MesthiBotDesktopApi["events"];
+  auth: Pick<MesthiBotDesktopApi["auth"], "onEvent">;
+  browser: Pick<MesthiBotDesktopApi["browser"], "setVisible">;
   hostAdmin: Pick<
-    OpenBotDesktopApi["hostAdmin"],
+    MesthiBotDesktopApi["hostAdmin"],
     "cancelUpdate" | "getUpdateStatus" | "restartHost" | "rotateHostKey" | "startUpdate" | "updateIdentity"
   >;
   hostedServers: Pick<
-    OpenBotDesktopApi["hostedServers"],
+    MesthiBotDesktopApi["hostedServers"],
     "list" | "openCheckout" | "openCustomCheckout" | "restart" | "wake"
   >;
-  localServers: OpenBotDesktopApi["localServers"];
+  localServers: MesthiBotDesktopApi["localServers"];
   host: Pick<
-    OpenBotDesktopApi["host"],
+    MesthiBotDesktopApi["host"],
     | "configure"
     | "getRemoteControlPolicy"
     | "getStatus"
@@ -52,13 +52,13 @@ export interface ServersPort {
     | "stopRemoteControl"
     | "updateIdentity"
   >;
-  notifications: Pick<OpenBotDesktopApi["notifications"], "onOpened" | "onWorkflowOpened">;
+  notifications: Pick<MesthiBotDesktopApi["notifications"], "onOpened" | "onWorkflowOpened">;
   remoteDesktop: Pick<
-    OpenBotDesktopApi["remoteDesktop"],
+    MesthiBotDesktopApi["remoteDesktop"],
     "checkSetup" | "connect" | "disconnect" | "list" | "openSetup" | "test"
   >;
   servers: Pick<
-    OpenBotDesktopApi["servers"],
+    MesthiBotDesktopApi["servers"],
     | "getPresenceFor"
     | "join"
     | "list"
@@ -76,29 +76,29 @@ export interface ServersPort {
 }
 
 export function serversPort(): ServersPort {
-  return window.openbot;
+  return window.mesthibot;
 }
 
 export type ServerAdminPort = Pick<
-  OpenBotDesktopApi["host"],
+  MesthiBotDesktopApi["host"],
   "getPresence" | "listMembers" | "listInvites" | "createInvite" | "updateMember" | "removeMember" | "revokeInvite"
 >;
 
 export function serverAdminPort(server: Pick<ServerSummary, "id" | "kind">): ServerAdminPort {
-  if (server.kind === "local") return window.openbot.host;
+  if (server.kind === "local") return window.mesthibot.host;
   const serverId = server.id;
   return {
-    getPresence: () => window.openbot.servers.getPresenceFor(serverId),
-    listMembers: () => window.openbot.servers.listMembers(serverId),
-    listInvites: () => window.openbot.servers.listInvites(serverId),
-    createInvite: (input) => window.openbot.servers.createInvite(input, serverId),
-    updateMember: (input) => window.openbot.servers.updateMember(input, serverId),
-    removeMember: (memberId) => window.openbot.servers.removeMember(memberId, serverId),
-    revokeInvite: (inviteId) => window.openbot.servers.revokeInvite(inviteId, serverId),
+    getPresence: () => window.mesthibot.servers.getPresenceFor(serverId),
+    listMembers: () => window.mesthibot.servers.listMembers(serverId),
+    listInvites: () => window.mesthibot.servers.listInvites(serverId),
+    createInvite: (input) => window.mesthibot.servers.createInvite(input, serverId),
+    updateMember: (input) => window.mesthibot.servers.updateMember(input, serverId),
+    removeMember: (memberId) => window.mesthibot.servers.removeMember(memberId, serverId),
+    revokeInvite: (inviteId) => window.mesthibot.servers.revokeInvite(inviteId, serverId),
   };
 }
 
 export async function activeServerId(): Promise<string> {
-  if (!window.openbot) return "local";
-  return (await window.openbot.servers.list()).find((item) => item.active)?.id ?? "local";
+  if (!window.mesthibot) return "local";
+  return (await window.mesthibot.servers.list()).find((item) => item.active)?.id ?? "local";
 }

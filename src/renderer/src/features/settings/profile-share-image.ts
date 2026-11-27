@@ -1,14 +1,14 @@
-import type { CentralAuthUser } from "@openbot/contracts/ipc";
+import type { CentralAuthUser } from "@mesthibot/contracts/ipc";
 import {
   heatLevel,
   heatmapMonths,
   heatmapWeeks,
   type ProfileDay,
   type ProfileStats,
-} from "@openbot/team-client/profile-stats";
-import { userInitials } from "@openbot/ui";
-import { usageCompact } from "@openbot/ui/features/usage/usage-format";
-import { currentText } from "@openbot/ui/text";
+} from "@mesthibot/team-client/profile-stats";
+import { userInitials } from "@mesthibot/ui";
+import { usageCompact } from "@mesthibot/ui/features/usage/usage-format";
+import { currentText } from "@mesthibot/ui/text";
 import { drawLogo, ellipsize, FONT } from "../agent-templates/agent-template-card";
 
 const WIDTH = 1200;
@@ -62,14 +62,14 @@ function shareColors(): ShareColors {
     return value;
   };
   return {
-    surface: token("--openbot-paper"),
-    text: token("--openbot-paper-text"),
-    muted: token("--openbot-paper-text-muted"),
-    border: token("--openbot-paper-border"),
-    accent: token("--openbot-accent"),
-    accentSoft: token("--openbot-accent-soft"),
-    logo: token("--openbot-logo-production"),
-    logoEye: token("--openbot-logo-production-eye"),
+    surface: token("--mesthibot-paper"),
+    text: token("--mesthibot-paper-text"),
+    muted: token("--mesthibot-paper-text-muted"),
+    border: token("--mesthibot-paper-border"),
+    accent: token("--mesthibot-accent"),
+    accentSoft: token("--mesthibot-accent-soft"),
+    logo: token("--mesthibot-logo-production"),
+    logoEye: token("--mesthibot-logo-production-eye"),
   };
 }
 

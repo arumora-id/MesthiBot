@@ -1,10 +1,10 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
 import type {
   CreateLocalSkillInput,
   InstallLocalSkillInput,
   LocalSkillRevisionInput,
   ReviseLocalSkillInput,
-} from "@openbot/contracts/ipc";
+} from "@mesthibot/contracts/ipc";
 import { z } from "zod";
 import {
   createSkillSchema,

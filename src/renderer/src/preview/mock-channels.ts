@@ -1,4 +1,4 @@
-import { leadingAddress } from "@openbot/contracts/chat-tag-references";
+import { leadingAddress } from "@mesthibot/contracts/chat-tag-references";
 import type {
   AgentEvent,
   Channel,
@@ -21,16 +21,16 @@ import type {
   TestChannelRoutineInput,
   UpdateChannelMemoryInput,
   UpdateChannelRoutineInput,
-} from "@openbot/contracts/ipc";
+} from "@mesthibot/contracts/ipc";
 import {
   CONTEXT_RESET_ITEM_TYPE,
   channelRoutingConversationEventItemType,
   isContextResetMarker,
   withBrowserMember,
-} from "@openbot/contracts/ipc";
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
-import { sourceText } from "@openbot/i18n/source";
-import { avatarImageDataUrl } from "@openbot/ui/avatar-image";
+} from "@mesthibot/contracts/ipc";
+import { markdownPreviewText } from "@mesthibot/contracts/markdown-preview-text";
+import { sourceText } from "@mesthibot/i18n/source";
+import { avatarImageDataUrl } from "@mesthibot/ui/avatar-image";
 
 function storedPicture(channel: Channel | undefined): Pick<Channel, "icon" | "imageUrl"> {
   return {

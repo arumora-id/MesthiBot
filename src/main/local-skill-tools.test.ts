@@ -1,13 +1,13 @@
-import type { InstalledSkill } from "@openbot/contracts/ipc";
-import { redactText, registerSecretValue } from "@openbot/logging";
+import type { InstalledSkill } from "@mesthibot/contracts/ipc";
+import { redactText, registerSecretValue } from "@mesthibot/logging";
 import { Effect } from "effect";
 import { describe, expect, it } from "vitest";
 import { keepSkillIdsReadable } from "./local-skill-tools";
 
-const SAVED_PASSWORD = "openbot";
-const CURATED_ID = "openbot-curated-skill-daily-brief";
-const GITHUB_ID = `github:openbot/skills@${"a".repeat(40)}:skills/openbot-notes`;
-const WORKSPACE_ID = "home:openbot-notes";
+const SAVED_PASSWORD = "mesthibot";
+const CURATED_ID = "mesthibot-curated-skill-daily-brief";
+const GITHUB_ID = `github:mesthibot/skills@${"a".repeat(40)}:skills/mesthibot-notes`;
+const WORKSPACE_ID = "home:mesthibot-notes";
 
 function installed(skillId: string, origin: NonNullable<InstalledSkill["origin"]>): InstalledSkill {
   return {

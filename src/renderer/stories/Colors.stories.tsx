@@ -1,32 +1,32 @@
-import { Badge, Heading, Text } from "@openbot/ui";
+import { Badge, Heading, Text } from "@mesthibot/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
 const colors = [
-  ["Canvas", "--openbot-bg-canvas"],
-  ["Surface", "--openbot-bg-surface"],
-  ["Control", "--openbot-bg-control"],
-  ["Border", "--openbot-border-strong"],
-  ["Accent", "--openbot-accent"],
-  ["Success", "--openbot-success"],
-  ["Warning", "--openbot-warning"],
-  ["Danger", "--openbot-danger"],
+  ["Canvas", "--mesthibot-bg-canvas"],
+  ["Surface", "--mesthibot-bg-surface"],
+  ["Control", "--mesthibot-bg-control"],
+  ["Border", "--mesthibot-border-strong"],
+  ["Accent", "--mesthibot-accent"],
+  ["Success", "--mesthibot-success"],
+  ["Warning", "--mesthibot-warning"],
+  ["Danger", "--mesthibot-danger"],
 ] as const;
 
 const accentBlue = [
-  ["Accent", "--openbot-accent", "Filled buttons, switches, the send control"],
-  ["Accent hover", "--openbot-accent-hover", "Hover on a filled control"],
-  ["Accent text", "--openbot-accent-text", "Links, and the blue word in a badge"],
-  ["Accent soft", "--openbot-accent-soft", "Badge and selected-row fills"],
-  ["Accent strong", "--openbot-accent-strong", "Selection rings, glows and gradient stops"],
-  ["Border focus", "--openbot-border-focus", "Focus ring on an interactive edge"],
-  ["Focus tint", "--openbot-focus-tint", "The ring's outer glow"],
+  ["Accent", "--mesthibot-accent", "Filled buttons, switches, the send control"],
+  ["Accent hover", "--mesthibot-accent-hover", "Hover on a filled control"],
+  ["Accent text", "--mesthibot-accent-text", "Links, and the blue word in a badge"],
+  ["Accent soft", "--mesthibot-accent-soft", "Badge and selected-row fills"],
+  ["Accent strong", "--mesthibot-accent-strong", "Selection rings, glows and gradient stops"],
+  ["Border focus", "--mesthibot-border-focus", "Focus ring on an interactive edge"],
+  ["Focus tint", "--mesthibot-focus-tint", "The ring's outer glow"],
 ] as const;
 
 const accentPink = [
-  ["Badge new", "--openbot-badge-new", "The word in a New pill"],
-  ["Badge new soft", "--openbot-badge-new-soft", "Its fill"],
+  ["Badge new", "--mesthibot-badge-new", "The word in a New pill"],
+  ["Badge new soft", "--mesthibot-badge-new-soft", "Its fill"],
 ] as const;
 
 const meta = {

@@ -4,6 +4,6 @@
     "modules": ["ThemeSnapshotModule"]
   },
   "android": {
-    "modules": ["run.openbot.themesnapshot.ThemeSnapshotModule"]
+    "modules": ["com.mesthi.mesthibot.themesnapshot.ThemeSnapshotModule"]
   }
 }

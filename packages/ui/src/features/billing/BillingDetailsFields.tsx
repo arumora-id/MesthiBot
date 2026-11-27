@@ -5,8 +5,8 @@ import {
   isEuVatCountry,
   normalizeVatId,
   vatIdPrefix,
-} from "@openbot/contracts/billing-details";
-import { Field, Input, Label, SearchSelect } from "@openbot/ui";
+} from "@mesthibot/contracts/billing-details";
+import { Field, Input, Label, SearchSelect } from "@mesthibot/ui";
 import { createMemo, createSignal, createUniqueId, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 

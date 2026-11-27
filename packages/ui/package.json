@@ -1,5 +1,5 @@
 {
-  "name": "@openbot/ui",
+  "name": "@mesthibot/ui",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -252,8 +252,8 @@
     "./features/custom-providers/ProviderDetectionSettings": "./src/features/custom-providers/ProviderDetectionSettings.tsx",
     "./features/custom-providers/custom-acp-agent-form": "./src/features/custom-providers/custom-acp-agent-form.ts",
     "./features/custom-providers/custom-provider-presets": "./src/features/custom-providers/custom-provider-presets.ts",
-    "./features/dynamic-island/OpenBotDynamicIsland": "./src/features/dynamic-island/OpenBotDynamicIsland.tsx",
-    "./features/dynamic-island/openbot-dynamic-island-motion": "./src/features/dynamic-island/openbot-dynamic-island-motion.ts",
+    "./features/dynamic-island/MesthiBotDynamicIsland": "./src/features/dynamic-island/MesthiBotDynamicIsland.tsx",
+    "./features/dynamic-island/mesthibot-dynamic-island-motion": "./src/features/dynamic-island/mesthibot-dynamic-island-motion.ts",
     "./features/remote-desktop/RemoteCompatibilityScreen": "./src/features/remote-desktop/RemoteCompatibilityScreen.tsx",
     "./features/servers/AddServerDialog": "./src/features/servers/AddServerDialog.tsx",
     "./features/servers/CreateLocalServerDialog": "./src/features/servers/CreateLocalServerDialog.tsx",
@@ -578,16 +578,16 @@
     "./features/conversation/ConversationHeader": "./src/features/conversation/ConversationHeader.tsx"
   },
   "dependencies": {
-    "@openbot/contracts": "workspace:*",
+    "@mesthibot/contracts": "workspace:*",
     "@kobalte/core": "catalog:",
     "class-variance-authority": "catalog:",
     "lucide-solid": "catalog:",
     "solid-sonner": "catalog:",
     "solid-recharts": "catalog:",
     "qrcode": "catalog:",
-    "@openbot/brand": "workspace:*",
-    "@openbot/team-client": "workspace:*",
-    "@openbot/user-errors": "workspace:*",
+    "@mesthibot/brand": "workspace:*",
+    "@mesthibot/team-client": "workspace:*",
+    "@mesthibot/user-errors": "workspace:*",
     "@norbert_bodziony/bloub": "catalog:",
     "@speed-highlight/core": "catalog:",
     "katex": "catalog:",
@@ -596,8 +596,8 @@
     "mermaid": "catalog:",
     "@tanstack/virtual-core": "catalog:",
     "zod": "catalog:",
-    "@openbot/i18n": "workspace:*",
-    "@openbot/telemetry": "workspace:*"
+    "@mesthibot/i18n": "workspace:*",
+    "@mesthibot/telemetry": "workspace:*"
   },
   "peerDependencies": {
     "solid-js": "2.0.3",

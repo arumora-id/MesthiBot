@@ -1,4 +1,4 @@
-import type { ServerNotificationLevel } from "@openbot/contracts/ipc";
+import type { ServerNotificationLevel } from "@mesthibot/contracts/ipc";
 import {
   Button,
   Item,
@@ -10,14 +10,14 @@ import {
   SettingsSection,
   SwitchField,
   toast,
-} from "@openbot/ui";
+} from "@mesthibot/ui";
 import {
   ACTION_SOUND_CHOICES,
   type GeneralSettingsValue,
   TASK_SOUND_CHOICES,
-} from "@openbot/ui/features/settings/app-settings";
-import { NotificationMatrix, NotificationScopeTitle } from "@openbot/ui/features/settings/NotificationMatrix";
-import { SoundChoiceSelect } from "@openbot/ui/features/settings/SoundChoiceSelect";
+} from "@mesthibot/ui/features/settings/app-settings";
+import { NotificationMatrix, NotificationScopeTitle } from "@mesthibot/ui/features/settings/NotificationMatrix";
+import { SoundChoiceSelect } from "@mesthibot/ui/features/settings/SoundChoiceSelect";
 import { Show } from "solid-js";
 import { playSoundChoice } from "../../completion-sound";
 import { useI18n } from "../../i18n-context";

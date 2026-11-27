@@ -1,5 +1,5 @@
-import { IconButton, PanelRight, X } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { IconButton, PanelRight, X } from "@mesthibot/ui";
+import { useText } from "@mesthibot/ui/text";
 import { render } from "@solidjs/web";
 import { createSignal } from "solid-js";
 import "../../styles.css";

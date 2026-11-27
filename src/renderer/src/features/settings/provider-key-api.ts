@@ -1,17 +1,17 @@
-import type { ProviderAdminDesktopApi } from "@openbot/contracts/ipc";
-import type { ProviderKeyApi } from "@openbot/ui/features/settings/OpenCodeKeyDialog";
+import type { ProviderAdminDesktopApi } from "@mesthibot/contracts/ipc";
+import type { ProviderKeyApi } from "@mesthibot/ui/features/settings/OpenCodeKeyDialog";
 
 export const providerKeyApi: ProviderKeyApi = {
-  getProviderApiKeyState: (provider) => window.openbot.getProviderApiKeyState(provider),
-  setProviderApiKey: (input) => window.openbot.setProviderApiKey(input),
-  clearProviderApiKey: (provider) => window.openbot.clearProviderApiKey(provider),
-  openExternal: (destination) => window.openbot.openExternal(destination),
+  getProviderApiKeyState: (provider) => window.mesthibot.getProviderApiKeyState(provider),
+  setProviderApiKey: (input) => window.mesthibot.setProviderApiKey(input),
+  clearProviderApiKey: (provider) => window.mesthibot.clearProviderApiKey(provider),
+  openExternal: (destination) => window.mesthibot.openExternal(destination),
 };
 
 export function hostProviderKeyApi(
   admin: () => ProviderAdminDesktopApi,
   serverId: string,
-  openExternal: ProviderKeyApi["openExternal"] = (destination) => window.openbot.openExternal(destination),
+  openExternal: ProviderKeyApi["openExternal"] = (destination) => window.mesthibot.openExternal(destination),
 ): ProviderKeyApi {
   return {
     onHost: true,

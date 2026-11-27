@@ -1,11 +1,11 @@
-import type { CentralAuthState } from "@openbot/contracts/ipc";
+import type { CentralAuthState } from "@mesthibot/contracts/ipc";
 import {
   CLIENT_BROWSER_CAPABILITY,
   type ClientBrowserPresence,
-} from "@openbot/contracts/team-protocol/client-browser-v1";
-import { sourceText } from "@openbot/i18n";
-import type { RemoteTeamHost } from "@openbot/team-client/remote-directory";
-import { useText } from "@openbot/ui/text";
+} from "@mesthibot/contracts/team-protocol/client-browser-v1";
+import { sourceText } from "@mesthibot/i18n";
+import type { RemoteTeamHost } from "@mesthibot/team-client/remote-directory";
+import { useText } from "@mesthibot/ui/text";
 import { createSignal, createStore, Match, onSettled, Show, Switch } from "solid-js";
 import { AgentSettingsScreen } from "./AgentSettingsScreen";
 import {

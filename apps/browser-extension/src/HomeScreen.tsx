@@ -1,10 +1,10 @@
-import type { ChannelSummary, ClientAgentSummary } from "@openbot/contracts/ipc";
-import type { RemoteTeamHost } from "@openbot/team-client/remote-directory";
-import { Bot, Check, ChevronDown, ChevronRight, FolderPlus, Hash, LogOut, Plus, Search, Settings } from "@openbot/ui";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { ChannelAvatar } from "@openbot/ui/features/channels/ChannelAvatar";
-import { ServerPlushLogo } from "@openbot/ui/server-plush-logo";
-import { useText } from "@openbot/ui/text";
+import type { ChannelSummary, ClientAgentSummary } from "@mesthibot/contracts/ipc";
+import type { RemoteTeamHost } from "@mesthibot/team-client/remote-directory";
+import { Bot, Check, ChevronDown, ChevronRight, FolderPlus, Hash, LogOut, Plus, Search, Settings } from "@mesthibot/ui";
+import { AgentAvatar } from "@mesthibot/ui/features/agents/AgentAvatar";
+import { ChannelAvatar } from "@mesthibot/ui/features/channels/ChannelAvatar";
+import { ServerPlushLogo } from "@mesthibot/ui/server-plush-logo";
+import { useText } from "@mesthibot/ui/text";
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { avatarAgent, byRecent, composerAgents, rowTime } from "./agent-look";
 import { createMenuPresence } from "./menu-presence";

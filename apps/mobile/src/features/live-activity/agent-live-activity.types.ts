@@ -1,6 +1,6 @@
-import type { AvatarMood } from "@openbot/brand/bloub-avatar-motion";
-import type { AvatarColor, AvatarHue } from "@openbot/contracts/ipc";
-import type { AgentLiveActivityProps } from "@openbot/team-client/live-activity-props";
+import type { AvatarMood } from "@mesthibot/brand/bloub-avatar-motion";
+import type { AvatarColor, AvatarHue } from "@mesthibot/contracts/ipc";
+import type { AgentLiveActivityProps } from "@mesthibot/team-client/live-activity-props";
 import type { LiveActivityStarter } from "./model/live-activity-sync";
 
 export interface AgentLiveActivityNative {

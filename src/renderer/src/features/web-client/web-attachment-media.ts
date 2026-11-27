@@ -1,8 +1,8 @@
-import { attachmentMimeTypeForName, playableMediaKind } from "@openbot/contracts/attachment-files";
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
-import { base64ToBytes, bytesToBase64 } from "@openbot/team-client/base64";
-import { MOBILE_ATTACHMENT_BYTES } from "@openbot/team-client/remote-peer";
-import type { AttachmentMediaSource } from "@openbot/ui/features/conversation/AttachmentCards";
+import { attachmentMimeTypeForName, playableMediaKind } from "@mesthibot/contracts/attachment-files";
+import type { AttachmentSummary } from "@mesthibot/contracts/ipc";
+import { base64ToBytes, bytesToBase64 } from "@mesthibot/team-client/base64";
+import { MOBILE_ATTACHMENT_BYTES } from "@mesthibot/team-client/remote-peer";
+import type { AttachmentMediaSource } from "@mesthibot/ui/features/conversation/AttachmentCards";
 import { createEffect, createRoot, createSignal } from "solid-js";
 import { createDownloadLimit } from "./web-download-limit";
 import type { WebFile, WebWorkspaceRuntime } from "./web-runtime";

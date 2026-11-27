@@ -1,7 +1,7 @@
-import { classifyFailure } from "@openbot/telemetry";
-import { toast } from "@openbot/ui";
-import { AccountUpdateIsland } from "@openbot/ui/features/account/AccountUpdateIsland";
-import { useText } from "@openbot/ui/text";
+import { classifyFailure } from "@mesthibot/telemetry";
+import { toast } from "@mesthibot/ui";
+import { AccountUpdateIsland } from "@mesthibot/ui/features/account/AccountUpdateIsland";
+import { useText } from "@mesthibot/ui/text";
 import { createEffect, createSignal } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { beam } from "../../theme-sweep";

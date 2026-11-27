@@ -1,4 +1,4 @@
-import { DEFAULT_PROVIDER_ACCOUNT_ID, type ProviderAccountStatus } from "@openbot/contracts/ipc";
+import { DEFAULT_PROVIDER_ACCOUNT_ID, type ProviderAccountStatus } from "@mesthibot/contracts/ipc";
 import {
   Item,
   ItemActions,
@@ -10,9 +10,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@openbot/ui";
-import { isApiKeyAccount, providerAccountName } from "@openbot/ui/components/provider-accounts";
-import { useText } from "@openbot/ui/text";
+} from "@mesthibot/ui";
+import { isApiKeyAccount, providerAccountName } from "@mesthibot/ui/components/provider-accounts";
+import { useText } from "@mesthibot/ui/text";
 import { createSignal, Show } from "solid-js";
 
 export interface LiveVoiceAccountChoice {

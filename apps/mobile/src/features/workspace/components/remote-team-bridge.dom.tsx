@@ -1,16 +1,16 @@
 "use dom";
 
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_WEB_CLIENT_PROTOCOL } from "@openbot/contracts/team-protocol/current";
-import { sourceText } from "@openbot/i18n/source";
+import { isDynamicRecord, isString } from "@mesthibot/contracts/runtime-values";
+import { TEAM_WEB_CLIENT_PROTOCOL } from "@mesthibot/contracts/team-protocol/current";
+import { sourceText } from "@mesthibot/i18n/source";
 import {
   createRemoteTeamPeer,
   decodeRemoteTeamCommand,
   type RemoteTeamCommandResult,
   type RemoteTeamEvent,
   type RemoteTeamPeerActions,
-} from "@openbot/team-client/remote-peer";
-import { createTeamRequestId } from "@openbot/team-client/request-id";
+} from "@mesthibot/team-client/remote-peer";
+import { createTeamRequestId } from "@mesthibot/team-client/request-id";
 import { type DOMImperativeFactory, useDOMImperativeHandle } from "expo/dom";
 import { type Ref, useEffect, useRef } from "react";
 import { type BrowserViewBridgeEvent, createBrowserViewBridge } from "@/features/browser/model/browser-view-bridge";

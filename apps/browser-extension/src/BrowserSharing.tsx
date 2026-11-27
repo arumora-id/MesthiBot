@@ -1,5 +1,5 @@
-import { Button, CreditCard, Download, Globe2, KeyRound, LogIn } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { Button, CreditCard, Download, Globe2, KeyRound, LogIn } from "@mesthibot/ui";
+import { useText } from "@mesthibot/ui/text";
 import { createSignal, For, Match, onSettled, Show, Switch } from "solid-js";
 import { track } from "./analytics";
 import {

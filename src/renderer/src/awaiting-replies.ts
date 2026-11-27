@@ -4,16 +4,16 @@ import {
   isQueuedAgentReply,
   type QueueDelivery,
   type QueueSnapshot,
-} from "@openbot/contracts/ipc";
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
-import type { AgentMessage, AgentProfile } from "@openbot/ui/data";
+} from "@mesthibot/contracts/ipc";
+import { markdownPreviewText } from "@mesthibot/contracts/markdown-preview-text";
+import type { AgentMessage, AgentProfile } from "@mesthibot/ui/data";
 import {
   type AwaitingReplyItem,
   type AwaitingReplyState,
   awaitingReplyEnded,
-} from "@openbot/ui/features/conversation/AwaitingReplies";
-import type { SidebarAgentWait } from "@openbot/ui/features/sidebar/sidebar-agent-states";
-import { currentText } from "@openbot/ui/text";
+} from "@mesthibot/ui/features/conversation/AwaitingReplies";
+import type { SidebarAgentWait } from "@mesthibot/ui/features/sidebar/sidebar-agent-states";
+import { currentText } from "@mesthibot/ui/text";
 
 const PREVIEW_LIMIT = 160;
 

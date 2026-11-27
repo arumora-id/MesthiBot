@@ -1,12 +1,12 @@
-import { isKnownAgentProvider, providerDisplayName } from "@openbot/contracts/agent-providers";
+import { isKnownAgentProvider, providerDisplayName } from "@mesthibot/contracts/agent-providers";
 import {
   type FileQuoteTarget,
   fileQuoteId,
   fileQuoteTarget,
   limitedQuoteText,
   serializeChatTagReference,
-} from "@openbot/contracts/chat-tag-references";
-import { isNarrationItemId } from "@openbot/contracts/conversation-narration";
+} from "@mesthibot/contracts/chat-tag-references";
+import { isNarrationItemId } from "@mesthibot/contracts/conversation-narration";
 import {
   AUTOMATIC_VOICE_LANGUAGE,
   customProviderOfModel,
@@ -14,20 +14,20 @@ import {
   type McpSignInRelayPage,
   relayableSignInLink,
   type UpdateAgentInput,
-} from "@openbot/contracts/ipc";
-import { AGENT_FAST_MODE_CAPABILITY } from "@openbot/contracts/team-protocol/agent-fast-mode-v1";
-import { AGENT_SPEED_CAPABILITY } from "@openbot/contracts/team-protocol/agent-speed-v1";
-import { dialogShown, toast } from "@openbot/ui";
-import type { QuestionPromptComposerAnswer } from "@openbot/ui/components/QuestionPromptBubble";
-import type { AgentMessage } from "@openbot/ui/data";
-import { awaitingReplyEnded } from "@openbot/ui/features/conversation/AwaitingReplies";
-import type { QuoteRequest } from "@openbot/ui/features/conversation/ComposerEditor";
-import type { AgentThreadVoice } from "@openbot/ui/features/conversation/threads/AgentThreadView";
-import { MAIN_THREAD_ID } from "@openbot/ui/features/conversation/threads/thread-types";
-import { currentText } from "@openbot/ui/text";
-import { prefersReducedMotion, usesTouchLayout } from "@openbot/ui/utils";
-import { appendVoiceTranscript } from "@openbot/ui/voice-recording";
-import { errorReference } from "@openbot/user-errors";
+} from "@mesthibot/contracts/ipc";
+import { AGENT_FAST_MODE_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-fast-mode-v1";
+import { AGENT_SPEED_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-speed-v1";
+import { dialogShown, toast } from "@mesthibot/ui";
+import type { QuestionPromptComposerAnswer } from "@mesthibot/ui/components/QuestionPromptBubble";
+import type { AgentMessage } from "@mesthibot/ui/data";
+import { awaitingReplyEnded } from "@mesthibot/ui/features/conversation/AwaitingReplies";
+import type { QuoteRequest } from "@mesthibot/ui/features/conversation/ComposerEditor";
+import type { AgentThreadVoice } from "@mesthibot/ui/features/conversation/threads/AgentThreadView";
+import { MAIN_THREAD_ID } from "@mesthibot/ui/features/conversation/threads/thread-types";
+import { currentText } from "@mesthibot/ui/text";
+import { prefersReducedMotion, usesTouchLayout } from "@mesthibot/ui/utils";
+import { appendVoiceTranscript } from "@mesthibot/ui/voice-recording";
+import { errorReference } from "@mesthibot/user-errors";
 import type { VirtualItem } from "@tanstack/virtual-core";
 import {
   createContext,

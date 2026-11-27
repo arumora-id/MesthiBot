@@ -1,10 +1,10 @@
 interface ImportMetaEnv {
-  readonly VITE_OPENBOT_API_URL: string;
-  readonly VITE_OPENBOT_WEB_URL: string;
-  readonly VITE_OPENBOT_X_RULES_URL: string;
-  readonly VITE_OPENBOT_ANALYTICS_URL: string;
+  readonly VITE_MESTHIBOT_API_URL: string;
+  readonly VITE_MESTHIBOT_WEB_URL: string;
+  readonly VITE_MESTHIBOT_X_RULES_URL: string;
+  readonly VITE_MESTHIBOT_ANALYTICS_URL: string;
 }
 
-declare const __OPENBOT_X_NOTES__: boolean;
+declare const __MESTHIBOT_X_NOTES__: boolean;
 
-declare var openbotRefs: Map<string, WeakRef<Element>> | undefined;
+declare var mesthibotRefs: Map<string, WeakRef<Element>> | undefined;

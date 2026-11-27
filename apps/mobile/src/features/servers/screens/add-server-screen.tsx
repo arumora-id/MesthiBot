@@ -1,8 +1,8 @@
-import { type InviteLinkOptions, parseInviteUrl, selfHostedApiOrigin } from "@openbot/contracts/invite-links";
-import type { AppFormat, MobileTranslate } from "@openbot/i18n/mobile";
-import { runTeamEffect } from "@openbot/team-client";
-import type { RemoteInvitePreview } from "@openbot/team-client/remote-directory";
-import type { UserErrorDetails } from "@openbot/user-errors";
+import { type InviteLinkOptions, parseInviteUrl, selfHostedApiOrigin } from "@mesthibot/contracts/invite-links";
+import type { AppFormat, MobileTranslate } from "@mesthibot/i18n/mobile";
+import { runTeamEffect } from "@mesthibot/team-client";
+import type { RemoteInvitePreview } from "@mesthibot/team-client/remote-directory";
+import type { UserErrorDetails } from "@mesthibot/user-errors";
 import * as Clipboard from "expo-clipboard";
 import { type Href, router } from "expo-router";
 import { usePreventRemove } from "expo-router/react-navigation";
@@ -28,7 +28,7 @@ import { haptics } from "@/shared/lib/haptics";
 import { isIOS } from "@/shared/lib/platform";
 import { currentText, useText } from "@/shared/lib/text";
 
-const INVITE_PLACEHOLDER = "https://openbot.run/join?…";
+const INVITE_PLACEHOLDER = "https://mesthibot.mesthi.com/join?…";
 
 function normalizeInviteUrl(value: string, options: InviteLinkOptions): string | null {
   const invite = value.trim();

@@ -11,7 +11,7 @@ import {
   Plus,
   Text,
   X,
-} from "@openbot/ui";
+} from "@mesthibot/ui";
 import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import { useText } from "../../text";

@@ -5,10 +5,10 @@ import type {
   BrowserBounds,
   BrowserTab,
   MarketplaceSkillDetail,
-} from "@openbot/contracts/ipc";
-import type { AgentActivityLabel } from "@openbot/ui/features/conversation/AgentActivity";
-import { currentText } from "@openbot/ui/text";
-import type { UserErrorDetails } from "@openbot/user-errors";
+} from "@mesthibot/contracts/ipc";
+import type { AgentActivityLabel } from "@mesthibot/ui/features/conversation/AgentActivity";
+import { currentText } from "@mesthibot/ui/text";
+import type { UserErrorDetails } from "@mesthibot/user-errors";
 import { createEffect, createSignal, createStore, onCleanup, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { readSidePanelWidth } from "../../components/side-panel-width";

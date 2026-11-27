@@ -1,5 +1,5 @@
-import { canPreviewAttachment, type StoredFileRow } from "@openbot/contracts/ipc";
-import { AgentFilesView } from "@openbot/ui/features/files/AgentFilesView";
+import { canPreviewAttachment, type StoredFileRow } from "@mesthibot/contracts/ipc";
+import { AgentFilesView } from "@mesthibot/ui/features/files/AgentFilesView";
 import type { FilesPort } from "./files-port";
 import type { StorageUsageResource } from "./storage-usage";
 

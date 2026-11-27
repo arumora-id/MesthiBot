@@ -25,13 +25,13 @@ import {
   tool,
 } from "@anthropic-ai/claude-agent-sdk";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { type AgentContextCategoryUsage, agentProviderName, defaultProviderModel } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
-import { classifyFailure } from "@openbot/telemetry";
+import { attachmentMimeTypeForName } from "@mesthibot/contracts/attachment-files";
+import { INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
+import { type AgentContextCategoryUsage, agentProviderName, defaultProviderModel } from "@mesthibot/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@mesthibot/contracts/runtime-values";
+import { sourceText } from "@mesthibot/i18n/source";
+import { createMesthiBotLogger, redactText } from "@mesthibot/logging";
+import { classifyFailure } from "@mesthibot/telemetry";
 import { Deferred, Effect, Exit, Fiber, Option, Scope } from "effect";
 import { z } from "zod";
 import { advertisedZodShape } from "./agent/advertised-json-schema";
@@ -78,7 +78,7 @@ import {
   ProviderTurnActiveError,
   RequestTimeoutError,
 } from "./agent-client";
-import { OPENBOT_BROWSER_NAMESPACE } from "./browser-tools";
+import { MESTHIBOT_BROWSER_NAMESPACE } from "./browser-tools";
 import { CHANNEL_TOOL_DEFINITIONS } from "./channel-tools";
 import { claudeContextCategories } from "./claude-context-categories";
 import {
@@ -301,17 +301,17 @@ function isClaudeAutoToolSearch(value: string | undefined): boolean {
 const TOOL_DESCRIPTION_LIMIT = 120;
 const LABELLED_TOOLS: ReadonlySet<string> = new Set(["Bash", "Task", "Agent"]);
 
-const OPENBOT_CLAUDE_CLIENT = {
-  CLAUDE_AGENT_SDK_CLIENT_APP: "openbot/0.1.0",
+const MESTHIBOT_CLAUDE_CLIENT = {
+  CLAUDE_AGENT_SDK_CLIENT_APP: "mesthibot/0.1.0",
   CLAUDE_CODE_ARTIFACT: "0",
-  CLAUDE_CODE_ENTRYPOINT: "openbot",
+  CLAUDE_CODE_ENTRYPOINT: "mesthibot",
   CLAUDE_CODE_SILENT_TURN_REMINDER: "0",
 };
 const CLAUDE_TERMINAL_CHANNEL_TOOLS: readonly string[] = [
-  "mcp__openbot__channel_result",
-  "mcp__openbot__channel_reply",
+  "mcp__mesthibot__channel_result",
+  "mcp__mesthibot__channel_reply",
 ];
-const CLAUDE_TERMINAL_NO_UPDATE_TOOL = `mcp__openbot__${ROUTINE_NO_UPDATE_TOOL}`;
+const CLAUDE_TERMINAL_NO_UPDATE_TOOL = `mcp__mesthibot__${ROUTINE_NO_UPDATE_TOOL}`;
 
 function claudeTerminalTools(channelTools: boolean): readonly string[] {
   return channelTools
@@ -320,7 +320,7 @@ function claudeTerminalTools(channelTools: boolean): readonly string[] {
 }
 
 function terminalToolRefusal(namespace: string, name: string, content: CallToolResult["content"]): boolean {
-  if (namespace !== "openbot" || !claudeTerminalTools(true).includes(`mcp__openbot__${name}`)) return false;
+  if (namespace !== "mesthibot" || !claudeTerminalTools(true).includes(`mcp__mesthibot__${name}`)) return false;
   const [first] = content;
   if (first?.type !== "text") return false;
   try {
@@ -334,12 +334,12 @@ function terminalToolRefusal(namespace: string, name: string, content: CallToolR
 function withClaudeClientLabels(environment: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   return {
     ...environment,
-    ...OPENBOT_CLAUDE_CLIENT,
+    ...MESTHIBOT_CLAUDE_CLIENT,
     ...(environment.ANTHROPIC_API_KEY ? { CLAUDE_CODE_ENTRYPOINT: "sdk-ts" } : {}),
   };
 }
 const CLAUDE_MCP_USER_AGENT = "claude-code-mcp-client";
-const CLAUDE_SESSION_TITLE = "OpenBot";
+const CLAUDE_SESSION_TITLE = "MesthiBot";
 
 interface ClientEvents {
   notification: [notification: AppServerNotification];
@@ -527,10 +527,10 @@ function lostBackgroundTaskLine(task: ClaudeBackgroundTask): string {
 function lostBackgroundWorkNote(tasks: readonly ClaudeBackgroundTask[]): string {
   return [
     `<${LOST_BACKGROUND_WORK_TAG}>`,
-    "OpenBot note, not a message from the user. Your Claude Code process exited unexpectedly while this chat was idle. This background work stopped, or it ended but its result did not reach you, and it does not report back on its own:",
+    "MesthiBot note, not a message from the user. Your Claude Code process exited unexpectedly while this chat was idle. This background work stopped, or it ended but its result did not reach you, and it does not report back on its own:",
     ...tasks.map(lostBackgroundTaskLine),
     "Tell the user in one short line what stopped. Then resume or restart only the work that the user's request still needs, and wait for its result. A step possibly finished before the stop: check its result before you do it again. This note does not approve a risky action.",
-    "Write each line for the user in the language of the user's chat messages, not in the language of OpenBot notes or other agents.",
+    "Write each line for the user in the language of the user's chat messages, not in the language of MesthiBot notes or other agents.",
     `</${LOST_BACKGROUND_WORK_TAG}>`,
   ].join("\n");
 }
@@ -607,7 +607,7 @@ type QueryFactory = (params: Parameters<typeof query>[0]) => ClaudeQuery;
 type SessionHistoryReader = (sessionId: string, options?: { dir?: string }) => Promise<SessionMessage[]>;
 type ClaudeEffortCapability = { supported: ClaudeEffort[]; defaultEffort: ClaudeEffort } | null;
 
-const queryLogger = createOpenBotLogger("claude-query");
+const queryLogger = createMesthiBotLogger("claude-query");
 const lastAuthStatuses = new Map<string, DynamicRecord>();
 
 function claudeSettingSources(
@@ -626,7 +626,7 @@ const readClaudeSettingsFile = Effect.fn("readClaudeSettingsFile")(function* (pa
   try {
     parsed = JSON.parse(text.value);
   } catch {
-    queryLogger.warn("OpenBot reads no values from a Claude settings file: the file is not valid JSON.", { path });
+    queryLogger.warn("MesthiBot reads no values from a Claude settings file: the file is not valid JSON.", { path });
     return {};
   }
   const record: DynamicRecord = isDynamicRecord(parsed) ? parsed : {};
@@ -883,7 +883,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
 
   #emitBackgroundWork(runtime: ThreadRuntime, closed = false): void {
     this.emit("notification", {
-      method: "openbot/background-work",
+      method: "mesthibot/background-work",
       params: {
         threadId: runtime.id,
         running: runtime.backgroundTasks > 0,
@@ -1004,7 +1004,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     if (stopped) return;
     for (const turnId of new Set(unread.map((steer) => steer.turnId)))
       this.emit("notification", {
-        method: "openbot/unread-steers",
+        method: "mesthibot/unread-steers",
         params: {
           threadId: runtime.id,
           turnId,
@@ -1587,7 +1587,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
         : null;
     const plugins = [skillPlugin, homeSkillPlugin].filter((plugin) => plugin !== null);
     const launchPath = yield* cliLaunchPath(this.#cli.executable, this.#cli.source);
-    const openBotServers = handoff ? this.#createOpenBotServers(threadId, config.channelTools) : {};
+    const mesthiBotServers = handoff ? this.#createMesthiBotServers(threadId, config.channelTools) : {};
     const nodeOptions = this.#agentEnvironment?.().NODE_OPTIONS;
     const mcpConfigFile =
       handoff && stateDirectory && Object.keys(handoff.servers).length > 0
@@ -1608,7 +1608,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       ...this.#environment(this.#onApiKey),
     };
     const {
-      settings: openBotSettings,
+      settings: mesthiBotSettings,
       firstPartyApi,
       customApiHost,
     } = config.profileGeneration
@@ -1630,10 +1630,10 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
           config.excludedInstructionFiles,
         );
     const flagSettings: Settings = {
-      ...openBotSettings,
+      ...mesthiBotSettings,
       ...nodeOptionsSettings,
-      ...(openBotSettings.env || nodeOptionsSettings.env
-        ? { env: { ...openBotSettings.env, ...nodeOptionsSettings.env } }
+      ...(mesthiBotSettings.env || nodeOptionsSettings.env
+        ? { env: { ...mesthiBotSettings.env, ...nodeOptionsSettings.env } }
         : {}),
     };
     const sandbox = config.workspaceOnly
@@ -1644,8 +1644,8 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
         ? stateDirectory
           ? yield* writeClaudeFlagSettings(stateDirectory, threadId, {
               ...signInSettings,
-              ...openBotSettings,
-              env: { ...signInSettings.env, ...openBotSettings.env, ...nodeOptionsSettings.env },
+              ...mesthiBotSettings,
+              env: { ...signInSettings.env, ...mesthiBotSettings.env, ...nodeOptionsSettings.env },
               ...(sandbox ? { sandbox } : {}),
             }).pipe(
               Effect.catch((error) =>
@@ -1665,7 +1665,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       return yield* providerFailure(new Error("Claude Agent SDK is not running."));
     }
     if (handoff) this.#reportMcpDrops?.(this.provider, handoff.dropped);
-    const mcpServers = handoff ? { ...(mcpConfigFile ? {} : handoff.servers), ...openBotServers } : {};
+    const mcpServers = handoff ? { ...(mcpConfigFile ? {} : handoff.servers), ...mesthiBotServers } : {};
     const extraArgs: Record<string, string | null> = {
       ...(claudeTakesPromptSnapshotFlag(this.#cli.version) ? { "system-prompt-snapshot": "off" } : {}),
       ...(mcpConfigFile ? { "mcp-config": mcpConfigFile } : {}),
@@ -1961,7 +1961,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
         );
     } else if (turn.unprompted && origin !== turn.id)
       this.emit("notification", {
-        method: "openbot/turn-continues",
+        method: "mesthibot/turn-continues",
         params: { threadId: runtime.id, turnId: turn.id, continues: origin },
       });
   }
@@ -2104,7 +2104,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
 
   #emitTurnProgress(runtime: ThreadRuntime, turn: ActiveTurn, detail: string): void {
     this.emit("notification", {
-      method: "openbot/turn-progress",
+      method: "mesthibot/turn-progress",
       params: { threadId: runtime.id, turnId: turn.id, detail },
     });
   }
@@ -2156,7 +2156,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
               : null;
       if (status) runtime.compacting = status === "running";
       if (status)
-        this.emit("notification", { method: "openbot/context-compaction", params: { threadId: runtime.id, status } });
+        this.emit("notification", { method: "mesthibot/context-compaction", params: { threadId: runtime.id, status } });
       return;
     }
     if (message.type === "system" && message.subtype === "api_retry") {
@@ -2233,7 +2233,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       runtime.compacting = false;
       this.#turnContext.resend(runtime.id);
       this.emit("notification", {
-        method: "openbot/context-compaction",
+        method: "mesthibot/context-compaction",
         params: {
           threadId: runtime.id,
           status: "completed",
@@ -2448,7 +2448,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       runtime.usageCost = message.total_cost_usd ?? runtime.usageCost;
     if (runtime.activeTurn && message.modelUsage) {
       this.emit("notification", {
-        method: "openbot/usage",
+        method: "mesthibot/usage",
         params: {
           threadId: runtime.id,
           turnId: runtime.activeTurn.id,
@@ -2602,8 +2602,8 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
   ): void {
     const turn = runtime.activeTurn;
     if (!turn) return;
-    const bridged = name === "mcp__openbot__tool_call" && isRecord(input) && input.name === "openbot.send_message";
-    const message = name === "mcp__openbot__send_message" ? input : bridged ? input.arguments : undefined;
+    const bridged = name === "mcp__mesthibot__tool_call" && isRecord(input) && input.name === "mesthibot.send_message";
+    const message = name === "mcp__mesthibot__send_message" ? input : bridged ? input.arguments : undefined;
     const recipients =
       isRecord(message) && Array.isArray(message.recipientAgentIds)
         ? { recipientAgentIds: message.recipientAgentIds }
@@ -2642,7 +2642,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
             : {}),
           ...(recipients === null
             ? {}
-            : { arguments: bridged ? { name: "openbot.send_message", arguments: recipients } : recipients }),
+            : { arguments: bridged ? { name: "mesthibot.send_message", arguments: recipients } : recipients }),
         },
       },
     });
@@ -2814,7 +2814,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     if (runtime.compacting && status !== "completed") {
       runtime.compacting = false;
       this.emit("notification", {
-        method: "openbot/context-compaction",
+        method: "mesthibot/context-compaction",
         params: { threadId: runtime.id, status: "failed" },
       });
     }
@@ -3001,20 +3001,20 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     return { thread: { id: threadId, turns } };
   });
 
-  #createOpenBotServers(threadId: string, channelTools: boolean) {
+  #createMesthiBotServers(threadId: string, channelTools: boolean) {
     const call = (namespace: string, name: string, args: unknown) =>
       runCauseEffect(this.#callDynamicTool(threadId, namespace, name, args));
     return {
-      openbot: createSdkMcpServer({
-        name: "openbot",
+      mesthibot: createSdkMcpServer({
+        name: "mesthibot",
         version: "0.1.0",
-        tools: claudeOpenBotTools((name, args) => call("openbot", name, args), channelTools),
+        tools: claudeMesthiBotTools((name, args) => call("mesthibot", name, args), channelTools),
       }),
-      [OPENBOT_BROWSER_NAMESPACE]: createSdkMcpServer({
-        name: OPENBOT_BROWSER_NAMESPACE,
+      [MESTHIBOT_BROWSER_NAMESPACE]: createSdkMcpServer({
+        name: MESTHIBOT_BROWSER_NAMESPACE,
         version: "0.1.0",
         alwaysLoad: true,
-        tools: claudeBrowserTools((name, args) => call(OPENBOT_BROWSER_NAMESPACE, name, args)),
+        tools: claudeBrowserTools((name, args) => call(MESTHIBOT_BROWSER_NAMESPACE, name, args)),
       }),
     };
   }
@@ -3212,7 +3212,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
 type ClaudeSdkLaunch = Pick<Options, "pathToClaudeCodeExecutable" | "spawnClaudeCodeProcess">;
 
 const BROWSER_PERSON_TOOLS: ReadonlySet<string> = new Set(
-  ["request_takeover", "submit_secret"].map((tool) => `mcp__${OPENBOT_BROWSER_NAMESPACE}__${tool}`),
+  ["request_takeover", "submit_secret"].map((tool) => `mcp__${MESTHIBOT_BROWSER_NAMESPACE}__${tool}`),
 );
 
 function waitsForBrowserPerson(namespace: string, name: string, args: unknown): boolean {
@@ -3243,13 +3243,13 @@ const writeClaudeFlagSettings = Effect.fn("ClaudeAgentClient.writeFlagSettings")
   return file;
 });
 
-export function claudeOpenBotTools(
+export function claudeMesthiBotTools(
   call: (name: string, args: unknown) => Promise<CallToolResult>,
   channelTools = false,
 ) {
   const channel = channelTools
     ? CHANNEL_TOOL_DEFINITIONS.filter((definition) =>
-        CLAUDE_TERMINAL_CHANNEL_TOOLS.includes(`mcp__openbot__${definition.name}`),
+        CLAUDE_TERMINAL_CHANNEL_TOOLS.includes(`mcp__mesthibot__${definition.name}`),
       )
     : [];
   const claudeTool = (definition: (typeof channel)[number], extras?: { alwaysLoad: true }) =>

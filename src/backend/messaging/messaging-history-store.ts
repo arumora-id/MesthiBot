@@ -1,7 +1,7 @@
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord } from "@mesthibot/contracts/runtime-values";
 import { databaseRow, databaseRows, requiredNumberColumn, requiredStringColumn } from "../database/database-rows";
 import { withTransaction } from "../database/sqlite-transaction";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { MesthiBotDatabase } from "../mesthibot-database";
 import type { ContextEntry, HistoryFilter, InboundFile } from "./messaging-types";
 
 const CONTEXT_MESSAGES = 200;
@@ -12,9 +12,9 @@ export interface ThreadedEntry extends ContextEntry {
 }
 
 export class MessagingHistoryStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: MesthiBotDatabase;
 
-  constructor(database: OpenBotDatabase) {
+  constructor(database: MesthiBotDatabase) {
     this.#database = database;
   }
 

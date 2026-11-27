@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+
+[[ ${MESTHIBOT_HOSTED_HOST_ID:-} =~ ^[0-9a-fA-F-]{36}$ ]] || { echo "MESTHIBOT_HOSTED_HOST_ID is missing." >&2; exit 1; }
+[ -n "${MESTHIBOT_HOSTED_CLAIM:-}" ] || { echo "MESTHIBOT_HOSTED_CLAIM is missing." >&2; exit 1; }
+[[ $MESTHIBOT_HOSTED_CLAIM =~ ^[A-Za-z0-9_-]+$ ]] || { echo "MESTHIBOT_HOSTED_CLAIM is not valid." >&2; exit 1; }
+
+directory="$HOME/.config/mesthibot-hosted"
+mkdir -p "$directory"
+chmod 0700 "$directory"
+temporary=$(mktemp "$directory/env.XXXXXX")
+printf 'MESTHIBOT_HOSTED_HOST_ID=%s\nMESTHIBOT_HOSTED_CLAIM=%s\n' "$MESTHIBOT_HOSTED_HOST_ID" "$MESTHIBOT_HOSTED_CLAIM" >"$temporary"
+mv -f "$temporary" "$directory/env"

@@ -2,17 +2,17 @@ import { type JSX, Portal } from "@solidjs/web";
 import { createStore, onSettled, Show, untrack } from "solid-js";
 import { App } from "../src/App";
 import { skipStartupSplash } from "../src/AppView";
-import { createMockOpenBot, type MockOpenBotControls, type MockOpenBotOptions } from "../src/preview/mock-openbot";
-import { OpenBotPlayground } from "../src/preview/OpenBotPlayground";
+import { createMockMesthiBot, type MockMesthiBotControls, type MockMesthiBotOptions } from "../src/preview/mock-mesthibot";
+import { MesthiBotPlayground } from "../src/preview/MesthiBotPlayground";
 
-export function PrototypeApp(props: { options?: MockOpenBotOptions; setup?: (mock: MockOpenBotControls) => void }) {
+export function PrototypeApp(props: { options?: MockMesthiBotOptions; setup?: (mock: MockMesthiBotControls) => void }) {
   skipStartupSplash();
   return (
-    <OpenBotPlayground
+    <MesthiBotPlayground
       options={props.options}
       dependencies={{
         createMock: (options) => {
-          const mock = createMockOpenBot(options);
+          const mock = createMockMesthiBot(options);
           untrack(() => props.setup)?.(mock);
           return mock;
         },

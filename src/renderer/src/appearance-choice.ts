@@ -11,12 +11,12 @@ import {
   isChatBackgroundColor,
   sameThemePalettes,
   selectedThemePalette,
-} from "@openbot/contracts/app-appearance";
+} from "@mesthibot/contracts/app-appearance";
 import {
   type AppearanceSelectValue,
   appearanceChangeOfSelectValue,
   appearanceSelectValue,
-} from "@openbot/ui/features/settings/AppearanceSelect";
+} from "@mesthibot/ui/features/settings/AppearanceSelect";
 import { createSignal, onSettled } from "solid-js";
 import { applyAppFonts } from "./app-fonts";
 import { appPort } from "./app-port";
@@ -124,13 +124,13 @@ export function useAppearanceChoice() {
   };
 }
 
-const CACHED_APPEARANCE_KEY = "openbot.appearance";
-const CACHED_TRANSPARENT_WINDOW_KEY = "openbot.transparentWindow";
-const CACHED_THEME_PALETTE_KEY = "openbot.themePalette";
-const CACHED_CHAT_BACKGROUND_LIGHT_KEY = "openbot.chatBackgroundLight";
-const CACHED_CHAT_BACKGROUND_DARK_KEY = "openbot.chatBackgroundDark";
-const CACHED_INTERFACE_FONT_KEY = "openbot.interfaceFont";
-const CACHED_CODE_FONT_KEY = "openbot.codeFont";
+const CACHED_APPEARANCE_KEY = "mesthibot.appearance";
+const CACHED_TRANSPARENT_WINDOW_KEY = "mesthibot.transparentWindow";
+const CACHED_THEME_PALETTE_KEY = "mesthibot.themePalette";
+const CACHED_CHAT_BACKGROUND_LIGHT_KEY = "mesthibot.chatBackgroundLight";
+const CACHED_CHAT_BACKGROUND_DARK_KEY = "mesthibot.chatBackgroundDark";
+const CACHED_INTERFACE_FONT_KEY = "mesthibot.interfaceFont";
+const CACHED_CODE_FONT_KEY = "mesthibot.codeFont";
 
 function cachedFont(key: string): AppFontFamily | null {
   const font = window.localStorage.getItem(key);

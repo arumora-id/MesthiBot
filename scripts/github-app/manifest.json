@@ -1,9 +1,9 @@
 {
-  "name": "OpenBotGit",
-  "url": "https://github.com/nightly-labs/openbot",
-  "description": "Gives OpenBot agents your repositories, issues and pull requests, through the GitHub MCP server, gh and git. The sign-in stays on the computer that runs OpenBot.",
+  "name": "MesthiBotGit",
+  "url": "https://github.com/arumora-id/MesthiBot",
+  "description": "Gives MesthiBot agents your repositories, issues and pull requests, through the GitHub MCP server, gh and git. The sign-in stays on the computer that runs MesthiBot.",
   "public": true,
-  "hook_attributes": { "url": "https://signal.openbot.run/v1/github/events", "active": true },
+  "hook_attributes": { "url": "https://mesthibot-signal.mesthi.com/v1/github/events", "active": true },
   "request_oauth_on_install": false,
   "setup_on_update": false,
   "default_permissions": {

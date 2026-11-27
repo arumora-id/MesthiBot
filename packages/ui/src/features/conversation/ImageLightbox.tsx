@@ -1,7 +1,7 @@
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
-import { ATTACHMENT_PREVIEW_EDGE } from "@openbot/contracts/team-protocol/attachment-preview-v1";
-import { Button, ChevronLeft, ChevronRight, Dialog, Spinner, toast, X } from "@openbot/ui";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+import type { AttachmentSummary } from "@mesthibot/contracts/ipc";
+import { ATTACHMENT_PREVIEW_EDGE } from "@mesthibot/contracts/team-protocol/attachment-preview-v1";
+import { Button, ChevronLeft, ChevronRight, Dialog, Spinner, toast, X } from "@mesthibot/ui";
+import { prefersReducedMotion } from "@mesthibot/ui/utils";
 import {
   createEffect,
   createMemo,

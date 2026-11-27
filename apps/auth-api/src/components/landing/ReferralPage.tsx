@@ -1,11 +1,11 @@
-import { AppLogo } from "@openbot/brand";
-import type { BillingInterval } from "@openbot/contracts/billing";
-import { LICENSE_YEAR_DISCOUNT_PERCENT, licensePlanPrice } from "@openbot/contracts/license";
-import { REFERRAL_SHARE_PERCENT } from "@openbot/contracts/referral";
-import type { TranslatedLocale } from "@openbot/i18n";
-import { createFormat } from "@openbot/i18n/format";
-import { formatMinorMoney } from "@openbot/ui/features/billing/money";
-import { yearlyDiscountPercent } from "@openbot/ui/features/billing/OrderForm";
+import { AppLogo } from "@mesthibot/brand";
+import type { BillingInterval } from "@mesthibot/contracts/billing";
+import { LICENSE_YEAR_DISCOUNT_PERCENT, licensePlanPrice } from "@mesthibot/contracts/license";
+import { REFERRAL_SHARE_PERCENT } from "@mesthibot/contracts/referral";
+import type { TranslatedLocale } from "@mesthibot/i18n";
+import { createFormat } from "@mesthibot/i18n/format";
+import { formatMinorMoney } from "@mesthibot/ui/features/billing/money";
+import { yearlyDiscountPercent } from "@mesthibot/ui/features/billing/OrderForm";
 import { createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";
 import type { PricingOffer } from "../../lib/pricing-page";
@@ -253,7 +253,7 @@ function GiftCard(props: { text: ReferralPageText; invite: ReferralInvite; forma
         <div class="referral-card-top">
           <span class="referral-card-brand">
             <AppLogo variant="production" animation="blink" />
-            OpenBot
+            MesthiBot
           </span>
           <Show
             when={props.invite.inviterName}

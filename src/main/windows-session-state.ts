@@ -1,8 +1,8 @@
 import { createRequire } from "node:module";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createMesthiBotLogger, toLogValue } from "@mesthibot/logging";
 import type * as Koffi from "koffi";
 
-const logger = createOpenBotLogger("windows-session-state");
+const logger = createMesthiBotLogger("windows-session-state");
 const requireModule = createRequire(import.meta.url);
 
 const WTS_CURRENT_SESSION = 0xffff_ffff;

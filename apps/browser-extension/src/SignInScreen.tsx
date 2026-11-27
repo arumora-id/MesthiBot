@@ -1,14 +1,14 @@
-import { AppLogo } from "@openbot/brand";
-import type { CentralAuthState } from "@openbot/contracts/ipc";
-import { Button } from "@openbot/ui";
-import { AccountLogin } from "@openbot/ui/features/account/AccountLogin";
-import { useText } from "@openbot/ui/text";
+import { AppLogo } from "@mesthibot/brand";
+import type { CentralAuthState } from "@mesthibot/contracts/ipc";
+import { Button } from "@mesthibot/ui";
+import { AccountLogin } from "@mesthibot/ui/features/account/AccountLogin";
+import { useText } from "@mesthibot/ui/text";
 import { createSignal, Show } from "solid-js";
 import { SignInIssue, signInOutcome, signInWithWeb } from "./account";
 import { track } from "./analytics";
 import type { ExtensionSession } from "./extension-storage";
 
-const PRODUCT_NAME = "OpenBot";
+const PRODUCT_NAME = "MesthiBot";
 
 interface SignInScreenProps {
   login: CentralAuthState;

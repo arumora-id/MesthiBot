@@ -3,13 +3,13 @@ import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import BrowserPreviewSidebar from "../src/features/conversation/BrowserPreviewSidebar";
 import browserPreviewUrl from "./assets/browser-takeover-preview.svg";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockMesthiBot } from "./mock-mesthibot";
 
 const tabs = [
   {
     id: "docs",
-    title: "OpenBot documentation",
-    url: "https://openbot.run/docs",
+    title: "MesthiBot documentation",
+    url: "https://mesthibot.mesthi.com/docs",
     loading: false,
     ownerThreadId: "chief",
     ownerAgentId: "chief",
@@ -40,15 +40,15 @@ const meta = {
   },
   decorators: [
     (Story) => {
-      const previous = window.openbot;
-      window.openbot = createMockOpenBot({
+      const previous = window.mesthibot;
+      window.mesthibot = createMockMesthiBot({
         browserPreviews: {
           docs: { dataUrl: browserPreviewUrl, width: 960, height: 600 },
           settings: null,
         },
       }).api;
       onSettled(() => () => {
-        window.openbot = previous;
+        window.mesthibot = previous;
       });
       return (
         <div style="--browser-panel-width: 320px">

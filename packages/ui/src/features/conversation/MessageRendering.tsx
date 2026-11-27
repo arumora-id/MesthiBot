@@ -1,11 +1,11 @@
-import { fileReferenceName } from "@openbot/brand/file-reference";
-import { attachmentMimeTypeForName, playableMediaKind } from "@openbot/contracts/attachment-files";
-import { removeAttachmentReferences } from "@openbot/contracts/attachment-references";
-import { chatPreviewKind } from "@openbot/contracts/chat-preview";
-import type { AttachmentSummary, InstalledSkill, MessageReaction } from "@openbot/contracts/ipc";
-import { canPreviewAttachment, MESSAGE_REACTIONS, MORE_MESSAGE_REACTIONS } from "@openbot/contracts/ipc";
-import { markdownImageName } from "@openbot/contracts/markdown-preview-text";
-import { parseSelectionInstruction } from "@openbot/contracts/selection-instruction";
+import { fileReferenceName } from "@mesthibot/brand/file-reference";
+import { attachmentMimeTypeForName, playableMediaKind } from "@mesthibot/contracts/attachment-files";
+import { removeAttachmentReferences } from "@mesthibot/contracts/attachment-references";
+import { chatPreviewKind } from "@mesthibot/contracts/chat-preview";
+import type { AttachmentSummary, InstalledSkill, MessageReaction } from "@mesthibot/contracts/ipc";
+import { canPreviewAttachment, MESSAGE_REACTIONS, MORE_MESSAGE_REACTIONS } from "@mesthibot/contracts/ipc";
+import { markdownImageName } from "@mesthibot/contracts/markdown-preview-text";
+import { parseSelectionInstruction } from "@mesthibot/contracts/selection-instruction";
 import {
   AudioLines,
   type BubbleVariant,
@@ -22,8 +22,8 @@ import {
   PinOff,
   Trash2,
   Wallpaper,
-} from "@openbot/ui";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+} from "@mesthibot/ui";
+import { prefersReducedMotion } from "@mesthibot/ui/utils";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,

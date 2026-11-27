@@ -1,7 +1,7 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { ConversationMessage } from "@openbot/contracts/ipc";
-import { isConversationMessage, isConversationTurnTrace } from "@openbot/contracts/ipc";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
+import type { ConversationMessage } from "@mesthibot/contracts/ipc";
+import { isConversationMessage, isConversationTurnTrace } from "@mesthibot/contracts/ipc";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@mesthibot/contracts/runtime-values";
 
 const LEGACY_MESSAGE_KEYS: Readonly<Record<string, string>> = {
   botId: "agentId",

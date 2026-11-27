@@ -1,22 +1,22 @@
 import {
   type McpSignInRelayPage,
   type McpTestResult,
-  type OpenBotDesktopApi,
+  type MesthiBotDesktopApi,
   relayableSignInLink,
-  withOpenBotSource,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+  withMesthiBotSource,
+} from "@mesthibot/contracts/ipc";
+import { sourceText } from "@mesthibot/i18n/source";
+import type { TeamApiRequest } from "@mesthibot/team-client/team-api-requests";
 import { openWebLink } from "./web-attachments";
 import { webMcpRelay } from "./web-mcp-relay";
 
 export type WebMessageLinks = Pick<
-  OpenBotDesktopApi["agent"],
+  MesthiBotDesktopApi["agent"],
   "openMessageLink" | "pasteMessageLink" | "cancelMessageLink"
 >;
 
 export function openWebMessageLink(url: string): Promise<void> {
-  return openWebLink(withOpenBotSource(url));
+  return openWebLink(withMesthiBotSource(url));
 }
 
 export function webMessageLinks(request: () => TeamApiRequest, enabled: () => boolean): WebMessageLinks {

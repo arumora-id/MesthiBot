@@ -1,4 +1,4 @@
-import { type ConnectorMessagingPlatform, messagingPage } from "@openbot/contracts/ipc";
+import { type ConnectorMessagingPlatform, messagingPage } from "@mesthibot/contracts/ipc";
 import {
   decodeWebMessagingInstallGrant,
   decodeWebMessagingInstallMark,
@@ -9,9 +9,9 @@ import {
   type WebMessagingInstallPlatform,
   webMessagingInstallKey,
   webMessagingInstallReceipt,
-} from "@openbot/contracts/web-messaging-install";
-import { sourceText } from "@openbot/i18n/source";
-import { runTeamEffect } from "@openbot/team-client";
+} from "@mesthibot/contracts/web-messaging-install";
+import { sourceText } from "@mesthibot/i18n/source";
+import { runTeamEffect } from "@mesthibot/team-client";
 import {
   discordAccess,
   discordRoles,
@@ -25,10 +25,10 @@ import {
   messagingConnectorSetEnabled,
   setDiscordAccess,
   type TeamAdminRequestError,
-} from "@openbot/team-client/team-admin-requests";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
-import { classifyFailure } from "@openbot/telemetry";
-import { currentText } from "@openbot/ui/text";
+} from "@mesthibot/team-client/team-admin-requests";
+import type { TeamApiRequest } from "@mesthibot/team-client/team-api-requests";
+import { classifyFailure } from "@mesthibot/telemetry";
+import { currentText } from "@mesthibot/ui/text";
 import { Effect } from "effect";
 import { actionToast } from "../../action-toast";
 import type { HostMessagingApi } from "../connectors/host-messaging-port";

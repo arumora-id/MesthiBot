@@ -1,8 +1,8 @@
-import { analyticsTokens, type ConversationTurnTrace } from "@openbot/contracts/ipc";
-import type { AgentMessage } from "@openbot/ui/data";
-import type { AgentStep, AgentStepsFacts } from "@openbot/ui/features/conversation/AgentSteps";
-import { silentAgentAnswer } from "@openbot/ui/features/conversation/new-message-tally";
-import type { TraceSpan } from "@openbot/ui/features/conversation/TraceWaterfall";
+import { analyticsTokens, type ConversationTurnTrace } from "@mesthibot/contracts/ipc";
+import type { AgentMessage } from "@mesthibot/ui/data";
+import type { AgentStep, AgentStepsFacts } from "@mesthibot/ui/features/conversation/AgentSteps";
+import { silentAgentAnswer } from "@mesthibot/ui/features/conversation/new-message-tally";
+import type { TraceSpan } from "@mesthibot/ui/features/conversation/TraceWaterfall";
 import { createMemo } from "solid-js";
 import type { TurnStepLines } from "./turn-step-lines";
 

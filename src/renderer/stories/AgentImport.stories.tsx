@@ -1,7 +1,7 @@
-import type { AgentImportResult } from "@openbot/contracts/ipc";
-import { AgentImportSources } from "@openbot/ui/features/import/AgentImportSources";
-import { AgentImportView } from "@openbot/ui/features/import/AgentImportView";
-import { HermesImportView } from "@openbot/ui/features/import/HermesImportView";
+import type { AgentImportResult } from "@mesthibot/contracts/ipc";
+import { AgentImportSources } from "@mesthibot/ui/features/import/AgentImportSources";
+import { AgentImportView } from "@mesthibot/ui/features/import/AgentImportView";
+import { HermesImportView } from "@mesthibot/ui/features/import/HermesImportView";
 import type { JSX } from "@solidjs/web";
 import { createSignal } from "solid-js";
 import { fn } from "storybook/test";

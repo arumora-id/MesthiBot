@@ -1,9 +1,9 @@
 import { execFile } from "node:child_process";
-import type { MacAutomationResult, MacAutomationTarget } from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import type { MacAutomationResult, MacAutomationTarget } from "@mesthibot/contracts/ipc";
+import { createMesthiBotLogger, toLogValue } from "@mesthibot/logging";
 import { Effect } from "effect";
 
-const logger = createOpenBotLogger("mac-automation");
+const logger = createMesthiBotLogger("mac-automation");
 
 const BUNDLE_IDS: Record<MacAutomationTarget, string> = {
   calendar: "com.apple.iCal",

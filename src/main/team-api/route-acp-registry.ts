@@ -1,7 +1,7 @@
-import { parseRegistryId, parseRegistryInstall, parseRegistryQuery } from "@openbot/contracts/ipc";
-import { ACP_REGISTRY_CAPABILITY, ACP_REGISTRY_ROUTES } from "@openbot/contracts/team-protocol/acp-registry-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
+import { parseRegistryId, parseRegistryInstall, parseRegistryQuery } from "@mesthibot/contracts/ipc";
+import { ACP_REGISTRY_CAPABILITY, ACP_REGISTRY_ROUTES } from "@mesthibot/contracts/team-protocol/acp-registry-v1";
+import { sourceText } from "@mesthibot/i18n/source";
+import { redactText } from "@mesthibot/logging";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAdmin } from "./dependencies";
 import { HttpError } from "./http-error";

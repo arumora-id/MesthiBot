@@ -1,4 +1,4 @@
-import type { CreditsState } from "@openbot/contracts/credits";
+import type { CreditsState } from "@mesthibot/contracts/credits";
 import type {
   AccountSession,
   AppInfo,
@@ -19,7 +19,7 @@ import type {
   ServerNotificationLevel,
   ServerSummary,
   UpdateStatus,
-} from "@openbot/contracts/ipc";
+} from "@mesthibot/contracts/ipc";
 import {
   Alert,
   AlertActions,
@@ -29,30 +29,30 @@ import {
   Button,
   Tabs,
   TriangleAlert,
-} from "@openbot/ui";
-import { BillingPanel } from "@openbot/ui/features/billing/BillingPanel";
-import { createBillingStore } from "@openbot/ui/features/billing/billing-store";
-import { LicenseSection } from "@openbot/ui/features/billing/LicenseSection";
-import { createLicenseStore } from "@openbot/ui/features/billing/license-store";
-import { CreditActivitySection } from "@openbot/ui/features/credits/CreditActivitySection";
-import { CreditsSection } from "@openbot/ui/features/credits/CreditsSection";
-import { createCreditsStore } from "@openbot/ui/features/credits/credits-store";
-import { ReferralPanel } from "@openbot/ui/features/referral/ReferralPanel";
-import { createReferralStore } from "@openbot/ui/features/referral/referral-store";
-import type { GeneralSettingsValue } from "@openbot/ui/features/settings/app-settings";
+} from "@mesthibot/ui";
+import { BillingPanel } from "@mesthibot/ui/features/billing/BillingPanel";
+import { createBillingStore } from "@mesthibot/ui/features/billing/billing-store";
+import { LicenseSection } from "@mesthibot/ui/features/billing/LicenseSection";
+import { createLicenseStore } from "@mesthibot/ui/features/billing/license-store";
+import { CreditActivitySection } from "@mesthibot/ui/features/credits/CreditActivitySection";
+import { CreditsSection } from "@mesthibot/ui/features/credits/CreditsSection";
+import { createCreditsStore } from "@mesthibot/ui/features/credits/credits-store";
+import { ReferralPanel } from "@mesthibot/ui/features/referral/ReferralPanel";
+import { createReferralStore } from "@mesthibot/ui/features/referral/referral-store";
+import type { GeneralSettingsValue } from "@mesthibot/ui/features/settings/app-settings";
 import {
   SettingsDialogShell,
   SettingsNavGroupLabel,
   type SettingsPagePlacement,
-} from "@openbot/ui/features/settings/SettingsDialogShell";
-import type { MobileInstallRequest } from "@openbot/ui/features/settings/SettingsMobileConnectTab";
-import { SettingsMobileConnectTab } from "@openbot/ui/features/settings/SettingsMobileConnectTab";
-import { SettingsProfileTab } from "@openbot/ui/features/settings/SettingsProfileTab";
-import { SettingsUpdatesTab } from "@openbot/ui/features/settings/SettingsUpdatesTab";
-import { createSettingsHostedServersStore } from "@openbot/ui/features/settings/stores/hosted-servers-store";
-import { createSettingsMobileConnectStore } from "@openbot/ui/features/settings/stores/mobile-connect-store";
-import { createSettingsProfileStore } from "@openbot/ui/features/settings/stores/profile-store";
-import { createSettingsUpdatesStore } from "@openbot/ui/features/settings/stores/updates-store";
+} from "@mesthibot/ui/features/settings/SettingsDialogShell";
+import type { MobileInstallRequest } from "@mesthibot/ui/features/settings/SettingsMobileConnectTab";
+import { SettingsMobileConnectTab } from "@mesthibot/ui/features/settings/SettingsMobileConnectTab";
+import { SettingsProfileTab } from "@mesthibot/ui/features/settings/SettingsProfileTab";
+import { SettingsUpdatesTab } from "@mesthibot/ui/features/settings/SettingsUpdatesTab";
+import { createSettingsHostedServersStore } from "@mesthibot/ui/features/settings/stores/hosted-servers-store";
+import { createSettingsMobileConnectStore } from "@mesthibot/ui/features/settings/stores/mobile-connect-store";
+import { createSettingsProfileStore } from "@mesthibot/ui/features/settings/stores/profile-store";
+import { createSettingsUpdatesStore } from "@mesthibot/ui/features/settings/stores/updates-store";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 import { useI18n } from "../../i18n-context";
 import { ComputerUseSetup } from "../computer-use/ComputerUseSetup";
