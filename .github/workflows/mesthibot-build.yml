@@ -7,10 +7,22 @@ on:
         description: Image tag, for example 0.79.0-m1
         required: true
         default: 0.79.0-m1
+      build_server:
+        description: Build the Linux AppImage and the server Docker image
+        type: boolean
+        default: true
       push_image:
         description: Push the image to ghcr.io/arumora-id/mesthibot
         type: boolean
         default: true
+      build_windows:
+        description: Build the unsigned Windows installer (Windows runner minutes count twice)
+        type: boolean
+        default: false
+      build_android:
+        description: Build the Android APK for sideloading
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -42,6 +54,7 @@ jobs:
 
   linux:
     name: Build Linux AppImage
+    if: inputs.build_server
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -149,3 +162,99 @@ jobs:
           docker image inspect "$IMAGE:$VERSION" --format '{{index .RepoDigests 0}}' | tee digest.txt
           echo "### Image" >> "$GITHUB_STEP_SUMMARY"
           echo "\`$(cat digest.txt)\`" >> "$GITHUB_STEP_SUMMARY"
+
+  windows:
+    name: Build unsigned Windows installer
+    if: inputs.build_windows
+    runs-on: windows-2025
+    timeout-minutes: 60
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      RELEASE_VERSION: ${{ inputs.version }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: ./.github/actions/setup-bun
+
+      - name: Install remote desktop runtime
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bun scripts/install-remote-desktop-runtime.ts win32 x64 && bun run verify:remote-desktop-runtime --windows
+
+      - name: Install provider control artifacts
+        run: |
+          bun scripts/install-codex-runtime.ts win32 x64
+          bun scripts/install-claude-runtime.ts win32 x64
+          bun scripts/install-grok-runtime.ts win32 x64
+
+      - name: Build NSIS installer
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          bun run dist:win
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $installers = @(Get-ChildItem -Path dist -File -Filter *.exe)
+          if ($installers.Count -ne 1) { Write-Error "Expected one installer." }
+          Get-FileHash -Algorithm SHA256 $installers[0].FullName | ForEach-Object { "$($_.Hash.ToLower())  $($installers[0].Name)" } | Set-Content dist/SHA256SUMS-windows.txt
+          Get-Content dist/SHA256SUMS-windows.txt
+
+      - name: Upload installer
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: mesthibot-windows-x64
+          path: |
+            dist/*.exe
+            dist/SHA256SUMS-windows.txt
+          retention-days: 14
+          if-no-files-found: error
+
+  android:
+    name: Build Android APK
+    if: inputs.build_android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      EXPO_PUBLIC_APP_ENV: production
+      NODE_ENV: production
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: ./.github/actions/setup-bun
+
+      - name: Set up Java
+        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Generate the Android project
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform android --no-install
+
+      - name: Build release APK
+        working-directory: apps/mobile/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64
+
+      - name: Record checksum
+        run: |
+          set -euo pipefail
+          mkdir apk
+          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk "apk/MesthiBot-${{ inputs.version }}.apk"
+          (cd apk && sha256sum ./*.apk | sed 's| \./| |' | tee SHA256SUMS-android.txt)
+
+      - name: Upload APK
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: mesthibot-android
+          path: apk/
+          retention-days: 14
+          if-no-files-found: error
