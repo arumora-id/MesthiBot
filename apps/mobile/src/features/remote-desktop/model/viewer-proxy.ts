@@ -73,7 +73,7 @@ function rewriteNamespace(base64: string, prefix: string): string {
 function decodeViewerState(body: string): ViewerReport | null {
   try {
     const value = JSON.parse(body);
-    if (!isDynamicRecord(value) || value.source !== "mesthibot-moonlight" || value.type !== "viewer-state") return null;
+    if (!isDynamicRecord(value) || value.source !== "openbot-moonlight" || value.type !== "viewer-state") return null;
     const state = value.state;
     if (state !== "connecting" && state !== "connected" && state !== "error") return null;
     const route = value.transport === "p2p" || value.transport === "relay" ? value.transport : null;

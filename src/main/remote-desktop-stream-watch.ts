@@ -38,7 +38,7 @@ window.fetch = (input, init) => {
   return nativeFetch(input, init);
 };
 const report = (state, message, noPicture) => {
-  const payload = { source: "mesthibot-moonlight", type: "viewer-state", sessionId, state, ...(message ? { message } : {}), ...(noPicture ? { noPicture: true } : {}) };
+  const payload = { source: "openbot-moonlight", type: "viewer-state", sessionId, state, ...(message ? { message } : {}), ...(noPicture ? { noPicture: true } : {}) };
   window.parent.postMessage(payload, "*");
   nativeFetch("../viewer-state", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(() => {});
 };

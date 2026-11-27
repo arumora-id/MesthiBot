@@ -408,7 +408,7 @@ export class SunshineMoonlightRuntime {
   > {
     return yield* sunshineJsonEffect(
       yield* desktopSync(() => this.#requireSunshineHttpsPort()),
-      "/api/mesthibot/setup",
+      "/api/openbot/setup",
       this.#options.credentials,
       join(this.#options.stateDirectory, "sunshine-cert.pem"),
       sunshineSetupSchema,
@@ -424,14 +424,14 @@ export class SunshineMoonlightRuntime {
     if (action !== "status")
       yield* sunshineRequestEffect(
         port,
-        "/api/mesthibot/test",
+        "/api/openbot/test",
         this.#options.credentials,
         certificate,
         JSON.stringify({ action, displayId: this.#selectedDisplayId ?? "" }),
       );
     return yield* sunshineJsonEffect(
       port,
-      "/api/mesthibot/test",
+      "/api/openbot/test",
       this.#options.credentials,
       certificate,
       sunshineTestSchema,
@@ -795,7 +795,7 @@ export class SunshineMoonlightRuntime {
     this.#sunshine = yield* desktopSync(() =>
       this.#spawn(executable, [join(windowsShortPath(this.#options.stateDirectory), "sunshine.conf")], {
         cwd: dirname(executable),
-        env: { ...process.env, ...agentDisplayEnvironment(this.#options.platform), MESTHIBOT_REMOTE_SETUP: "1" },
+        env: { ...process.env, ...agentDisplayEnvironment(this.#options.platform), OPENBOT_REMOTE_SETUP: "1" },
         stdio: ["ignore", "pipe", "pipe"],
         windowsHide: true,
       }),
@@ -925,7 +925,7 @@ export class SunshineMoonlightRuntime {
   ): Effect.fn.Return<RemoteDesktopDisplay[], RemoteDesktopOperationError> {
     const native = yield* sunshineJsonEffect(
       yield* desktopSync(() => this.#requireSunshineHttpsPort()),
-      "/api/mesthibot/displays",
+      "/api/openbot/displays",
       this.#options.credentials,
       join(this.#options.stateDirectory, "sunshine-cert.pem"),
       sunshineDisplaysSchema,

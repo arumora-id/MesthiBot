@@ -41,7 +41,7 @@ window.RTCPeerConnection = class {
 </script></head><body><script>addEventListener("load", () => { window.mesthibotE2ePeer = new RTCPeerConnection(); });</script></body></html>`;
 
 const viewerReportSchema = z.object({
-  source: z.literal("mesthibot-moonlight"),
+  source: z.literal("openbot-moonlight"),
   type: z.literal("viewer-state"),
   state: z.string(),
   message: z.string().optional(),
