@@ -1,5 +1,5 @@
 import { createEffect, createSignal, flush, onCleanup } from "solid-js";
-import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "./app-logo-shape";
+import { APP_LOGO_CLOUD_PATH, APP_LOGO_EYES, APP_LOGO_SIZE } from "./app-logo-shape";
 
 export type AppLogoAnimation = "none" | "blink" | "look-around" | "surprised";
 export type AppLogoVariant = "production" | "dev" | "preview";
@@ -169,18 +169,24 @@ export function AppLogo(props: AppLogoProps) {
       onPointerLeave={handlePointerLeave}
       onPointerMove={handlePointerMove}
     >
-      <rect
-        class="app-logo-background"
-        width={APP_LOGO_SIZE}
-        height={APP_LOGO_SIZE}
-        rx={APP_LOGO_CORNER}
-        ry={APP_LOGO_CORNER}
-      />
+      <path class="app-logo-background" d={APP_LOGO_CLOUD_PATH} />
       <g class="app-logo-eye-motion">
-        <polyline class="app-logo-eye app-logo-eye-left" points={APP_LOGO_EYE_POINTS.left} />
+        <ellipse
+          class="app-logo-eye app-logo-eye-left"
+          cx={APP_LOGO_EYES.left.cx}
+          cy={APP_LOGO_EYES.left.cy}
+          rx={APP_LOGO_EYES.left.rx}
+          ry={APP_LOGO_EYES.left.ry}
+        />
       </g>
       <g class="app-logo-eye-motion">
-        <polyline class="app-logo-eye app-logo-eye-right" points={APP_LOGO_EYE_POINTS.right} />
+        <ellipse
+          class="app-logo-eye app-logo-eye-right"
+          cx={APP_LOGO_EYES.right.cx}
+          cy={APP_LOGO_EYES.right.cy}
+          rx={APP_LOGO_EYES.right.rx}
+          ry={APP_LOGO_EYES.right.ry}
+        />
       </g>
     </svg>
   );

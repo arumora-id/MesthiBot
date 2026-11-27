@@ -1,5 +1,5 @@
-import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@mesthibot/brand/app-logo-shape";
-import { WORDMARK_PATHS, WORDMARK_WIDTH } from "@mesthibot/brand/wordmark-shape";
+import { APP_LOGO_SIZE, appLogoSvgMarkup } from "@mesthibot/brand/app-logo-shape";
+import { WORDMARK_FONT_SIZE, WORDMARK_TEXT, WORDMARK_WIDTH } from "@mesthibot/brand/wordmark-shape";
 import { BRAND_ROUTE } from "./brand-page";
 
 export const BRAND_ZIP_FILE = "mesthibot-brand.zip";
@@ -28,21 +28,22 @@ const LOCKUP_BASELINE = 195;
 const CLEAR_SPACE = APP_LOGO_SIZE / 2;
 
 function mark(color: IconColor, shape: IconShape, x: number, y: number): string {
-  const corner = shape === "rounded" ? APP_LOGO_CORNER : 0;
+  if (shape === "rounded") {
+    return `<g transform="translate(${x} ${y})">${appLogoSvgMarkup(FILL[color], EYE[color])}</g>`;
+  }
   return [
     `<g transform="translate(${x} ${y})">`,
-    `<rect width="${APP_LOGO_SIZE}" height="${APP_LOGO_SIZE}" rx="${corner}" fill="${FILL[color]}"/>`,
-    `<g fill="none" stroke="${EYE[color]}" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round">`,
-    `<polyline points="${APP_LOGO_EYE_POINTS.left}"/><polyline points="${APP_LOGO_EYE_POINTS.right}"/>`,
-    "</g></g>",
+    `<rect width="${APP_LOGO_SIZE}" height="${APP_LOGO_SIZE}" fill="${FILL[color]}"/>`,
+    appLogoSvgMarkup(EYE[color], FILL[color]),
+    "</g>",
   ].join("");
 }
 
 function wordmark(ink: Ink, x: number, y: number): string {
   return [
-    `<g transform="translate(${x} ${y})" fill="${INK[ink]}">`,
-    `<path d="${WORDMARK_PATHS.light}"/><path d="${WORDMARK_PATHS.medium}"/>`,
-    "</g>",
+    `<text x="${x}" y="${y}" fill="${INK[ink]}" font-family="Inter, 'Helvetica Neue', Arial, sans-serif"`,
+    ` font-size="${WORDMARK_FONT_SIZE}" font-weight="600" textLength="${WORDMARK_WIDTH}" lengthAdjust="spacingAndGlyphs">`,
+    `${WORDMARK_TEXT}</text>`,
   ].join("");
 }
 

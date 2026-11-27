@@ -1,5 +1,6 @@
 import { BloubBot } from "@norbert_bodziony/bloub";
-import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@mesthibot/brand/app-logo-shape";
+import { drawAppLogo } from "@mesthibot/brand/app-logo-canvas";
+import { APP_LOGO_SIZE } from "@mesthibot/brand/app-logo-shape";
 import { bloubAvatarProfile } from "@mesthibot/brand/bloub-avatar";
 import type { AvatarHue } from "@mesthibot/contracts/ipc";
 import { render } from "@solidjs/web";
@@ -155,23 +156,7 @@ function drawLogo(context: CanvasRenderingContext2D, x: number, y: number, size:
   context.save();
   context.translate(x, y);
   context.scale(size / APP_LOGO_SIZE, size / APP_LOGO_SIZE);
-  context.beginPath();
-  context.roundRect(0, 0, APP_LOGO_SIZE, APP_LOGO_SIZE, APP_LOGO_CORNER);
-  context.fillStyle = LOGO_BACKGROUND;
-  context.fill();
-  context.clip();
-  context.strokeStyle = LOGO_EYE;
-  context.lineWidth = 9.5;
-  context.lineCap = "round";
-  context.lineJoin = "round";
-  for (const points of [APP_LOGO_EYE_POINTS.left, APP_LOGO_EYE_POINTS.right]) {
-    const values = points.split(/\s+/u).map(Number);
-    context.beginPath();
-    for (let index = 0; index + 1 < values.length; index += 2) {
-      context.lineTo(values[index] ?? 0, values[index + 1] ?? 0);
-    }
-    context.stroke();
-  }
+  drawAppLogo(context, LOGO_BACKGROUND, LOGO_EYE);
   context.restore();
 }
 

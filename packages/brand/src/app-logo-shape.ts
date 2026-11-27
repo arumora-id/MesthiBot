@@ -1,8 +1,23 @@
 export const APP_LOGO_SIZE = 240;
-export const APP_LOGO_CORNER = 50;
 
-export const APP_LOGO_EYE_POINTS = {
-  left: "43.55 93.61 64.69 81.41 36.48 108.04 79.67 83.11 35.93 122.88 91.58 90.74 38.9 132.69 97.66 98.76 42.44 138.88 100.43 105.4 46.9 143.83 101.97 112.04 55.08 149.51 101.83 122.52 73.01 152.43 94.14 140.23",
-  right:
-    "145.65 93.61 166.79 81.41 140.83 101.52 175.58 81.46 138.3 109.53 183.18 83.63 137.55 117.43 189.67 87.33 139.67 129.39 197.88 95.78 142.92 136.32 201.52 102.48 149.03 143.86 204.07 112.08 159.14 150.37 203.51 124.75 169.28 152.61 199.82 134.98",
+export const APP_LOGO_CLOUD_PATH = "M72 187A40 40 0 0 1 64.01 107.81A54 54 0 0 1 170.84 95.86A46 46 0 0 1 162 187Z";
+
+export const APP_LOGO_EYES = {
+  left: { cx: 96, cy: 133, rx: 10, ry: 14 },
+  right: { cx: 140, cy: 133, rx: 10, ry: 14 },
 } as const;
+
+export type AppLogoEye = (typeof APP_LOGO_EYES)[keyof typeof APP_LOGO_EYES];
+
+export function appLogoEyePath(eye: AppLogoEye): string {
+  const { cx, cy, rx, ry } = eye;
+  return `M${cx - rx} ${cy}A${rx} ${ry} 0 1 0 ${cx + rx} ${cy}A${rx} ${ry} 0 1 0 ${cx - rx} ${cy}Z`;
+}
+
+export function appLogoSvgMarkup(fill: string, eye: string): string {
+  return [
+    `<path d="${APP_LOGO_CLOUD_PATH}" fill="${fill}"/>`,
+    `<ellipse cx="${APP_LOGO_EYES.left.cx}" cy="${APP_LOGO_EYES.left.cy}" rx="${APP_LOGO_EYES.left.rx}" ry="${APP_LOGO_EYES.left.ry}" fill="${eye}"/>`,
+    `<ellipse cx="${APP_LOGO_EYES.right.cx}" cy="${APP_LOGO_EYES.right.cy}" rx="${APP_LOGO_EYES.right.rx}" ry="${APP_LOGO_EYES.right.ry}" fill="${eye}"/>`,
+  ].join("");
+}
