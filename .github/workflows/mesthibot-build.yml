@@ -221,7 +221,8 @@ jobs:
     name: Build Android APK
     if: inputs.build_android
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    # One worker and one CMake job ran past 90 minutes; two of each fit in memory with the swap file.
+    timeout-minutes: 180
     env:
       EXPO_PUBLIC_APP_ENV: production
       NODE_ENV: production
@@ -257,9 +258,9 @@ jobs:
       - name: Build release APK
         working-directory: apps/mobile/android
         env:
-          CMAKE_BUILD_PARALLEL_LEVEL: "1"
+          CMAKE_BUILD_PARALLEL_LEVEL: "2"
           GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvm.options=-Xmx2g
-        run: ./gradlew assembleRelease --no-daemon --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process -PreactNativeArchitectures=arm64-v8a
+        run: ./gradlew assembleRelease --no-daemon --max-workers=2 -Pkotlin.compiler.execution.strategy=in-process -PreactNativeArchitectures=arm64-v8a
 
       - name: Record checksum
         run: |
@@ -296,6 +297,9 @@ jobs:
           sudo apt-get install --no-install-recommends --yes xvfb
 
       - name: Render article artwork
+        env:
+          # The runner's Chromium SUID sandbox helper is not set up, so Electron aborts without this.
+          ELECTRON_DISABLE_SANDBOX: "1"
         run: xvfb-run -a bun run api:images
 
       - name: Build the Worker
