@@ -2,6 +2,12 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { app, BrowserWindow } from "electron";
 
+if (process.env.MESTHIBOT_CONTENT_IMAGES_SOFTWARE_GL === "1") {
+  app.commandLine.appendSwitch("ignore-gpu-blocklist");
+  app.commandLine.appendSwitch("use-angle", "swiftshader");
+  app.commandLine.appendSwitch("enable-unsafe-swiftshader");
+}
+
 app.on("window-all-closed", () => app.quit());
 
 console.log("content-images: Electron started.");

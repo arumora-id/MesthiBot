@@ -299,6 +299,9 @@ jobs:
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
       - name: Render article artwork
+        env:
+          ELECTRON_DISABLE_SANDBOX: "1"
+          MESTHIBOT_CONTENT_IMAGES_SOFTWARE_GL: "1"
         run: xvfb-run -a bun run api:images
 
       - name: Build the Worker
