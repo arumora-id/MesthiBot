@@ -502,7 +502,7 @@ export class RemoteTeamDirectoryClient {
       const publicWebsiteInvite =
         this.#authentication.kind === "browser" &&
         origin === "https://mesthibot.mesthi.com" &&
-        inviteOrigin === "https://mesthibot-api.mesthi.com";
+        inviteOrigin === "https://mesthibot.mesthi.com";
       if (inviteOrigin !== origin && !publicWebsiteInvite) {
         return yield* directoryFailure(sourceText("error.remote.inviteOtherService"));
       }

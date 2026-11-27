@@ -88,7 +88,7 @@ place. Correct the package settings, then run the failed job again.
 After GitHub publication, `Publish boat server snapshot` builds the Linux x64 release into a boat
 named snapshot (`mesthibot-server-production-<version>` with dots replaced by hyphens), then selects
 it for new production servers. It uses the tagged hosting scripts,
-the published `SHA256SUMS-linux.txt`, and `https://mesthibot-api.mesthi.com`. The builder checks the AppImage
+the published `SHA256SUMS-linux.txt`, and `https://mesthibot.mesthi.com`. The builder checks the AppImage
 checksum and installed version and requires an empty host profile before saving the snapshot.
 Existing servers and the test Worker do not change.
 

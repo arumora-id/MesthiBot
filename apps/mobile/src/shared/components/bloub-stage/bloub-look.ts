@@ -31,7 +31,7 @@ export function bloubGradient(light: string, body: string): string {
 }
 
 export function useBloubColors() {
-  const logo = String(useCSSVariable("--mesthibot-logo-production") ?? "#d6adf2");
+  const logo = String(useCSSVariable("--mesthibot-logo-production") ?? "#ff9a3d");
   const canvas = String(useCSSVariable("--mesthibot-bg-native-canvas") ?? "#141414");
   const eye = String(useCSSVariable("--mesthibot-logo-eye") ?? "#040007");
   const dark = useUniwind().theme === "dark";

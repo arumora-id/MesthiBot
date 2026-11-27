@@ -5,7 +5,7 @@ import rootPackage from "../../package.json" with { type: "json" };
 import { X_PAGE_RULES_ROUTE } from "../../packages/contracts/src/browser-extension-x";
 import { lazyLanguageCatalogs } from "../../packages/i18n/src/vite-plugin";
 
-const PRODUCTION_API_URL = "https://mesthibot-api.mesthi.com";
+const PRODUCTION_API_URL = "https://mesthibot.mesthi.com";
 const PRODUCTION_WEB_URL = "https://mesthibot.mesthi.com";
 const PRODUCTION_ANALYTICS_URL = "https://mesthibot-analytics.mesthi.com/api";
 

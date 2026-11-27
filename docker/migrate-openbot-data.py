@@ -10,7 +10,7 @@ import sys
 HOST_RULES = [
     (re.compile(r"openbot\\\.run"), r"mesthibot\\.mesthi\\.com"),
     (re.compile(r"ghcr\.io/nightly-labs/openbot"), "ghcr.io/arumora-id/mesthibot"),
-    (re.compile(r"\bapi\.openbot\.run"), "mesthibot-api.mesthi.com"),
+    (re.compile(r"\bapi\.openbot\.run"), "mesthibot.mesthi.com"),
     (re.compile(r"\bsignal[a-z0-9-]*\.openbot\.run"), "mesthibot-signal.mesthi.com"),
     (re.compile(r"\bturn[0-9]*\.openbot\.run"), "mesthibot-turn.mesthi.com"),
     (re.compile(r"\b([a-z0-9][a-z0-9-]*)\.openbot\.run"), r"mesthibot-\1.mesthi.com"),

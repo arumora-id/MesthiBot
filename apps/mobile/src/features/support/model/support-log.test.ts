@@ -25,8 +25,8 @@ describe("support log", () => {
   });
 
   it("keeps only the origin and path of a request URL", () => {
-    expect(supportLogUrl("https://user:secret@mesthibot-api.mesthi.com/v1/mobile-auth/session?ticket=abc#frag")).toBe(
-      "https://mesthibot-api.mesthi.com/v1/mobile-auth/session",
+    expect(supportLogUrl("https://user:secret@mesthibot.mesthi.com/v1/mobile-auth/session?ticket=abc#frag")).toBe(
+      "https://mesthibot.mesthi.com/v1/mobile-auth/session",
     );
   });
 
@@ -75,7 +75,7 @@ describe("support log", () => {
   it("puts no credential, email address or network address in the excerpt of a public report", () => {
     const log = createSupportLog(now, immediately);
     log.add("info", "connection", "host-1 GET /v1/agents -> 200 (12 ms)");
-    log.add("info", "network", "GET https://mesthibot-api.mesthi.com/v1/me -> 200 (40 ms)");
+    log.add("info", "network", "GET https://mesthibot.mesthi.com/v1/me -> 200 (40 ms)");
     log.add("warn", "connection", "host-1 offline (ice_failed): resume token=abcdefghijklmnop for user@example.com");
     log.add(
       "info",

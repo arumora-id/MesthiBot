@@ -13,7 +13,7 @@ const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const authApiRoot = join(projectRoot, "apps", "auth-api");
 const executableSuffix = process.platform === "win32" ? ".exe" : "";
 const wrangler = join(projectRoot, "node_modules", ".bin", `wrangler${executableSuffix}`);
-const productionApiUrl = "https://mesthibot-api.mesthi.com";
+const productionApiUrl = "https://mesthibot.mesthi.com";
 const productionDatabase = "mesthibot-auth";
 const productionBucket = "mesthibot-skills";
 const owner = {

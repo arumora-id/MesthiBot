@@ -181,7 +181,7 @@ service before Signal.
 - A Cloudflare token scoped to DNS edit for the `mesthibot.mesthi.com` zone.
 
 The `mesthibot-signal.mesthi.com` and `mesthibot-turn.mesthi.com` records must be in **DNS only** mode. Do not enable the
-Cloudflare proxy for them. `mesthibot-api.mesthi.com` stays a Cloudflare Worker.
+Cloudflare proxy for them. `mesthibot.mesthi.com` stays a Cloudflare Worker.
 
 If you already run a reverse proxy on port `443`, set `REMOTE_SIGNAL_BIND_ADDRESS=127.0.0.1`,
 `REMOTE_SIGNAL_PUBLIC_PORT=8081`, `REMOTE_SIGNAL_PORT=8081` and `REMOTE_TLS_DISABLED=true`. The reverse proxy

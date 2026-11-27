@@ -1506,7 +1506,7 @@ Network traffic can also occur when:
   address that GitHub gives, on GitHub's image host. Agents then reach the
   GitHub MCP server at `api.githubcopilot.com` and GitHub itself through `gh` and `git`, with that
   token. So that GitHub shows the MesthiBot app as the author of an agent's work, MesthiBot sends that
-  token to the central account service (`mesthibot-api.mesthi.com`) about once an hour, and when you open the
+  token to the central account service (`mesthibot.mesthi.com`) about once an hour, and when you open the
   repository list. The service uses it
   only to ask GitHub which repositories you can push to, and gets back short-lived installation
   tokens for those repositories. When you open the repository list, the service also gives the names
@@ -1515,7 +1515,7 @@ Network traffic can also occur when:
   or commands. Agents reach the GitHub MCP server through a local server on `127.0.0.1`, which adds
   the right token to each call;
 - the user approves a bug report or a feature idea that an agent wrote. Before the card, MesthiBot
-  sends the title to the central account service (`mesthibot-api.mesthi.com`) with the account session, and the
+  sends the title to the central account service (`mesthibot.mesthi.com`) with the account session, and the
   service gives the open issues of the MesthiBot GitHub App with similar titles, from GitHub search. The service does not store or log the title. The
   agent can then add the report to one of them as a comment. MesthiBot shows the title and
   the agent's text first (what happened and the steps, or what the user wants and why). It then sends the text to the central account
@@ -1557,7 +1557,7 @@ Network traffic can also occur when:
   owner's passkey public key, the daily budget and the signed owner actions to the NEAR Intents
   Agent API (`api.agentsonintents.com`). When an agent pays, MesthiBot sends the recipient, the asset,
   the amount, an idempotency key and the payment grant token. These calls go through the MesthiBot
-  account service (`mesthibot-api.mesthi.com/v1/near/*`), which adds the MesthiBot partner key and passes them
+  account service (`mesthibot.mesthi.com/v1/near/*`), which adds the MesthiBot partner key and passes them
   through in transit only. It does not store or log them. It keeps only the wallet ID, the MesthiBot
   account or server that owns it, and the time it was made, so that only that owner can use the
   wallet. The owner signs on the MesthiBot page

@@ -14,7 +14,7 @@ declare global {
 const SCRIM_COLOR = "26, 26, 26";
 const TITLE_MAX_LINES = 3;
 const TITLE_MAX_LINES_WITH_LOCKUP = 2;
-const LOGO_BACKGROUND = "#d6adf2";
+const LOGO_BACKGROUND = "#ff9a3d";
 const LOGO_EYE = "#040007";
 const FONT_FAMILY = '"Inter Variable", Inter, system-ui, sans-serif';
 

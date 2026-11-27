@@ -109,7 +109,7 @@ function servers(
       credential: () => MACHINE_TOKEN,
       listMembers: () => Effect.succeed([]),
       remove: () => Effect.void,
-      apiOrigin: "https://mesthibot-api.mesthi.com",
+      apiOrigin: "https://mesthibot.mesthi.com",
       requestAuthorized: () => Effect.succeed(null),
       downloadAuthorized: () => Effect.succeed(new Uint8Array()),
     },

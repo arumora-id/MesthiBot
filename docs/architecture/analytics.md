@@ -28,7 +28,7 @@ link preference. The side panel and the background service worker call it; the o
 not, because it has no `chrome.storage`. Each event posts straight to the OpenPanel `/track` route
 with the public client ID, with no SDK and no queue, so a send never blocks a UI action and a failed
 send is dropped. The build sets `VITE_MESTHIBOT_ANALYTICS_URL`: OpenPanel for a production build
-against `https://mesthibot-api.mesthi.com`, the loopback `MESTHIBOT_ANALYTICS_CAPTURE_URL` when that is set,
+against `https://mesthibot.mesthi.com`, the loopback `MESTHIBOT_ANALYTICS_CAPTURE_URL` when that is set,
 and empty (no sends) otherwise. `scripts/browser-extension-e2e.ts` builds with a capture server and
 checks the event names, the surface, the opt-out and that no user content is sent.
 

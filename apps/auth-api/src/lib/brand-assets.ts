@@ -4,15 +4,15 @@ import { BRAND_ROUTE } from "./brand-page";
 
 export const BRAND_ZIP_FILE = "mesthibot-brand.zip";
 
-type IconColor = "lilac" | "white" | "black";
+type IconColor = "orange" | "white" | "black";
 type IconShape = "rounded" | "square";
 type Ink = "dark" | "light";
 export type BrandSpace = "tight" | "safe";
 
-const FILL: Record<IconColor, string> = { lilac: "#d6adf2", white: "#ffffff", black: "#040007" };
-const EYE: Record<IconColor, string> = { lilac: "#040007", white: "#040007", black: "#ffffff" };
+const FILL: Record<IconColor, string> = { orange: "#ff9a3d", white: "#ffffff", black: "#040007" };
+const EYE: Record<IconColor, string> = { orange: "#040007", white: "#040007", black: "#ffffff" };
 const INK: Record<Ink, string> = { dark: "#040007", light: "#ffffff" };
-const COLOR_NAME: Record<IconColor, string> = { lilac: "Lilac", white: "White", black: "Black" };
+const COLOR_NAME: Record<IconColor, string> = { orange: "Orange", white: "White", black: "Black" };
 
 export interface BrandAsset {
   readonly file: string;
@@ -80,7 +80,7 @@ function lockupAsset(color: IconColor, ink: Ink, space: BrandSpace): BrandAsset 
   };
 }
 
-export const BRAND_ICON = iconAsset("lilac", "rounded");
+export const BRAND_ICON = iconAsset("orange", "rounded");
 
 export const BRAND_ICONS: readonly BrandAsset[] = [
   BRAND_ICON,
@@ -89,14 +89,14 @@ export const BRAND_ICONS: readonly BrandAsset[] = [
 ];
 
 export const BRAND_SQUARES: readonly BrandAsset[] = [
-  iconAsset("lilac", "square"),
+  iconAsset("orange", "square"),
   iconAsset("white", "square"),
   iconAsset("black", "square"),
 ];
 
 const LOCKUP_STYLES: readonly (readonly [IconColor, Ink])[] = [
-  ["lilac", "dark"],
-  ["lilac", "light"],
+  ["orange", "dark"],
+  ["orange", "light"],
   ["white", "light"],
   ["black", "dark"],
 ];
@@ -106,7 +106,7 @@ export const BRAND_LOCKUPS: Record<BrandSpace, readonly BrandAsset[]> = {
   safe: LOCKUP_STYLES.map(([color, ink]) => lockupAsset(color, ink, "safe")),
 };
 
-export const BRAND_LOCKUP = lockupAsset("lilac", "dark", "tight");
+export const BRAND_LOCKUP = lockupAsset("orange", "dark", "tight");
 
 export const BRAND_ASSETS: readonly BrandAsset[] = [
   ...BRAND_ICONS,

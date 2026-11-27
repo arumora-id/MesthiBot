@@ -125,7 +125,7 @@ export function avatarObjectKey(userId: string, version: string): string {
 function avatarVersion(avatarUrl: string | null, expectedUserId: string): string | null {
   if (!avatarUrl) return null;
   try {
-    const url = new URL(avatarUrl, "https://mesthibot-api.mesthi.com");
+    const url = new URL(avatarUrl, "https://mesthibot.mesthi.com");
     const match = url.pathname.match(/^\/v1\/avatars\/([^/]+)$/u);
     const userId = decodeURIComponent(match?.[1] ?? "");
     const version = url.searchParams.get("v") ?? "";

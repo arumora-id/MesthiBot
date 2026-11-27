@@ -70,7 +70,7 @@ const STATE_PATTERN = /^[a-z_]{1,32}$/u;
 const VERSION_PATTERN = /^\d+\.\d+\.\d+$/u;
 const PRODUCT_OF_PLAN: Record<BillingPlanId, string> = { starter: "VPS01", standard: "VPS02", pro: "VPS03" };
 const AUTH_API_URL = {
-  production: "https://mesthibot-api.mesthi.com",
+  production: "https://mesthibot.mesthi.com",
   test: "https://mesthibot-auth-api-test.internal9671.workers.dev",
 };
 const SANDBOX_MOVE = "/root/mesthibot-move";

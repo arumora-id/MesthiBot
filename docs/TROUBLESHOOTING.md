@@ -289,7 +289,7 @@ Ask the network administrator to allow these hosts over HTTPS (TCP 443) and WebS
 
 | Host | Use |
 | --- | --- |
-| `mesthibot-api.mesthi.com` | Accounts, sign-in, teams, and hosted servers |
+| `mesthibot.mesthi.com` | Accounts, sign-in, teams, and hosted servers |
 | `mesthibot-signal.mesthi.com` | Connection setup for teams and remote servers |
 | `mesthibot.mesthi.com` | Public site and images in invitation emails |
 | `*.mesthi.com` | Hosted servers and sites, and `mesthibot-analytics.mesthi.com` |

@@ -7,7 +7,7 @@ asks the right agent and answers. No code runs here: each directory holds only t
 
 | Directory | App | App ID | Home team | Redirect URL |
 | --- | --- | --- | --- | --- |
-| `production` | `MesthiBot` | `A0C5H5C95NH` | `mesthibotdev` (`T0C5B1XG542`) | `https://mesthibot-api.mesthi.com/v2/slack/callback` |
+| `production` | `MesthiBot` | `A0C5H5C95NH` | `mesthibotdev` (`T0C5B1XG542`) | `https://mesthibot.mesthi.com/v2/slack/callback` |
 | `development` | `MesthiBot (dev)` | `A0C5G5XGS83` | `mesthibotdev` (`T0C5B1XG542`) | Test Worker (`bun run deploy:test`) |
 
 `.slack/apps.json` links each directory to its app. Run the Slack CLI from inside a directory.

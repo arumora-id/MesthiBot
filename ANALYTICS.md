@@ -131,7 +131,7 @@ off. Turning analytics off on any surface first sends one `analytics_preference_
 
 From extension generation 1, the Chrome extension (`apps/browser-extension`) sends its own events
 (below) with `surface: extension` and `platform: chrome`, from its side panel and its background
-service worker. It sends only from a production build that uses `https://mesthibot-api.mesthi.com`; a
+service worker. It sends only from a production build that uses `https://mesthibot.mesthi.com`; a
 development build sends nothing, or sends to the loopback `MESTHIBOT_ANALYTICS_CAPTURE_URL` given at
 build time. The extension's **Link analytics to my account** switch (server menu > **Settings**) decides the
 `profileId`: on, the account ID (with an `identify` that sets the email); off or signed out, a random

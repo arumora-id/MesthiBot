@@ -65,7 +65,7 @@ const FIRST_CHECK_MINUTES = 5;
 const MAX_TEXT = 2_000;
 
 const ORIGINS = {
-  api: "https://mesthibot-api.mesthi.com",
+  api: "https://mesthibot.mesthi.com",
   signal: "https://mesthibot-signal.mesthi.com",
   github: "https://github.com",
 } as const;

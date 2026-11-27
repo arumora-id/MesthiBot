@@ -45,7 +45,7 @@ async function accountServiceFetch(input: string | URL | Request, init?: Request
 export function centralAuthApiUrl(): string {
   return readCentralAuthApiUrl(
     process.env.MESTHIBOT_AUTH_API_URL,
-    app.isPackaged ? "https://mesthibot-api.mesthi.com" : "http://127.0.0.1:3100",
+    app.isPackaged ? "https://mesthibot.mesthi.com" : "http://127.0.0.1:3100",
   );
 }
 

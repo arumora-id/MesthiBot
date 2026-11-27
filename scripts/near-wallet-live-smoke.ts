@@ -23,7 +23,7 @@ import type { SecretCipher } from "../src/main/provider-credential-store";
 import { KeyedNearGateway } from "./near-wallet-fake-api";
 
 const OUT = resolve(import.meta.dirname, "../.mesthibot-build/near-wallet-live");
-const PAGE_ORIGIN = "https://mesthibot-api.mesthi.com";
+const PAGE_ORIGIN = "https://mesthibot.mesthi.com";
 const BASE_URL = process.env.NEAR_LIVE_API_URL || undefined;
 const AGENT_ID = "live-smoke-agent";
 const TEST_WALLET_EXTERNAL_ID = "mesthibot-mainnet-test-wallet";

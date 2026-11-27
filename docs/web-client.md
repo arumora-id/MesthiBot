@@ -72,7 +72,7 @@ mock. The separate web preview implements the browser runtime with that same moc
   desktop only.
 - Sign-in credentials are cookie-only. The browser receives a short connection ticket for the
   existing Signal handshake. Session creation, ticket issue and end are bound to its credential.
-- The production website accepts invitation links for `https://mesthibot-api.mesthi.com`; the request still
+- The production website accepts invitation links for `https://mesthibot.mesthi.com`; the request still
   goes to its own origin. Other services are refused. Host fingerprints are checked before use.
 - One tab can connect to a given host with an account. Other accounts and hosts have separate
   locks. A second tab gets an explicit message instead of replacing the first tab's peer.

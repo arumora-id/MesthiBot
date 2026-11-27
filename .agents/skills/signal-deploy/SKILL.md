@@ -78,7 +78,7 @@ changes that are live now.
   A new `hello` field or a new public route that released clients use needs this Signal before those
   clients ship.
 - **Account service.** A new Signal call to the Worker (for example `/v2/remote/<x>-route/...`) must
-  exist in the deployed Worker. An unauthenticated `POST https://mesthibot-api.mesthi.com/<path>` gives 401
+  exist in the deployed Worker. An unauthenticated `POST https://mesthibot.mesthi.com/<path>` gives 401
   when the route exists and 404 when it does not.
 - **`remote/compose.yaml`.** A new variable with `:?` stops the start when the host file lacks it.
 - **`remote/api/Dockerfile`.** A new workspace package must be copied before `bun install`.

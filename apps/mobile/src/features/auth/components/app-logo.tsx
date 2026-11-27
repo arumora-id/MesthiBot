@@ -23,7 +23,7 @@ function resolveColor(value: string | number | undefined, fallback: string): str
 
 export function AppLogo({ animation = "none", interactive = false, size = VIEWBOX_SIZE }: AppLogoProps) {
   const { t } = useText();
-  const backgroundColor = resolveColor(useCSSVariable("--mesthibot-logo-production"), "#d6adf2");
+  const backgroundColor = resolveColor(useCSSVariable("--mesthibot-logo-production"), "#ff9a3d");
   const eyeColor = resolveColor(useCSSVariable("--mesthibot-logo-eye"), "#040007");
   const { handlePressIn, leftEyeAnimatedStyle, rightEyeAnimatedStyle } = useAppLogoMotion({ animation, size });
   const eyeLayerStyle = {

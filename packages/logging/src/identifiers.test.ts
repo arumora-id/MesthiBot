@@ -22,7 +22,7 @@ describe("maskIdentifiers", () => {
     expect(maskIdentifiers("Failed to resolve nas.anna.pl, then anna-pages.mesthibot.site.")).toBe(
       "Failed to resolve [host], then [host].",
     );
-    const service = "GET https://mesthibot-api.mesthi.com/v1/me and mesthibot-turn.mesthi.com and http://localhost:8081/status";
+    const service = "GET https://mesthibot.mesthi.com/v1/me and mesthibot-turn.mesthi.com and http://localhost:8081/status";
     expect(maskIdentifiers(service)).toBe(service);
   });
 

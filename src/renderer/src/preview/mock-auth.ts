@@ -63,8 +63,8 @@ export function createMockAuth(options: MockAuthOptions, { emit }: MockRuntime) 
     },
   ];
   let companySignIn: CompanySignInSettings = {
-    redirectUri: "https://mesthibot-api.mesthi.com/v1/auth/company/callback",
-    scimUrl: "https://mesthibot-api.mesthi.com/scim/v2",
+    redirectUri: "https://mesthibot.mesthi.com/v1/auth/company/callback",
+    scimUrl: "https://mesthibot.mesthi.com/scim/v2",
     domainRecord: { name: "_mesthibot", value: "mesthibot-domain=preview" },
     domainCheck: false,
     connection: null,

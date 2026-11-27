@@ -683,7 +683,7 @@ copies (`rm -rf`, then `cp -a`); see plan 011 item 3.
 A server that has no updater, such as one made from a template before 0.26.0, needs one upgrade by
 hand. With a boat key that has command and file access: upload `scripts/hosting/` to
 `/tmp/mesthibot-upgrade`, run `sudo systemctl stop mesthibot.service`, run `sudo bash /tmp/mesthibot-upgrade/provision.sh user <AppImage URL> <SHA-256>
-https://mesthibot-api.mesthi.com` as a detached command, and start the service again. The data in the home
+https://mesthibot.mesthi.com` as a detached command, and start the service again. The data in the home
 folder and in `/srv` stays.
 
 On a server, `mesthibot-hosted-server` starts a D-Bus session, unlocks a gnome-keyring with a

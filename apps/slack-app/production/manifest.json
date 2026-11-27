@@ -15,7 +15,7 @@
     }
   },
   "oauth_config": {
-    "redirect_urls": ["https://mesthibot-api.mesthi.com/v2/slack/callback"],
+    "redirect_urls": ["https://mesthibot.mesthi.com/v2/slack/callback"],
     "scopes": {
       "bot": [
         "app_mentions:read",

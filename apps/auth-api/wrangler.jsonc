@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "mesthibot-auth-api",
+  "name": "openbot-auth-api",
   "compatibility_date": "2026-08-18",
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/worker-entry.ts",
@@ -40,12 +40,12 @@
   "vars": {
     "AUTH_EXPOSE_DEVELOPMENT_CODE": "false",
     "BROWSER_EXTENSION_IDS": "",
-    "EMAIL_SMTP_HOST": "mail.privateemail.com",
+    "EMAIL_SMTP_HOST": "smtp.gmail.com",
     "EMAIL_SMTP_PORT": "465",
-    "EMAIL_SMTP_USERNAME": "no_reply@mesthibot.mesthi.com",
-    "EMAIL_FROM": "no_reply@mesthibot.mesthi.com",
-    "EMAIL_REPLY_TO": "hello@mesthibot.mesthi.com",
-    "EMAIL_LICENSE_REPLY_TO": "licenses@mesthibot.mesthi.com",
+    "EMAIL_SMTP_USERNAME": "arumoraid@gmail.com",
+    "EMAIL_FROM": "no-reply@mesthi.com",
+    "EMAIL_REPLY_TO": "",
+    "EMAIL_LICENSE_REPLY_TO": "",
     "EMAIL_LICENSE_FROM": "",
     "REMOTE_TICKET_KEY_ID": "self-hosted-1",
     "REMOTE_SIGNAL_URL": "wss://mesthibot-signal.mesthi.com/v1/signal",
@@ -67,25 +67,25 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "mesthibot-auth",
-      "database_id": "0cf7e5c1-63ad-4089-810a-e9eb67dd863d",
+      "database_name": "openbot-auth",
+      "database_id": "e85dce5d-66e1-42b8-ab77-ca9ccd82c844",
       "migrations_dir": "migrations"
     }
   ],
   "r2_buckets": [
     {
       "binding": "AVATARS",
-      "bucket_name": "mesthibot-avatars",
+      "bucket_name": "openbot-avatars",
       "preview_bucket_name": "mesthibot-avatars-test"
     },
     {
       "binding": "SKILLS",
-      "bucket_name": "mesthibot-skills",
+      "bucket_name": "openbot-skills",
       "preview_bucket_name": "mesthibot-skills-test"
     },
     {
       "binding": "SITES",
-      "bucket_name": "mesthibot-sites",
+      "bucket_name": "openbot-sites",
       "preview_bucket_name": "mesthibot-sites-test"
     }
   ],

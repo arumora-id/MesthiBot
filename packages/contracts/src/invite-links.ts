@@ -2,7 +2,7 @@ import { isMesthiBotTeamApiHostname } from "./validation";
 
 export const MESTHIBOT_INVITE_ORIGIN = "https://mesthibot.mesthi.com";
 export const MESTHIBOT_INVITE_PATH = "/join";
-export const MESTHIBOT_CONTROL_PLANE_ORIGIN = "https://mesthibot-api.mesthi.com";
+export const MESTHIBOT_CONTROL_PLANE_ORIGIN = "https://mesthibot.mesthi.com";
 
 export const PERMANENT_INVITE_EXPIRES_AT_MS = 8_640_000_000_000_000;
 

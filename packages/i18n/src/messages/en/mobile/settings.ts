@@ -178,7 +178,7 @@ export const messages = defineMessages("mobile.settings", {
   "mobile.settings.appIcon.color.gold": "Gold",
   "mobile.settings.appIcon.color.green": "Green",
   "mobile.settings.appIcon.color.blue": "Blue",
-  "mobile.settings.appIcon.color.lavender": "Lavender",
+  "mobile.settings.appIcon.color.lavender": "Orange",
   "mobile.settings.appIcon.color.pink": "Pink",
   "mobile.settings.appIcon.color.beige": "Beige",
   "mobile.settings.appIcon.color.gray": "Gray",

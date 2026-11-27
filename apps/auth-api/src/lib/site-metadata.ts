@@ -2,7 +2,7 @@ import { faqStructuredData, type LandingQuestion } from "./landing-faq";
 import { MESTHIBOT_ALTERNATE_DOWNLOAD_LINKS, MESTHIBOT_DOWNLOAD_LINKS, MESTHIBOT_LINKS } from "./landing-links";
 
 export const MESTHIBOT_SITE_URL = "https://mesthibot.mesthi.com/";
-export const MESTHIBOT_API_URL = "https://mesthibot-api.mesthi.com/";
+export const MESTHIBOT_API_URL = "https://mesthibot.mesthi.com/";
 export const MESTHIBOT_SITE_TITLE = "MesthiBot: Run a team of AI agents on your computer";
 export const MESTHIBOT_SITE_DESCRIPTION =
   "A free desktop app that runs AI agents as a team on your own computer, with the ChatGPT, Claude, Gemini or Grok plan you already pay for, or your own model.";
