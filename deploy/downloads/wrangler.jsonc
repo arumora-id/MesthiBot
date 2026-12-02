@@ -4,7 +4,7 @@
   "compatibility_date": "2026-08-18",
   "workers_dev": false,
   "preview_urls": false,
-  "routes": [{ "pattern": "unduh.mesthi.com", "custom_domain": true }],
+  "routes": [{ "pattern": "download.mesthi.com", "custom_domain": true }],
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "mesthibot-downloads" }],
   "vars": { "ACCESS_TEAM_DOMAIN": "", "ACCESS_AUD": "" }
 }
