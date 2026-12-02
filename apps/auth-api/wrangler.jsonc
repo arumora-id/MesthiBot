@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "openbot-auth-api",
+  "name": "mesthibot-auth-api",
   "compatibility_date": "2026-08-18",
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/worker-entry.ts",
@@ -67,8 +67,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "openbot-auth",
-      "database_id": "e85dce5d-66e1-42b8-ab77-ca9ccd82c844",
+      "database_name": "mesthibot-auth",
+      "database_id": "df5158a2-6de8-4057-af23-231a527dcd51",
       "migrations_dir": "migrations"
     }
   ],
