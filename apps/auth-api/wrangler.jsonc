@@ -75,17 +75,17 @@
   "r2_buckets": [
     {
       "binding": "AVATARS",
-      "bucket_name": "openbot-avatars",
+      "bucket_name": "mesthibot-avatars",
       "preview_bucket_name": "mesthibot-avatars-test"
     },
     {
       "binding": "SKILLS",
-      "bucket_name": "openbot-skills",
+      "bucket_name": "mesthibot-skills",
       "preview_bucket_name": "mesthibot-skills-test"
     },
     {
       "binding": "SITES",
-      "bucket_name": "openbot-sites",
+      "bucket_name": "mesthibot-sites",
       "preview_bucket_name": "mesthibot-sites-test"
     }
   ],
