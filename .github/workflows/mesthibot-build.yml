@@ -242,11 +242,14 @@ jobs:
 
       - name: Free disk space and give Gradle memory
         run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          df -h / /mnt || true
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /usr/local/share/powershell /usr/share/swift /usr/share/miniconda /opt/hostedtoolcache/CodeQL /opt/hostedtoolcache/PyPy /opt/hostedtoolcache/Python /opt/hostedtoolcache/go /opt/hostedtoolcache/Ruby /opt/az /opt/google /opt/microsoft /usr/local/julia* /usr/local/lib/android/sdk/system-images /usr/local/lib/android/sdk/emulator
+          docker system prune --all --force >/dev/null
+          du -sh /usr/local/lib/android/sdk/ndk/* || true
           mkdir -p ~/.gradle
           echo 'org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8' >> ~/.gradle/gradle.properties
           echo 'org.gradle.workers.max=2' >> ~/.gradle/gradle.properties
-          sudo fallocate -l 8G /swapfile-build
+          sudo fallocate -l 4G /swapfile-build
           sudo chmod 600 /swapfile-build
           sudo mkswap /swapfile-build
           sudo swapon /swapfile-build
@@ -263,9 +266,15 @@ jobs:
         env:
           CMAKE_BUILD_PARALLEL_LEVEL: "2"
         run: |
-          vmstat -S M 60 &
+          while sleep 60; do df -h --output=avail / | tail -1; free -m | sed -n 2,3p; done &
           trap 'kill $!' EXIT
           ./gradlew assembleRelease --no-daemon -x lintVitalRelease -x lintVitalAnalyzeRelease -x lintVitalReportRelease -PreactNativeArchitectures=arm64-v8a
+
+      - name: Report disk use of a failed build
+        if: failure()
+        run: |
+          df -h /
+          du -xh --max-depth=3 "$GITHUB_WORKSPACE" ~/.gradle 2>/dev/null | sort -rh | head -25
 
       - name: Record checksum
         run: |
