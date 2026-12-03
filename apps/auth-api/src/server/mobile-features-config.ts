@@ -7,7 +7,7 @@ export const MOBILE_FEATURE_CONFIG: MobileFeatureConfig = {
   },
   browser: {
     ios: { upTo: "1.4.13" },
-    android: { upTo: "1.4.13" },
+    android: { upTo: "1.4.14" },
   },
 };
 
