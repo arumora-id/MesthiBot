@@ -310,7 +310,7 @@ jobs:
     environment: android-release
     permissions: {}
     env:
-      EXPECTED_CERT_SHA256: ""
+      EXPECTED_CERT_SHA256: ea374b42a581f81aae6ddbccf49d45ba5c358bcac65c3d12e9af14679d320b55
       EXPECTED_PACKAGE: com.mesthi.mesthibot.mobile
       INPUT_SHA256: ${{ needs.android.outputs.sha256 }}
       VERSION: ${{ inputs.version }}
