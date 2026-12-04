@@ -19,6 +19,10 @@ on:
         description: Build the unsigned Windows installer (Windows runner minutes count twice)
         type: boolean
         default: false
+      build_macos:
+        description: Build unsigned macOS DMGs for arm64 and x64 (macOS runner minutes count ten times)
+        type: boolean
+        default: false
       build_android:
         description: Build the Android APK with the debug key
         type: boolean
@@ -220,6 +224,102 @@ jobs:
             dist/SHA256SUMS-windows.txt
           retention-days: 14
           if-no-files-found: error
+
+  macos:
+    name: Build unsigned macOS ${{ matrix.arch }} DMG
+    if: inputs.build_macos
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            os: macos-15
+            app_dir: mac-arm64
+          - arch: x64
+            os: macos-15-intel
+            app_dir: mac
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      GITHUB_TOKEN: ${{ github.token }}
+      RELEASE_VERSION: ${{ inputs.version }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: ./.github/actions/setup-bun
+
+      - name: Install and verify native runtimes
+        run: |
+          bun run install:codex-runtime
+          bun run install:claude-runtime
+          bun run install:grok-runtime
+          bun run install:remote-desktop-runtime
+          bun run verify:remote-desktop-runtime
+          bun run prepare:cua-driver
+
+      - name: Make entitlements for an ad hoc signature
+        run: |
+          set -euo pipefail
+          entitlements="$RUNNER_TEMP/entitlements.mac.adhoc.plist"
+          cp build/entitlements.mac.plist "$entitlements"
+          /usr/libexec/PlistBuddy -c "Delete :com.apple.developer.associated-domains" "$entitlements"
+          /usr/libexec/PlistBuddy -c "Delete :com.apple.developer.team-identifier" "$entitlements"
+          plutil -lint "$entitlements"
+          if grep -q "com.apple.developer" "$entitlements"; then exit 1; fi
+          echo "ADHOC_ENTITLEMENTS=$entitlements" >> "$GITHUB_ENV"
+
+      - name: Build the DMG
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun run voice:prepare-runtime
+          bun run build
+          log="$RUNNER_TEMP/electron-builder-mac.log"
+          for attempt in 1 2 3; do
+            if bun x electron-builder --mac dmg --${{ matrix.arch }} --publish never \
+              --config.mac.identity=- --config.mac.notarize=false --config.mac.hardenedRuntime=false \
+              --config.mac.entitlements="$ADHOC_ENTITLEMENTS" 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            if grep -Eq 'hdiutil: create failed - (Device not configured|Resource busy)|getaddrinfo ENOTFOUND' "$log"; then
+              echo "::warning::The DMG build failed for a known runner reason (attempt $attempt of 3)."
+              rm -f dist/*.dmg
+            else
+              exit 1
+            fi
+          done
+          exit 1
+
+      - name: Check the signature and record the checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="dist/${{ matrix.app_dir }}/MesthiBot.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign -dvv "$app" 2>&1 | grep -E "^(Identifier|Format|Signature|TeamIdentifier)="
+          lipo -archs "$app/Contents/MacOS/MesthiBot"
+          dmgs=(dist/*.dmg)
+          test "${#dmgs[@]}" -eq 1
+          (cd dist && shasum -a 256 "$(basename "${dmgs[0]}")" | tee "SHA256SUMS-macos-${{ matrix.arch }}.txt")
+          stat -f '%z bytes' "${dmgs[0]}"
+
+      - name: Upload DMG
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: mesthibot-macos-${{ matrix.arch }}
+          path: |
+            dist/*.dmg
+            dist/SHA256SUMS-macos-${{ matrix.arch }}.txt
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Launch the packaged app
+        run: bun run verify:package
 
   android:
     name: Build Android APK
