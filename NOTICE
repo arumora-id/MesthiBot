@@ -1,6 +1,8 @@
 MesthiBot
 MesthiBot is a modified version of OpenBot, maintained by arumora-id.
 Changes: the product name, identifiers and service addresses were renamed from OpenBot to MesthiBot.
+MesthiBot also adds its own work, such as the Javan rhino logo, the Indonesian endemic animal
+avatar layers, security fixes and build workflows. MesthiBot no longer merges from OpenBot.
 The original notices of OpenBot follow and are passed on unchanged as the license requires.
 
 OpenBot
@@ -18,6 +20,30 @@ This product includes Blobatar 0.2.0.
 Copyright (c) 2026 Alain
 
 MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+This product includes bloub 0.7.0 (@norbert_bodziony/bloub), the avatar engine.
+
+MIT License
+
+Copyright (c) 2026 Jérémy Perret
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
