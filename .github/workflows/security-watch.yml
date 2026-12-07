@@ -1,0 +1,113 @@
+name: Security watch
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - bun.lock
+      - package.json
+      - "**/package.json"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: security-watch
+  cancel-in-progress: false
+
+jobs:
+  dependencies:
+    name: Scan dependencies with OSV-Scanner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OSV_VERSION: v2.7.1
+      OSV_SHA256: fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install OSV-Scanner
+        run: |
+          set -euo pipefail
+          curl -fsSL -o osv-scanner "https://github.com/google/osv-scanner/releases/download/${OSV_VERSION}/osv-scanner_linux_amd64"
+          echo "${OSV_SHA256}  osv-scanner" | sha256sum --check --strict
+          chmod +x osv-scanner
+
+      - name: Scan the lockfile
+        run: |
+          set -euo pipefail
+          ./osv-scanner scan source --lockfile=bun.lock --format json --output osv.json || true
+          jq -r '
+            [.results[]?.packages[]? as $p | $p.groups[]? |
+              { name: $p.package.name, version: $p.package.version, id: .ids[0], severity: ((.max_severity // "0") | tonumber? // 0) }]
+            | sort_by(-.severity) | .[]
+            | "- \(.name)@\(.version): \(.id) (CVSS \(.severity))"' osv.json > all.txt
+          jq -r '
+            [.results[]?.packages[]? as $p | $p.groups[]? |
+              { name: $p.package.name, version: $p.package.version, id: .ids[0], severity: ((.max_severity // "0") | tonumber? // 0) }]
+            | map(select(.severity >= 7)) | sort_by(-.severity) | .[]
+            | "- \(.name)@\(.version): \(.id) (CVSS \(.severity)) https://osv.dev/vulnerability/\(.id)"' osv.json > high.txt
+          {
+            echo "### Dependency scan"
+            echo
+            if [ -s all.txt ]; then cat all.txt; else echo "No known vulnerabilities."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the security issue
+        run: |
+          set -euo pipefail
+          [ -s high.txt ] || exit 0
+          gh label create security-scan --color B60205 --description "Found by the Security watch workflow" --force --repo "$GITHUB_REPOSITORY"
+          {
+            echo "Security watch found dependencies with a CVSS score of 7 or more on \`main\` ($(date -u +%Y-%m-%d))."
+            echo
+            cat high.txt
+            echo
+            echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > body.md
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --label security-scan --state open --search "Dependency vulnerabilities in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body-file body.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Dependency vulnerabilities (Security watch)" --label security-scan --body-file body.md
+          fi
+          exit 1
+
+  upstream:
+    name: Watch OpenBot security fixes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    if: github.event_name != 'push'
+    env:
+      GH_TOKEN: ${{ github.token }}
+      UPSTREAM: nightly-labs/openbot
+    steps:
+      - name: Find security fixes from the last 2 days
+        run: |
+          set -euo pipefail
+          since=$(date -u -d '2 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh api --paginate "repos/${UPSTREAM}/commits?sha=main&since=${since}&per_page=100" \
+            --jq '.[] | select(.commit.message | test("GHSA-|CVE-|[Ss]ecurity|XSS|[Vv]ulnerab|[Ii]njection|[Ss]anitiz")) | "- \(.commit.message | split("\n")[0]) https://github.com/'"${UPSTREAM}"'/commit/\(.sha)"' > fixes.txt || true
+          gh api "repos/${UPSTREAM}/security-advisories?state=published&per_page=20" \
+            --jq '.[] | select(.published_at >= "'"${since}"'") | "- \(.ghsa_id): \(.summary) \(.html_url)"' >> fixes.txt 2>/dev/null || true
+          {
+            echo "### OpenBot security fixes since ${since}"
+            echo
+            if [ -s fixes.txt ]; then cat fixes.txt; else echo "None."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          [ -s fixes.txt ] || exit 0
+          gh label create security-scan --color B60205 --description "Found by the Security watch workflow" --force --repo "$GITHUB_REPOSITORY"
+          {
+            echo "OpenBot published security fixes. MesthiBot is a hard fork, so check if each one applies, and port it."
+            echo
+            cat fixes.txt
+          } > body.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "OpenBot security fixes to check ($(date -u +%Y-%m-%d))" --label security-scan --body-file body.md
