@@ -15,6 +15,7 @@ import {
   type SupportedAvatarSilhouetteId,
 } from "@mesthibot/brand/bloub-avatar";
 import type { AvatarColor, AvatarHue } from "@mesthibot/contracts/ipc";
+import { chosenFauna, FAUNA, type FaunaId, faunaSeedBase } from "@mesthibot/brand/fauna";
 import type { MobileTextKey } from "@mesthibot/i18n/mobile";
 import { Button, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
@@ -106,6 +107,8 @@ export function AgentAppearancePicker({
   const targetColor = avatarHeadColor(seed, hue, color);
   const style = avatarStyleForSeed(seed);
   const { shape, expression } = bloubAvatarProfile(seed, null);
+  const fauna = chosenFauna(seed);
+  const faunaKey = faunaSeedBase(faceKey, fauna);
   const resetSeed = useMemo(() => avatarDefaultSeed(faceKey, style), [faceKey, style]);
 
   const selectSeed = useCallback(
@@ -122,11 +125,12 @@ export function AgentAppearancePicker({
     [color, faceKey, hue, onColorChange, onSeedChange, seed, targetColor],
   );
   const selectFace = useCallback(
-    (change: Partial<AvatarFace> & { style?: AvatarStyle }) => {
+    (change: Partial<AvatarFace> & { style?: AvatarStyle; fauna?: FaunaId | null }) => {
       const face = { shape: change.shape ?? shape, expression: change.expression ?? expression };
-      selectSeed(avatarSeedForStyledFace(faceKey, face, change.style ?? style));
+      const key = faunaSeedBase(faceKey, change.fauna !== undefined ? change.fauna : fauna);
+      selectSeed(avatarSeedForStyledFace(key, face, change.style ?? style));
     },
-    [expression, faceKey, selectSeed, shape, style],
+    [expression, faceKey, fauna, selectSeed, shape, style],
   );
   const selectStyle = useCallback((next: AvatarStyle) => selectFace({ style: next }), [selectFace]);
   const resetFace = useCallback(() => selectSeed(resetSeed), [resetSeed, selectSeed]);
@@ -166,7 +170,7 @@ export function AgentAppearancePicker({
         <>
           <AvatarStyleOptions style={style} disabled={disabled} onStyleChange={selectStyle} />
           <AvatarShapeOptions
-            faceKey={faceKey}
+            faceKey={faunaKey}
             style={style}
             shape={shape}
             expression={expression}
@@ -179,8 +183,20 @@ export function AgentAppearancePicker({
             onReset={resetFace}
             onShuffle={shuffleFace}
           />
-          <AvatarEyesOptions
+          <AvatarFaunaOptions
             faceKey={faceKey}
+            fauna={fauna}
+            style={style}
+            shape={shape}
+            expression={expression}
+            hue={hue}
+            color={color}
+            shownColor={targetColor}
+            disabled={disabled}
+            onSelect={selectFace}
+          />
+          <AvatarEyesOptions
+            faceKey={faunaKey}
             style={style}
             shape={shape}
             expression={expression}
@@ -449,6 +465,68 @@ const AvatarEyesOptions = memo(function AvatarEyesOptions({
               size={30}
               animateColor={!isAndroid}
             />
+          </ChoiceCell>
+        ))}
+      </View>
+    </AppearanceSection>
+  );
+});
+
+const FAUNA_LABELS = {
+  komodo: "mobile.agent.appearance.animal.komodo",
+  orangutan: "mobile.agent.appearance.animal.orangutan",
+  tarsius: "mobile.agent.appearance.animal.tarsius",
+  jalak: "mobile.agent.appearance.animal.jalak",
+  cendrawasih: "mobile.agent.appearance.animal.cendrawasih",
+  anoa: "mobile.agent.appearance.animal.anoa",
+  babirusa: "mobile.agent.appearance.animal.babirusa",
+  badak: "mobile.agent.appearance.animal.badak",
+  elang: "mobile.agent.appearance.animal.elang",
+  maleo: "mobile.agent.appearance.animal.maleo",
+} as const satisfies Record<FaunaId, MobileTextKey>;
+
+const AvatarFaunaOptions = memo(function AvatarFaunaOptions({
+  faceKey,
+  fauna,
+  style,
+  shape,
+  expression,
+  hue,
+  color,
+  shownColor,
+  disabled,
+  onSelect,
+}: Omit<FaceOptionsProps, "onSelect"> & {
+  fauna: FaunaId | null;
+  onSelect: (change: { fauna: FaunaId | null }) => void;
+}) {
+  const { t } = useText();
+  const options = useMemo(
+    () =>
+      [null, ...FAUNA.map((entry) => entry.id)].map((option) => ({
+        option,
+        seed: avatarSeedForStyledFace(faunaSeedBase(faceKey, option), { shape, expression }, style),
+      })),
+    [expression, faceKey, shape, style],
+  );
+  const thumbnailHue = choiceHue(hue, color, shownColor);
+  return (
+    <AppearanceSection title={t("mobile.agent.appearance.animal")}>
+      <View
+        className="flex-row flex-wrap"
+        accessibilityRole="radiogroup"
+        accessibilityLabel={t("mobile.agent.appearance.animal")}
+      >
+        {options.map(({ option, seed }) => (
+          <ChoiceCell
+            key={option ?? "auto"}
+            columns={SHAPE_COLUMNS}
+            label={option ? t(FAUNA_LABELS[option]) : t("mobile.agent.appearance.animalAuto")}
+            checked={option === fauna}
+            disabled={disabled}
+            onPress={() => onSelect({ fauna: option })}
+          >
+            <AvatarThumbnail seed={seed} hue={thumbnailHue} color={color} size={30} animateColor={!isAndroid} />
           </ChoiceCell>
         ))}
       </View>

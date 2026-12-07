@@ -1,7 +1,7 @@
 import { BloubBot, type ExpressionId, POSES } from "@norbert_bodziony/bloub";
 import { PlushBot, type PlushState, type PlushTransition } from "@norbert_bodziony/bloub/plush";
 import { type AvatarMood, avatarMoodPresentation, type ShapeSafeStateId } from "@mesthibot/brand/bloub-avatar-motion";
-import { faunaForSeed, faunaLayers, FAUNA_VIEWBOX } from "@mesthibot/brand/fauna";
+import { type FaunaId, faunaForSeed, faunaLayers, FAUNA_VIEWBOX } from "@mesthibot/brand/fauna";
 import type { AgentStepActivity, AvatarColor, AvatarHue } from "@mesthibot/contracts/ipc";
 import { prefersReducedMotion } from "@mesthibot/ui/utils";
 import { createEffect, createMemo, createSignal, onSettled, Show } from "solid-js";
@@ -91,6 +91,7 @@ interface AgentAvatarProps {
   animationOffset?: number;
   shape?: SupportedAvatarSilhouetteId;
   expression?: ExpressionId;
+  fauna?: FaunaId | undefined;
   transition?: PlushTransition;
   followPointer?: boolean;
   workingFaces?: boolean;
@@ -136,6 +137,7 @@ export function AgentAvatar(props: AgentAvatarProps) {
           animationOffset={props.animationOffset}
           shape={props.shape}
           expression={props.expression}
+          fauna={props.fauna}
           transition={props.transition ?? "pop"}
           followPointer={props.followPointer === true}
           workingFaces={props.workingFaces === true}
@@ -173,6 +175,7 @@ function GeneratedAvatar(props: {
   animationOffset?: number | undefined;
   shape?: SupportedAvatarSilhouetteId | undefined;
   expression?: ExpressionId | undefined;
+  fauna?: FaunaId | undefined;
   transition: PlushTransition;
   followPointer: boolean;
   workingFaces: boolean;
@@ -376,7 +379,7 @@ function GeneratedAvatar(props: {
 
   const fauna = createMemo(() => {
     const look = flat() ? flatAppearance() : appearance();
-    return faunaLayers(faunaForSeed(props.seed), look.shape, look.color);
+    return faunaLayers(props.fauna ?? faunaForSeed(props.seed), look.shape, look.color);
   });
   const faunaStyle = () => (flat() ? undefined : PLUSH_BODY_STYLE);
 
