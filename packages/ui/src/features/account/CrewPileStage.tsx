@@ -1,10 +1,17 @@
 import type { BotExpression, ExpressionId } from "@norbert_bodziony/bloub";
 import { PLUSH_CHARACTER_BY_ID, PlushBot } from "@norbert_bodziony/bloub/plush";
+import { FAUNA, FAUNA_VIEWBOX, faunaLayers } from "@mesthibot/brand/fauna";
 import { createEffect, createSignal, For, onSettled, untrack } from "solid-js";
 import type { CrewFace, CrewFilm, CrewMember, CrewPile } from "./crew-pile";
 
 function restFace(member: CrewMember): BotExpression | undefined {
   return PLUSH_CHARACTER_BY_ID.get(member.character)?.face;
+}
+
+function crewFauna(member: CrewMember, index: number) {
+  const character = PLUSH_CHARACTER_BY_ID.get(member.character);
+  const fauna = FAUNA[index % FAUNA.length]?.id ?? "badak";
+  return faunaLayers(fauna, character?.shape ?? "cercle", character?.ink ?? "#ff9a3d");
 }
 
 function crewExpression(member: CrewMember, face: CrewFace): BotExpression | ExpressionId {
@@ -254,6 +261,7 @@ export function CrewPileStage(props: CrewPileStageProps) {
               const current = face();
               return current ? crewExpression(member, current) : (restFace(member) ?? "neutre");
             };
+            const fauna = crewFauna(member, index);
             return (
               <div
                 ref={(element) => {
@@ -273,6 +281,13 @@ export function CrewPileStage(props: CrewPileStageProps) {
                   class="app-loading-squash"
                   style={{ "transform-origin": `50% ${(member.cy + member.h / 2) * 100}%` }}
                 >
+                  <svg
+                    class="app-loading-fauna"
+                    data-layer="back"
+                    viewBox={FAUNA_VIEWBOX}
+                    aria-hidden="true"
+                    innerHTML={fauna.back}
+                  />
                   <PlushBot
                     character={member.character}
                     state={crewState()}
@@ -282,6 +297,13 @@ export function CrewPileStage(props: CrewPileStageProps) {
                     autoPause={false}
                     paused={true}
                     ariaLabel=""
+                  />
+                  <svg
+                    class="app-loading-fauna"
+                    data-layer="front"
+                    viewBox={FAUNA_VIEWBOX}
+                    aria-hidden="true"
+                    innerHTML={fauna.front}
                   />
                 </div>
               </div>
