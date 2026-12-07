@@ -93,8 +93,14 @@ function feather(from: Point, to: Point, bend: number, color: string, width: num
   return `${outlinePath}<path d="${d}" stroke="${color}" stroke-width="${width}" stroke-linecap="round" fill="none"/>`;
 }
 
-const DRAW: Readonly<Record<FaunaId, (shape: string, color: string, id: string) => FaunaLayers>> = {
-  komodo(shape, color, id) {
+interface FaunaInput {
+  shape: string;
+  color: string;
+  id: string;
+}
+
+const DRAW: Readonly<Record<FaunaId, (input: FaunaInput) => FaunaLayers>> = {
+  komodo({ shape, color, id }) {
     const at = outline(shape);
     const [bx, by] = at(90, 0.96);
     const tongue = `<path d="M${bx} ${by}V${by + 26}M${bx} ${by + 26}L${bx - 10} ${by + 38}M${bx} ${by + 26}L${bx + 10} ${by + 38}" stroke="#f0bf3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
@@ -106,7 +112,7 @@ const DRAW: Readonly<Record<FaunaId, (shape: string, color: string, id: string) 
     const front = clip(id, shape, `<g fill="#000" opacity=".14">${dots}</g>`) + nostrils(48, 11, shade(color, 0.55));
     return { back: tongue, front };
   },
-  orangutan(shape, color, id) {
+  orangutan({ shape, color, id }) {
     const at = outline(shape);
     const hair = shade(color, 0.18);
     const top = at(-90, 0.9);
@@ -121,14 +127,14 @@ const DRAW: Readonly<Record<FaunaId, (shape: string, color: string, id: string) 
       `<path d="M-18 70Q0 80 18 70" stroke="${shade(color, 0.45)}" stroke-width="5" stroke-linecap="round" fill="none"/>`;
     return { back, front };
   },
-  tarsius(shape, color) {
+  tarsius({ shape, color }) {
     const at = outline(shape);
     const ear = ([x, y]: Point) =>
       `<circle cx="${x}" cy="${y}" r="36" fill="${color}"/><circle cx="${x}" cy="${y}" r="22" fill="#ebb89b"/>`;
     const front = `<path d="M-9 46H9L0 56Z" fill="${shade(color, 0.5)}" stroke="${shade(color, 0.5)}" stroke-width="4" stroke-linejoin="round"/>`;
     return { back: ear(at(-132, 1.02)) + ear(at(-48, 1.02)), front };
   },
-  jalak(shape, color, id) {
+  jalak({ shape, id }) {
     const at = outline(shape);
     const top = at(-90, 0.88);
     const white = "#f6f5f0";
@@ -146,7 +152,7 @@ const DRAW: Readonly<Record<FaunaId, (shape: string, color: string, id: string) 
     );
     return { back, front: wings + beak(38, 26, 22, "#e7bf4e") };
   },
-  cendrawasih(shape, color, id) {
+  cendrawasih({ shape, id }) {
     const at = outline(shape);
     const fan = (side: number) => {
       const [x, y] = at(side < 0 ? 150 : 30, 0.8);
@@ -166,7 +172,7 @@ const DRAW: Readonly<Record<FaunaId, (shape: string, color: string, id: string) 
       ) + beak(40, 18, 16, "#a9bdd2");
     return { back: fan(-1) + fan(1), front };
   },
-  anoa(shape, color, id) {
+  anoa({ shape, color, id }) {
     const at = outline(shape);
     const hornColor = "#8e7b69";
     const horn = ([x, y]: Point, side: number) =>
@@ -180,7 +186,7 @@ const DRAW: Readonly<Record<FaunaId, (shape: string, color: string, id: string) 
       nostrils(62, 11, shade(color, 0.6));
     return { back, front };
   },
-  babirusa(shape, color, id) {
+  babirusa({ shape, color, id }) {
     const at = outline(shape);
     const ear = ([x, y]: Point, side: number) =>
       `<path d="M${x - side * 16} ${y + 10}L${x + side * 6} ${y - 30}L${x + side * 20} ${y + 14}Z" fill="${color}" stroke="${color}" stroke-width="6" stroke-linejoin="round"/>`;
@@ -193,7 +199,7 @@ const DRAW: Readonly<Record<FaunaId, (shape: string, color: string, id: string) 
       tusk(1);
     return { back: ear(at(-124, 0.95), -1) + ear(at(-56, 0.95), 1), front };
   },
-  badak(shape, color, id) {
+  badak({ shape, color, id }) {
     const at = outline(shape);
     const ear = ([x, y]: Point, side: number) =>
       `<ellipse cx="${x}" cy="${y}" rx="13" ry="26" fill="${color}" transform="rotate(${side * 24} ${x} ${y})"/><ellipse cx="${x}" cy="${y}" rx="6" ry="15" fill="${shade(color, 0.25)}" transform="rotate(${side * 24} ${x} ${y})"/>`;
@@ -209,7 +215,7 @@ const DRAW: Readonly<Record<FaunaId, (shape: string, color: string, id: string) 
       nostrils(84, 22, shade(color, 0.5));
     return { back: ear(at(-128, 1), -1) + ear(at(-52, 1), 1), front };
   },
-  elang(shape, color, id) {
+  elang({ shape, id }) {
     const at = outline(shape);
     const top = at(-90, 0.88);
     const crest = (dx: number, height: number, lean: number) => {
@@ -221,7 +227,7 @@ const DRAW: Readonly<Record<FaunaId, (shape: string, color: string, id: string) 
       `<path d="M-14 34H14Q14 58 0 66Q2 50 -14 48Z" fill="#3b3836"/><path d="M-14 34H14V41H-14Z" fill="#f2c230"/>`;
     return { back: crest(-8, 50, -10) + crest(8, 56, 10), front };
   },
-  maleo(shape, color, id) {
+  maleo({ shape, id }) {
     const at = outline(shape);
     const [x, y] = at(-90, 0.86);
     const casque = `<path d="M${x - 24} ${y + 20}Q${x - 22} ${y - 34} ${x + 4} ${y - 34}Q${x + 24} ${y - 30} ${x + 22} ${y + 20}Z" fill="#4b4b56" stroke="#6e6e7a" stroke-width="3"/>`;
@@ -234,7 +240,7 @@ let clipCounter = 0;
 
 export function faunaLayers(fauna: FaunaId, shape: string, color: string): FaunaLayers {
   clipCounter += 1;
-  return DRAW[fauna](shape, color, `fauna-clip-${clipCounter}`);
+  return DRAW[fauna]({ shape, color, id: `fauna-clip-${clipCounter}` });
 }
 
 export const FAUNA_VIEWBOX = "-158 -158 316 316";
