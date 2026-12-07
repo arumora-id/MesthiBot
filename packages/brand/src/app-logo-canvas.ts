@@ -1,4 +1,4 @@
-import { APP_LOGO_CLOUD_PATH, APP_LOGO_EYES } from "./app-logo-shape";
+import { APP_LOGO_CLOUD_PATH, APP_LOGO_EYES, APP_LOGO_HORN_PATH } from "./app-logo-shape";
 
 export function drawAppLogo(context: CanvasRenderingContext2D, fill: string, eye: string): void {
   context.fillStyle = fill;
@@ -9,4 +9,5 @@ export function drawAppLogo(context: CanvasRenderingContext2D, fill: string, eye
     context.ellipse(shape.cx, shape.cy, shape.rx, shape.ry, 0, 0, Math.PI * 2);
     context.fill();
   }
+  context.fill(new Path2D(APP_LOGO_HORN_PATH));
 }

@@ -1,6 +1,7 @@
 import { BloubBot, type ExpressionId, POSES } from "@norbert_bodziony/bloub";
 import { PlushBot, type PlushState, type PlushTransition } from "@norbert_bodziony/bloub/plush";
 import { type AvatarMood, avatarMoodPresentation, type ShapeSafeStateId } from "@mesthibot/brand/bloub-avatar-motion";
+import { faunaForSeed, faunaLayers, FAUNA_VIEWBOX } from "@mesthibot/brand/fauna";
 import type { AgentStepActivity, AvatarColor, AvatarHue } from "@mesthibot/contracts/ipc";
 import { prefersReducedMotion } from "@mesthibot/ui/utils";
 import { createEffect, createMemo, createSignal, onSettled, Show } from "solid-js";
@@ -16,6 +17,7 @@ import type { AgentProfile } from "../../data";
 import { documentFocused } from "../../document-focus";
 import { documentStillFaces } from "../../document-rendering";
 import { observeOnScreen } from "../../on-screen";
+import "./fauna-layer.css";
 
 const AVATAR_FPS = 80;
 const BACKGROUND_AVATAR_FPS = 30;
@@ -372,6 +374,12 @@ function GeneratedAvatar(props: {
     </Show>
   );
 
+  const fauna = createMemo(() => {
+    const look = flat() ? flatAppearance() : appearance();
+    return faunaLayers(faunaForSeed(props.seed), look.shape, look.color);
+  });
+  const faunaStyle = () => (flat() ? undefined : PLUSH_BODY_STYLE);
+
   return (
     <span
       ref={element}
@@ -405,6 +413,20 @@ function GeneratedAvatar(props: {
           {flatAvatar()}
         </Show>
       </Show>
+      <svg
+        class="fauna-layer fauna-layer-back"
+        viewBox={FAUNA_VIEWBOX}
+        style={faunaStyle()}
+        aria-hidden="true"
+        innerHTML={fauna().back}
+      />
+      <svg
+        class="fauna-layer fauna-layer-front"
+        viewBox={FAUNA_VIEWBOX}
+        style={faunaStyle()}
+        aria-hidden="true"
+        innerHTML={fauna().front}
+      />
     </span>
   );
 }

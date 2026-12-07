@@ -1,10 +1,12 @@
-import { avatarHeadColor, avatarStyleForSeed } from "@mesthibot/brand/bloub-avatar";
+import { avatarHeadColor, avatarStyleForSeed, bloubAvatarProfile } from "@mesthibot/brand/bloub-avatar";
+import { faunaForSeed, faunaLayers, faunaSvg } from "@mesthibot/brand/fauna";
 import { type AvatarMood, avatarMoodIsBusy, avatarMoodPresentation } from "@mesthibot/brand/bloub-avatar-motion";
 import type { AvatarColor, AvatarHue } from "@mesthibot/contracts/ipc";
 import { Canvas, Picture } from "@shopify/react-native-skia";
 import { Image } from "expo-image";
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PixelRatio, StyleSheet, View } from "react-native";
+import { SvgXml } from "react-native-svg";
 import Animated, {
   convertToRGBA,
   type DerivedValue,
@@ -195,6 +197,13 @@ const PlushAvatar = memo(function PlushAvatar({
       onDisplay={settling ? showStill : undefined}
     />
   );
+  const flat = avatarStyleForSeed(shown.seed) === "flat";
+  const fauna = useMemo(() => {
+    const profile = bloubAvatarProfile(shown.seed, shown.hue, shown.color);
+    const layers = faunaLayers(faunaForSeed(shown.seed), profile.shape, profile.color);
+    const zoom = flat ? PLUSH_BODY_SCALE : 1;
+    return { back: faunaSvg(layers.back, zoom), front: faunaSvg(layers.front, zoom) };
+  }, [shown.seed, shown.hue, shown.color, flat]);
   return (
     <Animated.View pointerEvents="none" style={[{ width: size, height: size }, appearanceStyle]}>
       <Animated.View
@@ -203,7 +212,8 @@ const PlushAvatar = memo(function PlushAvatar({
           popStyle,
         ]}
       >
-        {avatarStyleForSeed(shown.seed) === "flat" ? (
+        <SvgXml xml={fauna.back} width={drawn} height={drawn} style={StyleSheet.absoluteFill} />
+        {flat ? (
           <FlatBreath amount={animate ? avatarMoodPresentation(mood).breathe : 0} size={drawn}>
             {picture}
           </FlatBreath>
@@ -225,6 +235,7 @@ const PlushAvatar = memo(function PlushAvatar({
             ) : null}
           </>
         )}
+        <SvgXml xml={fauna.front} width={drawn} height={drawn} style={StyleSheet.absoluteFill} />
       </Animated.View>
     </Animated.View>
   );

@@ -2090,6 +2090,41 @@ html.ui-textarea-resizing {
   transform-origin: 50% 100%;
 }
 
+.ui-plush-fauna {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ui-plush-fauna[data-layer="back"] {
+  z-index: 0;
+}
+
+.ui-plush-fauna-ear {
+  fill: #a77fd6;
+}
+
+.ui-plush-fauna-ear-inner {
+  fill: #d9bdf3;
+}
+
+.ui-plush-fauna-horn {
+  fill: #3b2350;
+}
+
+.ui-plush-body-image {
+  position: relative;
+  z-index: 1;
+}
+
+.ui-plush-fauna[data-layer="front"],
+.ui-plush-body .ui-plush-eyes {
+  z-index: 2;
+}
+
 .ui-plush-body-image,
 .ui-plush-ball {
   display: block;

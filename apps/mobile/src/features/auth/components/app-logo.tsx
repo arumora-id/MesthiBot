@@ -4,7 +4,7 @@ import Animated from "react-native-reanimated";
 import Svg, { Ellipse, Path } from "react-native-svg";
 import { useCSSVariable } from "uniwind";
 
-import { APP_LOGO_CLOUD_PATH, APP_LOGO_EYES, APP_LOGO_SIZE, type AppLogoEye } from "@mesthibot/brand/app-logo-shape";
+import { APP_LOGO_CLOUD_PATH, APP_LOGO_EYES, APP_LOGO_HORN_PATH, APP_LOGO_SIZE, type AppLogoEye } from "@mesthibot/brand/app-logo-shape";
 
 import { type AppLogoAnimation, useAppLogoMotion } from "@/features/auth/components/use-app-logo-motion";
 import { useText } from "@/shared/lib/text";
@@ -56,6 +56,7 @@ export function AppLogo({ animation = "none", interactive = false, size = VIEWBO
     >
       <Svg width={size} height={size} viewBox={`0 0 ${VIEWBOX_SIZE} ${VIEWBOX_SIZE}`}>
         <Path d={APP_LOGO_CLOUD_PATH} fill={backgroundColor} />
+        <Path d={APP_LOGO_HORN_PATH} fill={eyeColor} />
       </Svg>
 
       {eye(APP_LOGO_EYES.left, leftEyeAnimatedStyle)}

@@ -1,5 +1,5 @@
 import { createEffect, createSignal, flush, onCleanup } from "solid-js";
-import { APP_LOGO_CLOUD_PATH, APP_LOGO_EYES, APP_LOGO_SIZE } from "./app-logo-shape";
+import { APP_LOGO_CLOUD_PATH, APP_LOGO_EYES, APP_LOGO_HORN_PATH, APP_LOGO_SIZE } from "./app-logo-shape";
 
 export type AppLogoAnimation = "none" | "blink" | "look-around" | "surprised";
 export type AppLogoVariant = "production" | "dev" | "preview";
@@ -170,6 +170,7 @@ export function AppLogo(props: AppLogoProps) {
       onPointerMove={handlePointerMove}
     >
       <path class="app-logo-background" d={APP_LOGO_CLOUD_PATH} />
+      <path class="app-logo-horn" d={APP_LOGO_HORN_PATH} />
       <g class="app-logo-eye-motion">
         <ellipse
           class="app-logo-eye app-logo-eye-left"

@@ -30,7 +30,8 @@
   fill: var(--app-logo-background);
 }
 
-.app-logo-eye {
+.app-logo-eye,
+.app-logo-horn {
   fill: var(--app-logo-eye);
   stroke: none;
   pointer-events: none;

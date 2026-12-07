@@ -1,4 +1,4 @@
-import { APP_LOGO_CLOUD_PATH, APP_LOGO_EYES, APP_LOGO_SIZE, appLogoEyePath } from "@mesthibot/brand/app-logo-shape";
+import { APP_LOGO_CLOUD_PATH, APP_LOGO_EYES, APP_LOGO_HORN_PATH, APP_LOGO_SIZE, appLogoEyePath } from "@mesthibot/brand/app-logo-shape";
 import { heatLevel, heatmapMonths, heatmapWeeks, type ProfileStats } from "@mesthibot/team-client/profile-stats";
 import {
   ClipOp,
@@ -82,6 +82,8 @@ function drawLogo(canvas: SkCanvas, x: number, y: number, colors: ProfileShareCo
     const eye = Skia.Path.MakeFromSVGString(appLogoEyePath(shape));
     if (eye) canvas.drawPath(eye, eyePaint);
   }
+  const horn = Skia.Path.MakeFromSVGString(APP_LOGO_HORN_PATH);
+  if (horn) canvas.drawPath(horn, eyePaint);
   canvas.restore();
 }
 

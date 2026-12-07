@@ -1,5 +1,6 @@
 import { BloubBot } from "@norbert_bodziony/bloub";
 import { bloubAvatarProfile } from "@mesthibot/brand/bloub-avatar";
+import { faunaForSeed, faunaLayers } from "@mesthibot/brand/fauna";
 import type { AvatarColor, AvatarHue } from "@mesthibot/contracts/ipc";
 import { render } from "@solidjs/web";
 import { flush } from "solid-js";
@@ -50,6 +51,10 @@ export function createStaticAvatarSvg(
     throw new Error("Bloub did not clone an SVG avatar.");
   }
   dispose();
+  const profile = bloubAvatarProfile(seed, hue, color);
+  const layers = faunaLayers(faunaForSeed(seed), profile.shape, profile.color);
+  result.insertAdjacentHTML("afterbegin", `<g class="fauna-layer-back">${layers.back}</g>`);
+  result.insertAdjacentHTML("beforeend", `<g class="fauna-layer-front">${layers.front}</g>`);
   return result;
 }
 

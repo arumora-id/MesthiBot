@@ -15,7 +15,16 @@ export function PlushMascot(props: { face?: PlushMascotFace; class?: string }) {
   return (
     <span class={cx("ui-plush-mascot", props.class)} data-face={props.face ?? "idle"} aria-hidden="true">
       <span class="ui-plush-body">
+        <svg class="ui-plush-fauna" data-layer="back" viewBox="0 0 512 512" aria-hidden="true">
+          <ellipse cx="118" cy="74" rx="44" ry="62" transform="rotate(-28 118 74)" class="ui-plush-fauna-ear" />
+          <ellipse cx="118" cy="74" rx="22" ry="36" transform="rotate(-28 118 74)" class="ui-plush-fauna-ear-inner" />
+          <ellipse cx="394" cy="74" rx="44" ry="62" transform="rotate(28 394 74)" class="ui-plush-fauna-ear" />
+          <ellipse cx="394" cy="74" rx="22" ry="36" transform="rotate(28 394 74)" class="ui-plush-fauna-ear-inner" />
+        </svg>
         <img class="ui-plush-body-image" src={bodyLilac} alt="" draggable={false} />
+        <svg class="ui-plush-fauna" data-layer="front" viewBox="0 0 512 512" aria-hidden="true">
+          <path d="M220 446C238 424 248 394 256 350C264 394 274 424 292 446Z" class="ui-plush-fauna-horn" />
+        </svg>
         <span class="ui-plush-eyes">
           <img class="ui-plush-eye" data-side="left" src={eyeLeft} alt="" draggable={false} />
           <img class="ui-plush-eye" data-side="right" src={eyeRight} alt="" draggable={false} />
