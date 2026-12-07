@@ -28,7 +28,7 @@ const TAU = Math.PI * 2;
 
 export function faunaForSeed(seed: string): FaunaId {
   let hash = 0x811c9dc5;
-  const value = `${seed}:fauna`;
+  const value = `${seed.split(":")[0] ?? seed}:fauna`;
   for (let index = 0; index < value.length; index += 1) {
     hash ^= value.charCodeAt(index);
     hash = Math.imul(hash, 0x01000193);
@@ -76,9 +76,6 @@ function tint(color: string, amount: number): string {
   return mixHex(color, "#ffffff", amount);
 }
 
-function nostrils(y: number, gap: number, color: string): string {
-  return `<ellipse cx="${-gap}" cy="${y}" rx="3.4" ry="4.4" fill="${color}"/><ellipse cx="${gap}" cy="${y}" rx="3.4" ry="4.4" fill="${color}"/>`;
-}
 
 function beak(y: number, width: number, height: number, color: string): string {
   return `<path d="M${-width / 2} ${y}H${width / 2}L0 ${y + height}Z" fill="${color}" stroke="${color}" stroke-width="5" stroke-linejoin="round"/>`;
@@ -100,7 +97,7 @@ interface FaunaInput {
 }
 
 const DRAW: Readonly<Record<FaunaId, (input: FaunaInput) => FaunaLayers>> = {
-  komodo({ shape, color, id }) {
+  komodo({ shape, id }) {
     const at = outline(shape);
     const [bx, by] = at(90, 0.96);
     const tongue = `<path d="M${bx} ${by}V${by + 26}M${bx} ${by + 26}L${bx - 10} ${by + 38}M${bx} ${by + 26}L${bx + 10} ${by + 38}" stroke="#f0bf3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
@@ -109,7 +106,7 @@ const DRAW: Readonly<Record<FaunaId, (input: FaunaInput) => FaunaLayers>> = {
       if (y > -60 && y < 34) continue;
       for (let x = -110 + (y % 40 === 0 ? 0 : 10); x <= 110; x += 20) dots += `<circle cx="${x}" cy="${y}" r="4.2"/>`;
     }
-    const front = clip(id, shape, `<g fill="#000" opacity=".14">${dots}</g>`) + nostrils(48, 11, shade(color, 0.55));
+    const front = clip(id, shape, `<g fill="#000" opacity=".14">${dots}</g>`);
     return { back: tongue, front };
   },
   orangutan({ shape, color, id }) {
@@ -123,7 +120,6 @@ const DRAW: Readonly<Record<FaunaId, (input: FaunaInput) => FaunaLayers>> = {
     ].join("");
     const front =
       clip(id, shape, `<ellipse cx="0" cy="66" rx="52" ry="36" fill="${tint(color, 0.45)}"/>`) +
-      nostrils(52, 7, shade(color, 0.45)) +
       `<path d="M-18 70Q0 80 18 70" stroke="${shade(color, 0.45)}" stroke-width="5" stroke-linecap="round" fill="none"/>`;
     return { back, front };
   },
@@ -181,9 +177,7 @@ const DRAW: Readonly<Record<FaunaId, (input: FaunaInput) => FaunaLayers>> = {
       `<ellipse cx="${x}" cy="${y}" rx="26" ry="11" fill="${shade(color, 0.12)}" transform="rotate(${side * 18} ${x} ${y})"/>`;
     const back = horn(at(-118, 0.86), -1) + horn(at(-62, 0.86), 1) + ear(at(-158, 1.06), -1) + ear(at(-22, 1.06), 1);
     const front =
-      clip(id, shape, `<ellipse cx="0" cy="66" rx="44" ry="30" fill="#000" opacity=".22"/>`) +
-      `<ellipse cx="-44" cy="34" rx="9" ry="6" fill="#efe4d4"/><ellipse cx="44" cy="34" rx="9" ry="6" fill="#efe4d4"/>` +
-      nostrils(62, 11, shade(color, 0.6));
+      clip(id, shape, `<ellipse cx="0" cy="66" rx="44" ry="30" fill="#000" opacity=".22"/>`);
     return { back, front };
   },
   babirusa({ shape, color, id }) {
@@ -194,7 +188,6 @@ const DRAW: Readonly<Record<FaunaId, (input: FaunaInput) => FaunaLayers>> = {
       `<path d="M${side * 16} ${50}Q${side * 56} ${14} ${side * 66} ${-42}" stroke="#f3ead6" stroke-width="7" stroke-linecap="round" fill="none"/>`;
     const front =
       clip(id, shape, `<ellipse cx="0" cy="62" rx="32" ry="22" fill="#fff" opacity=".3"/>`) +
-      nostrils(62, 9, shade(color, 0.55)) +
       tusk(-1) +
       tusk(1);
     return { back: ear(at(-124, 0.95), -1) + ear(at(-56, 0.95), 1), front };
@@ -211,8 +204,7 @@ const DRAW: Readonly<Record<FaunaId, (input: FaunaInput) => FaunaLayers>> = {
     );
     const front =
       folds +
-      `<path d="M-17 76Q-6 56 2 28Q10 56 18 76Z" fill="${horn}" stroke="${horn}" stroke-width="5" stroke-linejoin="round"/>` +
-      nostrils(84, 22, shade(color, 0.5));
+      `<path d="M-17 76Q-6 56 2 28Q10 56 18 76Z" fill="${horn}" stroke="${horn}" stroke-width="5" stroke-linejoin="round"/>`;
     return { back: ear(at(-128, 1), -1) + ear(at(-52, 1), 1), front };
   },
   elang({ shape, id }) {
