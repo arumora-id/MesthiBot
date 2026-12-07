@@ -69,6 +69,7 @@ import {
   Text,
   toast,
 } from "@mesthibot/ui";
+import { chosenFauna, FAUNA, type FaunaId, faunaForSeed, faunaSeedBase } from "@mesthibot/brand/fauna";
 import { normalizeAvatarFile } from "@mesthibot/ui/avatar-image";
 import {
   AVATAR_COLOR_CHOICES,
@@ -736,15 +737,20 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
     shape?: SupportedAvatarSilhouetteId;
     expression?: ExpressionId;
     style?: AvatarStyle;
+    fauna?: FaunaId | null;
   }): Promise<void> {
     const current = avatarFace();
     const face = { shape: change.shape ?? current.shape, expression: change.expression ?? current.expression };
     const style = change.style ?? avatarStyle();
-    const own = bloubAvatarProfile(props.agent.id, null);
+    const base = faunaSeedBase(
+      props.agent.id,
+      change.fauna !== undefined ? change.fauna : chosenFauna(draft.avatar.seed),
+    );
+    const own = bloubAvatarProfile(base, null);
     const seed =
       style === "plush" && own.shape === face.shape && own.expression === face.expression
-        ? props.agent.id
-        : avatarSeedForFace(props.agent.id, face, style);
+        ? base
+        : avatarSeedForFace(base, face, style);
     await selectGeneratedAvatar(seed, current.color);
   }
 
@@ -1167,6 +1173,61 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
                               hue={draft.avatar.hue}
                               color={draft.avatar.color}
                               shape={shape}
+                              transition="cut"
+                            />
+                          </Button>
+                        )}
+                      </For>
+                    </fieldset>
+                    <div class="avatar-editor-divider" />
+                    <div class="avatar-editor-heading">
+                      <span>{t("agentSettings.avatar.animal")}</span>
+                    </div>
+                    <fieldset
+                      class="avatar-face-grid avatar-shape-grid"
+                      aria-label={t("agentSettings.avatar.animalLabel")}
+                    >
+                      <Button
+                        variant="ghost"
+                        type="button"
+                        class={[
+                          "avatar-face-choice",
+                          { "avatar-choice-selected": !avatarUrl() && chosenFauna(draft.avatar.seed) === null },
+                        ]}
+                        aria-label={t("agentSettings.avatar.animalAuto")}
+                        title={t("agentSettings.avatar.animalAuto")}
+                        aria-pressed={!avatarUrl() && chosenFauna(draft.avatar.seed) === null ? "true" : "false"}
+                        data-cuelume-tap="select"
+                        onClick={() => void selectAvatarFace({ fauna: null })}
+                      >
+                        <AgentAvatar
+                          seed={draft.avatar.seed}
+                          hue={draft.avatar.hue}
+                          color={draft.avatar.color}
+                          fauna={faunaForSeed(props.agent.id)}
+                          transition="cut"
+                        />
+                      </Button>
+                      <For each={FAUNA}>
+                        {(animal) => (
+                          <Button
+                            variant="ghost"
+                            type="button"
+                            class={[
+                              "avatar-face-choice",
+                              { "avatar-choice-selected": !avatarUrl() && chosenFauna(draft.avatar.seed) === animal.id },
+                            ]}
+                            aria-label={t(FAUNA_LABELS[animal.id])}
+                            title={t(FAUNA_LABELS[animal.id])}
+                            aria-pressed={!avatarUrl() && chosenFauna(draft.avatar.seed) === animal.id ? "true" : "false"}
+                            data-cuelume-tap="select"
+                            onClick={() => void selectAvatarFace({ fauna: animal.id })}
+                          >
+                            <AgentAvatar
+                              seed={draft.avatar.seed}
+                              hue={draft.avatar.hue}
+                              color={draft.avatar.color}
+                              fauna={animal.id}
                               transition="cut"
                             />
                           </Button>
@@ -1801,6 +1862,19 @@ const ACCESS_LABEL = {
   ask: "agentSettings.access.ask",
   full: "agentSettings.access.full",
 } as const satisfies Record<AgentPermissionLevel, AppTextKey>;
+
+const FAUNA_LABELS = {
+  komodo: "agentSettings.avatar.animal.komodo",
+  orangutan: "agentSettings.avatar.animal.orangutan",
+  tarsius: "agentSettings.avatar.animal.tarsius",
+  jalak: "agentSettings.avatar.animal.jalak",
+  cendrawasih: "agentSettings.avatar.animal.cendrawasih",
+  anoa: "agentSettings.avatar.animal.anoa",
+  babirusa: "agentSettings.avatar.animal.babirusa",
+  badak: "agentSettings.avatar.animal.badak",
+  elang: "agentSettings.avatar.animal.elang",
+  maleo: "agentSettings.avatar.animal.maleo",
+} as const satisfies Record<FaunaId, string>;
 
 function randomAvatarFace(current: { shape: SupportedAvatarSilhouetteId; expression: ExpressionId }): {
   shape: SupportedAvatarSilhouetteId;

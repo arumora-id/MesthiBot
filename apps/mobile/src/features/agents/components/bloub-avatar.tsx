@@ -198,12 +198,7 @@ const PlushAvatar = memo(function PlushAvatar({
     />
   );
   const flat = avatarStyleForSeed(shown.seed) === "flat";
-  const fauna = useMemo(() => {
-    const profile = bloubAvatarProfile(shown.seed, shown.hue, shown.color);
-    const layers = faunaLayers(faunaForSeed(shown.seed), profile.shape, profile.color);
-    const zoom = flat ? PLUSH_BODY_SCALE : 1;
-    return { back: faunaSvg(layers.back, zoom), front: faunaSvg(layers.front, zoom) };
-  }, [shown.seed, shown.hue, shown.color, flat]);
+  const fauna = useFaunaSvg(shown.seed, shown.hue, shown.color);
   return (
     <Animated.View pointerEvents="none" style={[{ width: size, height: size }, appearanceStyle]}>
       <Animated.View
@@ -422,12 +417,14 @@ export const AvatarThumbnail = memo(function AvatarThumbnail({
   animateColor?: boolean;
 }) {
   const drawn = size * PLUSH_BODY_SCALE;
+  const fauna = useFaunaSvg(seed, hue, color);
   return (
     <View
       pointerEvents="none"
       style={{ width: size, height: size, opacity: disconnected ? DISCONNECTED_APPEARANCE.opacity : 1 }}
     >
       <View style={{ position: "absolute", left: (size - drawn) / 2, top: (size - drawn) / 2 }}>
+        <SvgXml xml={fauna.back} width={drawn} height={drawn} style={StyleSheet.absoluteFill} />
         <PlushPicture
           seed={seed}
           hue={hue}
@@ -438,10 +435,20 @@ export const AvatarThumbnail = memo(function AvatarThumbnail({
           saturation={disconnected ? DISCONNECTED_APPEARANCE.saturation : 1}
           crossfade={animateColor}
         />
+        <SvgXml xml={fauna.front} width={drawn} height={drawn} style={StyleSheet.absoluteFill} />
       </View>
     </View>
   );
 });
+
+function useFaunaSvg(seed: string, hue: AvatarHue | null, color: AvatarColor | null) {
+  return useMemo(() => {
+    const profile = bloubAvatarProfile(seed, hue, color);
+    const layers = faunaLayers(faunaForSeed(seed), profile.shape, profile.color);
+    const zoom = avatarStyleForSeed(seed) === "flat" ? PLUSH_BODY_SCALE : 1;
+    return { back: faunaSvg(layers.back, zoom), front: faunaSvg(layers.front, zoom) };
+  }, [seed, hue, color]);
+}
 
 function saturateColor(color: string, saturation: number) {
   if (saturation >= 1) return color;

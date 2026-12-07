@@ -1,0 +1,23 @@
+[[PackageOverrides]]
+name = "tar"
+version = "7.5.24"
+ecosystem = "npm"
+vulnerability.ignore = true
+effectiveUntil = 2027-02-01
+reason = "Build tooling only (electron-builder app-builder-lib, node-gyp): extracts archives that the build itself downloads with pinned checksums. Fixes exist only in tar 8, which these tools do not accept yet."
+
+[[PackageOverrides]]
+name = "image-size"
+version = "1.2.1"
+ecosystem = "npm"
+vulnerability.ignore = true
+effectiveUntil = 2027-02-01
+reason = "Mobile build tooling only (metro): reads image files from this repository at bundle time. No fixed 1.x release; metro asks for 1.x."
+
+[[PackageOverrides]]
+name = "undici"
+version = "7.29.1"
+ecosystem = "npm"
+vulnerability.ignore = true
+effectiveUntil = 2027-02-01
+reason = "Local Worker development only (miniflare pins undici 7.29.1 exactly). Not in the Worker, desktop or server builds."
