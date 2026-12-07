@@ -18,6 +18,10 @@ const remoteDesktopReleaseArtifactSchema = z.object({
 });
 const remoteDesktopArtifactReleaseSchema = z.object({
   repository: z.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/u, "Must use a GitHub owner/repository name."),
+  downloadRepository: z
+    .string()
+    .regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/u, "Must use a GitHub owner/repository name.")
+    .optional(),
   tag: z.string().regex(/^remote-desktop-runtime-[0-9a-f]{64}$/u, "Must use the runtime digest tag."),
   inputDigest: sha256Schema,
   manifestAsset: z.literal("remote-desktop-runtime-manifest.json"),

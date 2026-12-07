@@ -21,7 +21,7 @@ const githubReleaseSchema = z.object({
   tag_name: z.string(),
   draft: z.boolean(),
   prerelease: z.boolean(),
-  assets: z.array(z.object({ name: z.string(), browser_download_url: z.url() })),
+  assets: z.array(z.object({ name: z.string(), browser_download_url: z.url(), url: z.url().optional() })),
 });
 type GitHubRelease = z.infer<typeof githubReleaseSchema>;
 type GitHubReleaseAsset = GitHubRelease["assets"][number];
@@ -53,7 +53,7 @@ export async function installRemoteDesktopRuntime(
   }
 
   const releaseResponse = await fetchImpl(
-    `https://api.github.com/repos/${release.repository}/releases/tags/${encodeURIComponent(release.tag)}`,
+    `https://api.github.com/repos/${release.downloadRepository ?? release.repository}/releases/tags/${encodeURIComponent(release.tag)}`,
     {
       headers: {
         Accept: "application/vnd.github+json",
@@ -67,14 +67,14 @@ export async function installRemoteDesktopRuntime(
   validateGitHubRelease(githubRelease, release.tag);
 
   const manifestAsset = findAsset(githubRelease, release.manifestAsset);
-  const manifestBytes = await download(fetchImpl, manifestAsset.browser_download_url, "Runtime asset");
+  const manifestBytes = await downloadAsset(fetchImpl, manifestAsset, githubToken);
   if (sha256(manifestBytes) !== release.manifestSha256)
     throw new Error("The runtime release manifest checksum is invalid.");
   const manifest = parseReleaseManifest(JSON.parse(manifestBytes.toString("utf8")));
   validateManifest(lock, manifest, target);
 
   const archiveAsset = findAsset(githubRelease, artifact.asset);
-  const archiveBytes = await download(fetchImpl, archiveAsset.browser_download_url, "Runtime asset");
+  const archiveBytes = await downloadAsset(fetchImpl, archiveAsset, githubToken);
   if (sha256(archiveBytes) !== artifact.sha256) throw new Error(`The ${target} runtime archive checksum is invalid.`);
 
   const temporaryRoot = await mkdtemp(join(tmpdir(), "mesthibot-runtime-install-"));
@@ -152,6 +152,30 @@ export async function verifyRuntimeTree(
     "SHA256SUMS.txt",
   ];
   for (const name of required) await readFile(join(root, platform, architecture, ...name.split("/")));
+}
+
+async function downloadAsset(
+  fetchImpl: typeof fetch,
+  asset: GitHubReleaseAsset,
+  githubToken: string | undefined,
+): Promise<Buffer> {
+  if (!githubToken || !asset.url) return download(fetchImpl, asset.browser_download_url, "Runtime asset");
+  const response = await fetchImpl(asset.url, {
+    headers: {
+      Accept: "application/octet-stream",
+      Authorization: `Bearer ${githubToken}`,
+      "User-Agent": "MesthiBot-runtime-installer",
+    },
+    redirect: "manual",
+  });
+  const location = response.headers.get("location");
+  if (response.status >= 300 && response.status < 400 && location) {
+    await response.body?.cancel();
+    return download(fetchImpl, location, "Runtime asset");
+  }
+  if (response.ok) return Buffer.from(await response.arrayBuffer());
+  await response.body?.cancel();
+  throw new Error(`Runtime asset download failed with HTTP ${response.status}.`);
 }
 
 function findAsset(release: GitHubRelease, name: string): GitHubReleaseAsset {
