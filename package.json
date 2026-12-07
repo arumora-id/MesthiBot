@@ -618,7 +618,7 @@
     "smol-toml": "catalog:",
     "solid-js": "2.0.3",
     "tldts": "7.4.19",
-    "ws": "8.22.0",
+    "ws": "8.23.0",
     "yaml": "catalog:",
     "zod": "catalog:"
   },
@@ -699,5 +699,25 @@
     "electron-winstaller",
     "esbuild",
     "workerd"
-  ]
+  ],
+  "overrides": {
+    "@cloudflare/vite-plugin": {
+      "ws": "8.23.0"
+    },
+    "@react-native/dev-middleware": {
+      "ws": "7.5.14"
+    },
+    "metro": {
+      "ws": "7.5.14"
+    },
+    "miniflare": {
+      "ws": "8.23.0"
+    },
+    "react-devtools-core": {
+      "ws": "7.5.14"
+    },
+    "react-native": {
+      "ws": "7.5.14"
+    }
+  }
 }
