@@ -9,6 +9,7 @@ import BrowserLiveView, { browserPageSite } from "./BrowserLiveView";
 import { BrowserTabStrip } from "./BrowserTabStrip";
 import { BrowserTabSwitcher } from "./BrowserTabSwitcher";
 import { BrowserTeachBar } from "./BrowserTeachBar";
+import { type BrowserPreviewWidth, BrowserWidthPicker } from "./BrowserWidthPicker";
 import type { BrowserFullViewProps } from "./browser-full-view-types";
 import { BrowserPageCover, menuCoversPage } from "./browser-page-cover";
 import { type BrowserViewCommand, browserAriaShortcut, browserViewCommand } from "./browser-view-shortcuts";
@@ -88,6 +89,25 @@ export default function BrowserFullView(props: BrowserFullViewProps) {
   });
 
   const [overlapped, setOverlapped] = createSignal(false);
+  const [previewWidth, setPreviewWidth] = createSignal<BrowserPreviewWidth>(null);
+  const [availableWidth, setAvailableWidth] = createSignal(0);
+  let cardElement: HTMLDivElement | undefined;
+  onSettled(() => {
+    if (!cardElement) return;
+    const observer = new ResizeObserver(() => setAvailableWidth(cardElement?.clientWidth ?? 0));
+    observer.observe(cardElement);
+    setAvailableWidth(cardElement.clientWidth);
+    return () => observer.disconnect();
+  });
+  createEffect(
+    () => {
+      const width = previewWidth();
+      return width !== null && width > availableWidth() && availableWidth() > 0;
+    },
+    (tooWide) => {
+      if (tooWide) setPreviewWidth(null);
+    },
+  );
   createEffect(
     () => props.coveringMenus ?? [],
     (menus) => {
@@ -254,7 +274,7 @@ export default function BrowserFullView(props: BrowserFullViewProps) {
           {hideBrowserButton()}
         </div>
       </Show>
-      <div class="browser-full-card">
+      <div class="browser-full-card" ref={(element) => (cardElement = element)}>
         <Tabs.Content
           forceMount
           value={props.activeTab?.id ?? "__empty"}
@@ -328,8 +348,13 @@ export default function BrowserFullView(props: BrowserFullViewProps) {
               />
             )}
           </Show>
+          <Show when={props.tabs.length > 0 && !props.teach}>
+            <BrowserWidthPicker value={previewWidth()} available={availableWidth()} onChange={setPreviewWidth} />
+          </Show>
           <div
             class="browser-surface browser-full-surface"
+            data-preview-width={previewWidth() === null ? undefined : ""}
+            style={previewWidth() === null ? undefined : `--browser-preview-width: ${previewWidth()}px;`}
             data-live={live() ? "" : undefined}
             data-teach-recording={recording() ? "" : undefined}
             ref={(element) => (surfaceElement = element)}

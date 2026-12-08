@@ -141,6 +141,29 @@ body[data-browser-full-view] .app-frame {
   overflow: hidden;
 }
 
+.browser-full-surface[data-preview-width] {
+  width: var(--browser-preview-width);
+  max-width: 100%;
+  align-self: center;
+  border-inline: 1px solid var(--mesthibot-border);
+}
+
+.browser-width-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 2px var(--mesthibot-space-2) 4px;
+}
+
+.browser-width-picker [aria-pressed="true"] {
+  background: var(--mesthibot-hover);
+  color: var(--mesthibot-text-primary);
+}
+
 .browser-teach-bar[data-recording] {
   background: linear-gradient(to top, color-mix(in srgb, var(--mesthibot-danger) 16%, transparent), transparent);
   box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--mesthibot-danger) 45%, transparent);
@@ -212,7 +235,11 @@ body[data-browser-full-view] .app-frame {
 }
 
 .browser-full-chips[data-fade-end] {
-  mask-image: linear-gradient(to right, var(--mesthibot-text-primary) calc(100% - var(--browser-full-fade)), transparent);
+  mask-image: linear-gradient(
+    to right,
+    var(--mesthibot-text-primary) calc(100% - var(--browser-full-fade)),
+    transparent
+  );
 }
 
 .browser-full-chips[data-fade-start][data-fade-end] {
