@@ -1,68 +1,81 @@
-import { agentToolPolicyOrLegacy, toolDecision, type WorkspaceTool } from "@mesthibot/contracts/agent-tool-policy";
 import {
-  type AgentSummary,
+  decodeWorkspaceCommitResult,
+  decodeWorkspaceFileDiff,
+  decodeWorkspaceTurnChanges,
+  decodeWorkspaceUndoResult,
   parseWorkspaceCommitInput,
   parseWorkspaceFileDiffInput,
   parseWorkspaceUndoInput,
 } from "@mesthibot/contracts/ipc";
+import { isDynamicRecord } from "@mesthibot/contracts/runtime-values";
+import type { TeamCurrentCapability } from "@mesthibot/contracts/team-protocol/current";
+import {
+  WORKSPACE_CHANGES_CAPABILITY,
+  WORKSPACE_CHANGES_ROUTES,
+} from "@mesthibot/contracts/team-protocol/workspace-changes-v1";
 import { sourceText } from "@mesthibot/i18n/source";
+import type { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { WorkspaceChanges } from "../../backend/workspace-changes";
+import type { ResponseDecoder } from "../remote-host-decoding";
+import type { RemoteRequestInit } from "../remote-server-client";
+import type { RemoteWorkflowError } from "../remote-service-effects";
+import type { WorkspaceChangesAccess } from "../workspace-changes-access";
 import { parseAgentId } from "./agent-inputs";
 import type { IpcGroupHandlers } from "./define-ipc-group";
 import { scopedHandler } from "./scoped-handler";
 
+interface WorkspaceChangesRemoteServers {
+  supportsCapability(serverId: string, capability: TeamCurrentCapability): boolean;
+  request<T>(
+    serverId: string,
+    path: string,
+    decoder: ResponseDecoder<T>,
+    init?: RemoteRequestInit,
+  ): Effect.Effect<T, RemoteWorkflowError>;
+}
+
 export interface WorkspaceChangesIpcDependencies {
-  changes: WorkspaceChanges;
-  listAgents: () => readonly AgentSummary[];
+  access: WorkspaceChangesAccess;
+  remoteServers: WorkspaceChangesRemoteServers;
+}
+
+function field<T>(name: string, decode: (value: unknown) => T): ResponseDecoder<T> {
+  return (value: unknown) => {
+    if (!isDynamicRecord(value)) throw new Error("Invalid workspace changes response.");
+    return decode(value[name]);
+  };
 }
 
 export function workspaceChangesIpcHandlers({
-  changes,
-  listAgents,
+  access,
+  remoteServers,
 }: WorkspaceChangesIpcDependencies): Pick<IpcGroupHandlers, "workspaceChanges"> {
-  function agentFor(agentId: string, tool: WorkspaceTool): AgentSummary {
-    const agent = listAgents().find((candidate) => candidate.id === agentId);
-    if (!agent) throw new Error(sourceText("error.team.agentNotFound"));
-    if (toolDecision(agentToolPolicyOrLegacy(agent.toolPolicy), tool) === "deny")
-      throw new Error(sourceText("error.agent.workspaceToolDenied"));
-    return agent;
-  }
-  function remoteUnsupported(): never {
-    throw new Error(sourceText("error.team.workspaceChangesUnsupported"));
+  function remote<T>(serverId: string, path: string, decoder: ResponseDecoder<T>, body: unknown): Promise<T> {
+    if (!remoteServers.supportsCapability(serverId, WORKSPACE_CHANGES_CAPABILITY))
+      throw new Error(sourceText("error.team.workspaceChangesUnsupported"));
+    return runCauseEffect(remoteServers.request(serverId, path, decoder, { method: "POST", body }));
   }
 
   return {
     workspaceChanges: {
       latestWorkspaceChanges: scopedHandler(parseAgentId, {
-        local: (agentId) => {
-          const agent = agentFor(agentId, "files.read");
-          return runCauseEffect(changes.latestChanges(agent.id, agent.workspacePath));
-        },
-        remote: remoteUnsupported,
+        local: (agentId) => access.latest(agentId),
+        remote: (agentId, serverId) =>
+          remote(serverId, WORKSPACE_CHANGES_ROUTES.latest, field("changes", decodeWorkspaceTurnChanges), { agentId }),
       }),
       workspaceFileDiff: scopedHandler(parseWorkspaceFileDiffInput, {
-        local: ({ agentId, path }) => {
-          const agent = agentFor(agentId, "files.read");
-          return runCauseEffect(changes.fileDiff(agent.id, agent.workspacePath, path));
-        },
-        remote: remoteUnsupported,
+        local: ({ agentId, path }) => access.diff(agentId, path),
+        remote: (input, serverId) =>
+          remote(serverId, WORKSPACE_CHANGES_ROUTES.diff, field("diff", decodeWorkspaceFileDiff), input),
       }),
       undoWorkspaceTurn: scopedHandler(parseWorkspaceUndoInput, {
-        local: async ({ agentId, turnId }) => {
-          const agent = agentFor(agentId, "files.write");
-          const restored = await runCauseEffect(changes.undoTurn(agent.id, agent.workspacePath, turnId));
-          return { restored };
-        },
-        remote: remoteUnsupported,
+        local: async ({ agentId, turnId }) => ({ restored: await access.undo(agentId, turnId) }),
+        remote: (input, serverId) => remote(serverId, WORKSPACE_CHANGES_ROUTES.undo, decodeWorkspaceUndoResult, input),
       }),
       commitWorkspace: scopedHandler(parseWorkspaceCommitInput, {
-        local: async ({ agentId, message }) => {
-          const agent = agentFor(agentId, "files.write");
-          const commit = await runCauseEffect(changes.commitWorkspace(agent.workspacePath, message));
-          return { commit };
-        },
-        remote: remoteUnsupported,
+        local: async ({ agentId, message }) => ({ commit: await access.commit(agentId, message) }),
+        remote: (input, serverId) =>
+          remote(serverId, WORKSPACE_CHANGES_ROUTES.commit, decodeWorkspaceCommitResult, input),
       }),
     },
   };

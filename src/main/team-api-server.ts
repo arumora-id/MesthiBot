@@ -143,9 +143,9 @@ import {
   MCP_SIGN_IN_APP_CAPABILITY,
   MCP_SIGN_IN_CAPABILITY,
   MEMORY_REVIEW_CAPABILITY,
+  MESTHIBOT_CREDITS_EVENTS_CAPABILITY,
   MODEL_VISIBILITY_CAPABILITY,
   ONEPASSWORD_CONNECTOR_CAPABILITY,
-  MESTHIBOT_CREDITS_EVENTS_CAPABILITY,
   PASSWORD_MANAGERS_CAPABILITY,
   PROMPT_CACHE_TTL_CAPABILITY,
   PROMPT_CACHE_TTL_PI_CAPABILITY,
@@ -535,6 +535,7 @@ import { routeWhatsAppStatusReactions } from "./team-api/route-whatsapp-status-r
 import { routeWhatsAppWorkingMessage } from "./team-api/route-whatsapp-working-message";
 import { routeWorkflowFolders } from "./team-api/route-workflow-folders";
 import { routeWorkflows } from "./team-api/route-workflows";
+import { routeWorkspaceChanges } from "./team-api/route-workspace-changes";
 import { routeWorkspaceDirectory } from "./team-api/route-workspace-directory";
 import { visibleWorkflowIds } from "./team-api/workflow-visibility";
 import { TeamStoreError } from "./team-store";
@@ -1431,6 +1432,11 @@ export class TeamApiServer {
       if ((await routeConversationUnreadFrom(context, this.#options.agents, hidden)) === "handled") return;
       if ((await routeAgentMemoryPage(context, this.#options.agents, hidden)) === "handled") return;
       if ((await routeWorkspaceDirectory(context, this.#options.agents, hidden)) === "handled") return;
+      if (
+        (await routeWorkspaceChanges(context, this.#options.workspaceChanges, this.#options.agents, hidden)) ===
+        "handled"
+      )
+        return;
       if ((await routeConversationFiles(context, this.#options.agents)) === "handled") return;
       if ((await routeThreadMessageSearch(context, this.#options.agents, hidden)) === "handled") return;
       if ((await routeSideQuestion(context, this.#options.agents, hidden)) === "handled") return;

@@ -118,8 +118,16 @@ export function mockWebRuntimeFor(mock: MockMesthiBotControls, events: WebRuntim
       base64: btoa("MesthiBot file preview"),
     }),
     sharedFile: async () => ({ name: "preview.txt", mimeType: "text/plain", base64: btoa("MesthiBot file preview") }),
-    workspaceFile: async () => ({ name: "preview.txt", mimeType: "text/plain", base64: btoa("MesthiBot file preview") }),
+    workspaceFile: async () => ({
+      name: "preview.txt",
+      mimeType: "text/plain",
+      base64: btoa("MesthiBot file preview"),
+    }),
     workspaceDirectory: (agentId, path) => agent.listWorkspaceDirectory({ agentId, path }),
+    workspaceChanges: (agentId) => agent.latestWorkspaceChanges(agentId),
+    workspaceFileDiff: (agentId, path) => agent.workspaceFileDiff({ agentId, path }),
+    undoWorkspaceTurn: (agentId, turnId) => agent.undoWorkspaceTurn({ agentId, turnId }),
+    commitWorkspace: (agentId, message) => agent.commitWorkspace({ agentId, message }),
     react: (input) => agent.setMessageReaction(input),
     setAvatar: async (agentId, image) => {
       await agent.setAvatar({ agentId, image });

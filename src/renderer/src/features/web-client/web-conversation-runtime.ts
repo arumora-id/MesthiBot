@@ -52,7 +52,11 @@ import {
   uninstallAgentSkill,
   unpublishAgentTemplate,
 } from "@mesthibot/team-client/team-admin-requests";
-import { listInstalledSkills, type TeamApiRequest, teamAgentRoutinesApi } from "@mesthibot/team-client/team-api-requests";
+import {
+  listInstalledSkills,
+  type TeamApiRequest,
+  teamAgentRoutinesApi,
+} from "@mesthibot/team-client/team-api-requests";
 import { currentText } from "@mesthibot/ui/text";
 import { Effect } from "effect";
 import { onCleanup } from "solid-js";
@@ -364,6 +368,10 @@ export function createWebConversationRuntime(
           }
         : {}),
       listWorkspaceDirectory: ({ agentId, path }) => remote.workspaceDirectory(agentId, path),
+      latestWorkspaceChanges: (agentId) => remote.workspaceChanges(agentId),
+      workspaceFileDiff: ({ agentId, path }) => remote.workspaceFileDiff(agentId, path),
+      undoWorkspaceTurn: ({ agentId, turnId }) => remote.undoWorkspaceTurn(agentId, turnId),
+      commitWorkspace: ({ agentId, message }) => remote.commitWorkspace(agentId, message),
       onAttachmentImport(listener) {
         listeners.add(listener);
         return () => {

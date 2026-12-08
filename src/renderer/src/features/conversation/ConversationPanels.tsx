@@ -3,6 +3,7 @@ import { AGENT_MEMORY_LIMIT_CAPABILITY } from "@mesthibot/contracts/team-protoco
 import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-notification-levels-v1";
 import { BROWSER_PROFILES_CAPABILITY } from "@mesthibot/contracts/team-protocol/browser-profiles-v1";
 import { ROUTINE_RUN_COMMAND_CAPABILITY } from "@mesthibot/contracts/team-protocol/routine-run-command-v1";
+import { WORKSPACE_CHANGES_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-changes-v1";
 import { WORKSPACE_DIRECTORY_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-directory-v1";
 import { classifyFailure } from "@mesthibot/telemetry";
 import { PanelResizer } from "@mesthibot/ui/components/PanelResizer";
@@ -476,7 +477,10 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     ...(props.browserEnabled !== false && channelBrowserPane() ? (["browser"] as const) : []),
     ...(filesServer() && filesSource() ? (["files"] as const) : []),
     ...(props.agent && !channel && props.threads ? (["threads"] as const) : []),
-    ...(props.agent && !channel && props.server?.kind !== "remote" && workspaceChangesApi()
+    ...(props.agent &&
+    !channel &&
+    workspaceChangesApi() &&
+    (props.server?.kind !== "remote" || serverSupportsCapability(props.server, WORKSPACE_CHANGES_CAPABILITY))
       ? (["changes"] as const)
       : []),
     ...(props.agent || channel ? (["settings"] as const) : []),

@@ -79,7 +79,11 @@ import {
   decodeCreditsAskMuted,
   decodeProviderModelSources,
   decodeUsageCredits,
+  decodeWorkspaceCommitResult,
   decodeWorkspaceDirectory,
+  decodeWorkspaceFileDiff,
+  decodeWorkspaceTurnChanges,
+  decodeWorkspaceUndoResult,
   isAccountUsage,
   isAgentStatus,
   isChannel,
@@ -92,6 +96,9 @@ import {
   isQueueSnapshot,
   isSidebarLayoutSnapshot,
   isTeamPresenceSnapshot,
+  type WorkspaceCommitResult,
+  type WorkspaceTurnChanges,
+  type WorkspaceUndoResult,
   withFastServiceTiers,
   withKeptModels,
   withModelListings,
@@ -246,6 +253,10 @@ import {
 import { USAGE_CREDITS_CAPABILITY, USAGE_CREDITS_ROUTES } from "@mesthibot/contracts/team-protocol/usage-credits-v1";
 import type { TeamProtocolSupportV1 } from "@mesthibot/contracts/team-protocol/v1";
 import { TEAM_PROTOCOL_V2_MAX_FILE_BYTES, type TeamProtocolV2Json } from "@mesthibot/contracts/team-protocol/v2";
+import {
+  WORKSPACE_CHANGES_CAPABILITY,
+  WORKSPACE_CHANGES_ROUTES,
+} from "@mesthibot/contracts/team-protocol/workspace-changes-v1";
 import {
   WORKSPACE_DIRECTORY_CAPABILITY,
   WORKSPACE_DIRECTORY_ROUTES,
@@ -448,6 +459,10 @@ export interface WebWorkspaceRuntime {
   sharedFile(path: string): Promise<WebFile>;
   workspaceFile(agentId: string, path: string, options?: { exactPath?: boolean }): Promise<WebFile>;
   workspaceDirectory(agentId: string, path: string): Promise<WorkspaceDirectory>;
+  workspaceChanges(agentId: string): Promise<WorkspaceTurnChanges | null>;
+  workspaceFileDiff(agentId: string, path: string): Promise<string>;
+  undoWorkspaceTurn(agentId: string, turnId: string): Promise<WorkspaceUndoResult>;
+  commitWorkspace(agentId: string, message: string): Promise<WorkspaceCommitResult>;
   listHiddenAgents?: () => Promise<HiddenAgentsSnapshot>;
   setAgentHidden?: (input: SetAgentHiddenInput) => Promise<HiddenAgentsSnapshot>;
   listAgentColors?: () => Promise<AgentColors>;
@@ -849,6 +864,17 @@ export function createWebWorkspaceRuntime(
       );
     return result.body;
   }
+
+  async function workspaceChangesRequest<T>(
+    path: string,
+    body: Record<string, string>,
+    decode: (value: unknown) => T,
+  ): Promise<T> {
+    if (!capabilities.includes(WORKSPACE_CHANGES_CAPABILITY))
+      throw new Error(currentText().t("error.team.workspaceChangesUnsupported"));
+    return decode(await request("POST", path, body));
+  }
+
   async function teamApi<T>(
     method: string,
     path: string,
@@ -1693,6 +1719,18 @@ export function createWebWorkspaceRuntime(
         throw new Error(currentText().t("error.team.workspaceDirectoryUnsupported"));
       return decodeWorkspaceDirectory(await request("POST", WORKSPACE_DIRECTORY_ROUTES.list, { agentId, path }));
     },
+    workspaceChanges: (agentId) =>
+      workspaceChangesRequest(WORKSPACE_CHANGES_ROUTES.latest, { agentId }, (value) =>
+        decodeWorkspaceTurnChanges(isDynamicRecord(value) ? value.changes : undefined),
+      ),
+    workspaceFileDiff: (agentId, path) =>
+      workspaceChangesRequest(WORKSPACE_CHANGES_ROUTES.diff, { agentId, path }, (value) =>
+        decodeWorkspaceFileDiff(isDynamicRecord(value) ? value.diff : undefined),
+      ),
+    undoWorkspaceTurn: (agentId, turnId) =>
+      workspaceChangesRequest(WORKSPACE_CHANGES_ROUTES.undo, { agentId, turnId }, decodeWorkspaceUndoResult),
+    commitWorkspace: (agentId, message) =>
+      workspaceChangesRequest(WORKSPACE_CHANGES_ROUTES.commit, { agentId, message }, decodeWorkspaceCommitResult),
     listHiddenAgents: () => runTeamEffect(listHiddenAgents(teamApi).pipe(Effect.mapError((error) => error.cause))),
     setAgentHidden: (input) =>
       runTeamEffect(setAgentHidden(teamApi, input).pipe(Effect.mapError((error) => error.cause))),

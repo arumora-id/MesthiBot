@@ -198,6 +198,7 @@ import { setInitialWindowGlass, setWindowAppearance } from "./window-appearance"
 import { placeWindowButtons } from "./window-buttons";
 import { clearEarlierWindowsNotifications } from "./windows-notification-history";
 import { restartOutsideWindowsPackage } from "./windows-package-restart";
+import { createWorkspaceChangesAccess } from "./workspace-changes-access";
 
 guardConsoleOutput([process.stdout, process.stderr], () => {
   if (!app.isPackaged) app.quit();
@@ -921,7 +922,10 @@ function registerIpcHandlers({
     }),
     ...accountIpcHandlers({ centralAuth, host, refreshServers: () => remoteServers.requestDirectoryRefresh() }),
     ...skillIpcHandlers({ skills, getMainWindow: getDialogParent, translate: language.translate }),
-    ...workspaceChangesIpcHandlers({ changes: workspaceChanges, listAgents: () => service.listAgents() }),
+    ...workspaceChangesIpcHandlers({
+      access: createWorkspaceChangesAccess(workspaceChanges, () => service.listAgents()),
+      remoteServers,
+    }),
     ...agentFolderIpcHandlers({
       folders: agentFolders,
       remoteServers,

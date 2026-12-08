@@ -523,6 +523,7 @@ import { WindowsTopmostKeeper } from "./windows-topmost-keeper";
 import { createWorkflowFileExporter, type WorkflowFileExporter } from "./workflow-file-export";
 import { WorkflowFoldersService } from "./workflow-folders-service";
 import { sizeWorkflowPicture } from "./workflow-picture-size";
+import { createWorkspaceChangesAccess } from "./workspace-changes-access";
 
 const logger = createMesthiBotLogger("application-services");
 const SETUP_FILE = "mesthibot-setup-v2.json";
@@ -3344,6 +3345,7 @@ export async function createApplicationServices({
     if (event.type === "turn-started") accountActivity.turnStarted();
   });
   const host = new HostService({
+    workspaceChanges: createWorkspaceChangesAccess(workspaceChanges, () => service.listAgents()),
     onMemberUse: (memberId) => accountActivity.memberUsed(memberId),
     appVersion: app.getVersion(),
     store: teamStore,
