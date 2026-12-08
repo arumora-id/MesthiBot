@@ -71,11 +71,13 @@ import type {
   WorkspaceDirectory,
 } from "@mesthibot/contracts/ipc";
 import {
+  type BrowserElementPickState,
   canAdministerServer,
   DEFAULT_PROVIDER_ACCOUNT_ID,
   decodeAgentFastModels,
   decodeAgentModelListings,
   decodeAgentSteeringModels,
+  decodeBrowserElementPickState,
   decodeCreditsAskMuted,
   decodeProviderModelSources,
   decodeUsageCredits,
@@ -145,6 +147,10 @@ import {
   AGENT_WAITS_ROUTES,
   decodeAgentWaitsResponse,
 } from "@mesthibot/contracts/team-protocol/agent-waits-v1";
+import {
+  BROWSER_ELEMENT_PICK_CAPABILITY,
+  BROWSER_ELEMENT_PICK_ROUTES,
+} from "@mesthibot/contracts/team-protocol/browser-element-pick-v1";
 import {
   BROWSER_HTTP_SIGN_IN_CAPABILITY,
   BROWSER_HTTP_SIGN_IN_ROUTES,
@@ -399,6 +405,9 @@ export interface WebWorkspaceRuntime {
   releaseBrowserControl(tabId: string): Promise<void>;
   startBrowserTeach(tabId: string): Promise<void>;
   stopBrowserTeach(input: BrowserTeachStopInput): Promise<BrowserTeachStep[]>;
+  startElementPick(tabId: string): Promise<void>;
+  elementPickResult(tabId: string): Promise<BrowserElementPickState>;
+  cancelElementPick(tabId: string): Promise<void>;
   respondToBrowserSecret?: (input: LocalBrowserSecretResponse) => Promise<void>;
   getSidebarLayout?: () => Promise<SidebarLayoutSnapshot>;
   mutateSidebarLayout?: (action: SidebarLayoutAction) => Promise<SidebarLayoutSnapshot>;
@@ -1323,6 +1332,20 @@ export function createWebWorkspaceRuntime(
       return decodeBrowserTeachSteps(
         await request("POST", BROWSER_TEACH_ROUTES.stop, { tabId: input.tabId, save: input.save }),
       );
+    },
+    async startElementPick(tabId) {
+      if (!capabilities.includes(BROWSER_ELEMENT_PICK_CAPABILITY))
+        throw new Error(currentText().t("error.backend.browserElementPickUnsupported"));
+      await request("POST", BROWSER_ELEMENT_PICK_ROUTES.start, { tabId });
+    },
+    async elementPickResult(tabId) {
+      if (!capabilities.includes(BROWSER_ELEMENT_PICK_CAPABILITY))
+        throw new Error(currentText().t("error.backend.browserElementPickUnsupported"));
+      return decodeBrowserElementPickState(await request("POST", BROWSER_ELEMENT_PICK_ROUTES.result, { tabId }));
+    },
+    async cancelElementPick(tabId) {
+      if (!capabilities.includes(BROWSER_ELEMENT_PICK_CAPABILITY)) return;
+      await request("POST", BROWSER_ELEMENT_PICK_ROUTES.cancel, { tabId });
     },
     async browserPreview(tabId) {
       return decodeWebBrowserPreview(await request("POST", TEAM_API_ROUTES.browser.preview, { tabId }));

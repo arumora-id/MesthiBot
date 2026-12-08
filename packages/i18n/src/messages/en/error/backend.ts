@@ -50,6 +50,8 @@ export const messages = defineMessages("error.backend", {
   "error.backend.browserUserControlBusy": "This browser tab waits for a secret. Answer the secret request first.",
   "error.backend.browserTeachBusy": "Another person controls this browser tab. Try again when they finish.",
   "error.backend.browserTeachUnavailable": "This browser tab has no agent that can learn a task.",
+  "error.backend.browserElementPickUnavailable": "You cannot comment on elements in a private or secret tab.",
+  "error.backend.browserElementPickUnsupported": "Commenting on page elements is not supported by this server yet.",
   "error.backend.browserTeachUnsupported": "This remote host does not support the recording of a task.",
   "error.backend.browserUserControlUnsupported": "This remote host does not support taking control of a browser tab.",
   "error.backend.browserSignInUnsupported": "This remote host cannot take a sign-in from this computer.",

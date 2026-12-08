@@ -120,6 +120,7 @@ export { default as MessageCircle } from "lucide-solid/icons/message-circle";
 export { default as MessageCirclePlus } from "lucide-solid/icons/message-circle-plus";
 export { default as MessageCircleQuestionMark } from "lucide-solid/icons/message-circle-question-mark";
 export { default as MessageSquare } from "lucide-solid/icons/message-square";
+export { default as MessageSquarePlus } from "lucide-solid/icons/message-square-plus";
 export { default as MessageSquareReply } from "lucide-solid/icons/message-square-reply";
 export { default as MessageSquareText } from "lucide-solid/icons/message-square-text";
 export { default as MessagesSquare } from "lucide-solid/icons/messages-square";

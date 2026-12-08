@@ -111,6 +111,23 @@ export function createMockBrowser(
         { kind: "click", host, path, role: "button", name: "Search" },
       ];
     },
+    startElementPick: async () => undefined,
+    elementPickResult: async (tabId) => {
+      const tab = browserTabs.find((entry) => entry.id === tabId);
+      return {
+        state: "done",
+        pick: {
+          url: tab?.url ?? "http://localhost:5173/",
+          selector: "main > section.hero:nth-of-type(1) > h1:nth-of-type(1)",
+          tag: "h1",
+          text: "Build faster with MesthiBot",
+          viewportWidth: 768,
+          viewportHeight: 900,
+          image: null,
+        },
+      };
+    },
+    cancelElementPick: async () => undefined,
     close: async (tabId) => {
       const closedTab = browserTabs.find((tab) => tab.id === tabId);
       const closedIds = new Set([tabId]);

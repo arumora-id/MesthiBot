@@ -8,6 +8,7 @@ import type {
   BrowserBounds,
   BrowserControlState,
   BrowserElement,
+  BrowserElementPickState,
   BrowserEnvironment,
   BrowserHttpSignInInput,
   BrowserImageMode,
@@ -26,6 +27,7 @@ import type {
   BrowserViewTarget,
   BrowserVisibilityInput,
 } from "@mesthibot/contracts/ipc";
+import { BROWSER_ELEMENT_PICK_IMAGE_LIMIT } from "@mesthibot/contracts/ipc";
 import { isNumber, isString } from "@mesthibot/contracts/runtime-values";
 import type { BrowserSignInStorage } from "@mesthibot/contracts/team-protocol/browser-sign-in-storage-v1";
 import {
@@ -79,6 +81,16 @@ import { BrowserControlSessions } from "./browser-control-sessions";
 import { browserViewCursor } from "./browser-cursor";
 import { BrowserDiagnostics } from "./browser-diagnostics";
 import { type BrowserOperationError, browserCall, browserFailure, browserSync } from "./browser-effects";
+import {
+  ELEMENT_PICK_CANCEL_SCRIPT,
+  ELEMENT_PICK_IMAGE_WIDTH,
+  ELEMENT_PICK_RESULT_SCRIPT,
+  ELEMENT_PICK_START_SCRIPT,
+  ELEMENT_PICK_WORLD,
+  elementPickClip,
+  elementPickState,
+  parseElementPickRaw,
+} from "./browser-element-pick";
 import {
   type BrowserHostTab,
   type BrowserPreviewPage,
@@ -594,6 +606,7 @@ export class BrowserHost {
   readonly #takeoverSignInTabIds = new Set<string>();
   readonly #userControlTabIds = new Map<string, BrowserUserControlHolder>();
   readonly #teachRecordings = new Map<string, BrowserTeachRecording>();
+  readonly #elementPicks = new Map<string, { holder: BrowserUserControlHolder; release: boolean }>();
   readonly #userControlWaiters = new Map<string, Set<Deferred.Deferred<void>>>();
   readonly #cacheTaintedOrigins = new WeakMap<Session, Set<string>>();
   readonly #originPurges = new WeakMap<Session, Map<string, Promise<boolean>>>();
@@ -1584,6 +1597,78 @@ export class BrowserHost {
     this.#teachRecordings.delete(tabId);
     this.releaseUserControl(tabId);
     return save ? recording.steps : [];
+  }
+
+  readonly startElementPick = Effect.fn("BrowserHost.startElementPick")(function* (
+    this: BrowserHost,
+    tabId: string,
+    holder: BrowserUserControlHolder,
+  ): Effect.fn.Return<void, BrowserOperationError> {
+    const tab = this.#tabs.get(tabId);
+    if (!tab || tab.closing || tab.contents.isDestroyed())
+      return yield* browserFailure(new Error(sourceText("error.backend.browserTabNotFound")));
+    if (tab.secret || tab.privateSession)
+      return yield* browserFailure(new Error(sourceText("error.backend.browserElementPickUnavailable")));
+    const held = this.#userControlTabIds.get(tabId);
+    if (held && !sameUserControlHolder(held, holder))
+      return yield* browserFailure(new Error(sourceText("error.backend.browserTeachBusy")));
+    if (!held) yield* this.takeUserControl(tabId, holder);
+    this.#elementPicks.set(tabId, { holder, release: !held });
+    yield* browserCall(() =>
+      tab.contents.executeJavaScriptInIsolatedWorld(ELEMENT_PICK_WORLD, [{ code: ELEMENT_PICK_START_SCRIPT }], true),
+    ).pipe(Effect.tapError(() => Effect.sync(() => this.#endElementPick(tabId))));
+  }).bind(this);
+
+  readonly elementPickResult = Effect.fn("BrowserHost.elementPickResult")(function* (
+    this: BrowserHost,
+    tabId: string,
+    holder: BrowserUserControlHolder,
+  ): Effect.fn.Return<BrowserElementPickState, BrowserOperationError> {
+    const pick = this.#elementPicks.get(tabId);
+    const tab = this.#tabs.get(tabId);
+    if (!pick || !sameUserControlHolder(pick.holder, holder) || !tab || tab.contents.isDestroyed()) {
+      this.#endElementPick(tabId);
+      return { state: "cancelled" };
+    }
+    const raw = parseElementPickRaw(
+      yield* browserCall(() =>
+        tab.contents.executeJavaScriptInIsolatedWorld(ELEMENT_PICK_WORLD, [{ code: ELEMENT_PICK_RESULT_SCRIPT }]),
+      ).pipe(Effect.orElseSucceed(() => null)),
+    );
+    if (raw?.state === "pending") return { state: "pending" };
+    this.#endElementPick(tabId);
+    if (!raw?.pick) return { state: "cancelled" };
+    const clip = elementPickClip(raw.pick.rect, raw.pick.viewportWidth, raw.pick.viewportHeight);
+    const image = clip
+      ? yield* browserCall(() => tab.contents.capturePage(clip)).pipe(
+          Effect.map((captured) => {
+            const size = captured.getSize();
+            const scaled =
+              size.width > ELEMENT_PICK_IMAGE_WIDTH ? captured.resize({ width: ELEMENT_PICK_IMAGE_WIDTH }) : captured;
+            return scaled.isEmpty() ? null : scaled.toPNG().toString("base64");
+          }),
+          Effect.orElseSucceed(() => null),
+        )
+      : null;
+    return elementPickState(raw, image !== null && image.length <= BROWSER_ELEMENT_PICK_IMAGE_LIMIT ? image : null);
+  }).bind(this);
+
+  readonly cancelElementPick = (tabId: string, holder: BrowserUserControlHolder): void => {
+    const pick = this.#elementPicks.get(tabId);
+    if (!pick || !sameUserControlHolder(pick.holder, holder)) return;
+    const tab = this.#tabs.get(tabId);
+    if (tab && !tab.contents.isDestroyed())
+      void tab.contents
+        .executeJavaScriptInIsolatedWorld(ELEMENT_PICK_WORLD, [{ code: ELEMENT_PICK_CANCEL_SCRIPT }])
+        .catch(() => undefined);
+    this.#endElementPick(tabId);
+  };
+
+  #endElementPick(tabId: string): void {
+    const pick = this.#elementPicks.get(tabId);
+    if (!pick) return;
+    this.#elementPicks.delete(tabId);
+    if (pick.release && !this.#teachRecordings.has(tabId)) this.releaseUserControl(tabId);
   }
 
   #recordTeachStep(tab: BrowserHostTab, step: BrowserTeachStep): boolean {

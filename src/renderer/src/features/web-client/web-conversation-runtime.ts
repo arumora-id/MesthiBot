@@ -443,6 +443,9 @@ export function createWebConversationRuntime(
       releaseControl: (tabId) => remote.releaseBrowserControl(tabId),
       startTeach: (tabId) => remote.startBrowserTeach(tabId),
       stopTeach: (input) => remote.stopBrowserTeach(input),
+      startElementPick: (tabId) => remote.startElementPick(tabId),
+      elementPickResult: (tabId) => remote.elementPickResult(tabId),
+      cancelElementPick: (tabId) => remote.cancelElementPick(tabId),
       setVisible: async () => {},
     },
     voice: {

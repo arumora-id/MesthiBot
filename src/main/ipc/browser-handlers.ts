@@ -1,10 +1,16 @@
 import {
   type BrowserDisplayState,
+  type BrowserElementPickState,
   type BrowserTab,
   type BrowserTeachStep,
+  decodeBrowserElementPickState,
   LOCAL_SERVER_ID,
 } from "@mesthibot/contracts/ipc";
 import { TEAM_API_ROUTES } from "@mesthibot/contracts/team-api-routes";
+import {
+  BROWSER_ELEMENT_PICK_CAPABILITY,
+  BROWSER_ELEMENT_PICK_ROUTES,
+} from "@mesthibot/contracts/team-protocol/browser-element-pick-v1";
 import {
   BROWSER_HTTP_SIGN_IN_CAPABILITY,
   BROWSER_HTTP_SIGN_IN_ROUTES,
@@ -116,6 +122,9 @@ export interface BrowserIpcDependencies {
     | "releaseUserControl"
     | "startTeach"
     | "stopTeach"
+    | "startElementPick"
+    | "elementPickResult"
+    | "cancelElementPick"
     | "listTabs"
     | "getDisplayState"
     | "getControlState"
@@ -228,6 +237,16 @@ export function browserIpcHandlers({
     if (!remoteServers.supportsCapability(serverId, BROWSER_TEACH_CAPABILITY))
       throw new Error(sourceText("error.backend.browserTeachUnsupported"));
     return runCauseEffect(remoteServers.request(serverId, route, decode, { method: "POST", body }));
+  };
+  const elementPickRequest = async <Result>(
+    serverId: string,
+    route: string,
+    decode: (value: unknown) => Result,
+    tabId: string,
+  ): Promise<Result> => {
+    if (!remoteServers.supportsCapability(serverId, BROWSER_ELEMENT_PICK_CAPABILITY))
+      throw new Error(sourceText("error.backend.browserElementPickUnsupported"));
+    return runCauseEffect(remoteServers.request(serverId, route, decode, { method: "POST", body: { tabId } }));
   };
   return {
     browser: {
@@ -445,6 +464,25 @@ export function browserIpcHandlers({
         routeToServer<BrowserTeachStep[]>(remoteServers.activeServerId, {
           local: () => browser.stopTeach(input.tabId, { kind: "local" }, input.save),
           remote: (serverId) => teachRequest(serverId, BROWSER_TEACH_ROUTES.stop, decodeBrowserTeachSteps, input),
+        }),
+      ),
+      startElementPick: payloadHandler(stringPayload("tabId"), (tabId) =>
+        routeToServer(remoteServers.activeServerId, {
+          local: () => runCauseEffect(browser.startElementPick(tabId, { kind: "local" })),
+          remote: (serverId) => elementPickRequest(serverId, BROWSER_ELEMENT_PICK_ROUTES.start, acceptEmpty, tabId),
+        }),
+      ),
+      elementPickResult: payloadHandler(stringPayload("tabId"), (tabId) =>
+        routeToServer<BrowserElementPickState>(remoteServers.activeServerId, {
+          local: () => runCauseEffect(browser.elementPickResult(tabId, { kind: "local" })),
+          remote: (serverId) =>
+            elementPickRequest(serverId, BROWSER_ELEMENT_PICK_ROUTES.result, decodeBrowserElementPickState, tabId),
+        }),
+      ),
+      cancelElementPick: payloadHandler(stringPayload("tabId"), (tabId) =>
+        routeToServer(remoteServers.activeServerId, {
+          local: () => browser.cancelElementPick(tabId, { kind: "local" }),
+          remote: (serverId) => elementPickRequest(serverId, BROWSER_ELEMENT_PICK_ROUTES.cancel, acceptEmpty, tabId),
         }),
       ),
       listTabs: handler(() =>

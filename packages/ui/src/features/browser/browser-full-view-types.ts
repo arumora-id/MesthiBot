@@ -1,4 +1,10 @@
-import type { BrowserControlSession, BrowserTab, BrowserTabAgent, BrowserTabLabel } from "@mesthibot/contracts/ipc";
+import type {
+  BrowserControlSession,
+  BrowserElementPick,
+  BrowserTab,
+  BrowserTabAgent,
+  BrowserTabLabel,
+} from "@mesthibot/contracts/ipc";
 import type { AppTranslate } from "@mesthibot/i18n";
 import type { JSX } from "@solidjs/web";
 import type { BrowserViewRuntime } from "./BrowserLiveView";
@@ -56,6 +62,7 @@ export interface BrowserFullViewProps {
   macWindowControls?: boolean;
   shortcuts?: BrowserShortcutPlatform | undefined;
   teach?: BrowserTeachBarProps | undefined;
+  elementComment?: BrowserElementCommentControl | undefined;
   dock?: JSX.Element;
   dialogs?: JSX.Element;
 }
@@ -69,4 +76,12 @@ export function browserTabProfileLabel(t: AppTranslate, profile: BrowserTabLabel
   return profile.proxy === undefined
     ? t("browser.profiles.tabLabel", { name: profile.name })
     : t("browser.profiles.tabLabelProxy", { name: profile.name, proxy: profile.proxy });
+}
+
+export interface BrowserElementCommentControl {
+  phase: "idle" | "picking" | "writing" | "sending";
+  pick: BrowserElementPick | null;
+  onStart: () => void;
+  onCancel: () => void;
+  onSend: (comment: string) => void;
 }

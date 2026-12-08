@@ -1,9 +1,19 @@
-import { Alert, AlertContent, AlertDescription, AlertTitle, ArrowLeft, Button, Tabs } from "@mesthibot/ui";
+import {
+  Alert,
+  AlertContent,
+  AlertDescription,
+  AlertTitle,
+  ArrowLeft,
+  Button,
+  MessageSquarePlus,
+  Tabs,
+} from "@mesthibot/ui";
 import { CloseIcon, PlusIcon } from "@mesthibot/ui/features/conversation/ConversationIcons";
 import { useText } from "@mesthibot/ui/text";
 import { clamp, holdFlag } from "@mesthibot/ui/utils";
 import { createEffect, createMemo, createSignal, flush, onCleanup, onSettled, Show } from "solid-js";
 import { BrowserAddressRow } from "./BrowserAddressRow";
+import { BrowserElementComment } from "./BrowserElementComment";
 import { BrowserHttpSignInPopover } from "./BrowserHttpSignInPopover";
 import BrowserLiveView, { browserPageSite } from "./BrowserLiveView";
 import { BrowserTabStrip } from "./BrowserTabStrip";
@@ -349,7 +359,33 @@ export default function BrowserFullView(props: BrowserFullViewProps) {
             )}
           </Show>
           <Show when={props.tabs.length > 0 && !props.teach}>
-            <BrowserWidthPicker value={previewWidth()} available={availableWidth()} onChange={setPreviewWidth} />
+            <div class="browser-preview-tools">
+              <BrowserWidthPicker value={previewWidth()} available={availableWidth()} onChange={setPreviewWidth} />
+              <Show when={props.elementComment}>
+                {(comment) => (
+                  <Button
+                    variant="ghost"
+                    size="xs"
+                    disabled={comment().phase !== "idle"}
+                    title={t("browser.elementComment.start")}
+                    onClick={() => comment().onStart()}
+                  >
+                    <MessageSquarePlus aria-hidden="true" />
+                    {t("browser.elementComment.button")}
+                  </Button>
+                )}
+              </Show>
+            </div>
+          </Show>
+          <Show when={props.elementComment}>
+            {(comment) => (
+              <BrowserElementComment
+                phase={comment().phase}
+                pick={comment().pick}
+                onCancel={() => comment().onCancel()}
+                onSend={(text) => comment().onSend(text)}
+              />
+            )}
           </Show>
           <div
             class="browser-surface browser-full-surface"

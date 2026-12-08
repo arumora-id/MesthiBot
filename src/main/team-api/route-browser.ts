@@ -8,6 +8,10 @@ import {
 import { type DynamicRecord, isBoolean } from "@mesthibot/contracts/runtime-values";
 import { TEAM_API_ROUTES } from "@mesthibot/contracts/team-api-routes";
 import {
+  BROWSER_ELEMENT_PICK_CAPABILITY,
+  BROWSER_ELEMENT_PICK_ROUTES,
+} from "@mesthibot/contracts/team-protocol/browser-element-pick-v1";
+import {
   BROWSER_HTTP_SIGN_IN_CAPABILITY,
   BROWSER_HTTP_SIGN_IN_ROUTES,
   decodeBrowserHttpSignInAnswer,
@@ -191,6 +195,28 @@ export async function routeBrowser(
         .filter((tab) => tab.userControl && !hidden(tab.id))
         .map((tab) => tab.id),
     });
+  }
+
+  if (method === "POST" && Object.values(BROWSER_ELEMENT_PICK_ROUTES).some((path) => path === url.pathname)) {
+    const { startElementPick, elementPickResult, cancelElementPick } = browser;
+    if (
+      !capabilities.has(BROWSER_ELEMENT_PICK_CAPABILITY) ||
+      !startElementPick ||
+      !elementPickResult ||
+      !cancelElementPick
+    )
+      throw new HttpError(400, sourceText("error.backend.browserElementPickUnsupported"));
+    const body = await readJson(request);
+    const holder = { kind: "member" as const, memberId: member.id, sessionId };
+    if (url.pathname === BROWSER_ELEMENT_PICK_ROUTES.start) {
+      await runCauseEffect(startElementPick(tabId(body), holder));
+      return json(200, {});
+    }
+    if (url.pathname === BROWSER_ELEMENT_PICK_ROUTES.cancel) {
+      cancelElementPick(tabId(body), holder);
+      return json(200, {});
+    }
+    return json(200, await runCauseEffect(elementPickResult(tabId(body), holder)));
   }
 
   if (method === "POST" && Object.values(BROWSER_TEACH_ROUTES).some((path) => path === url.pathname)) {

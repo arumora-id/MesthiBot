@@ -251,6 +251,7 @@ import type {
   BrowserWindowModel,
 } from "./ipc-browser";
 import type { BrowserDockAction, BrowserDockFrame, BrowserDockPresentation } from "./ipc-browser-dock";
+import type { BrowserElementPickState } from "./ipc-browser-element-pick";
 import type {
   AgentBrowserProfile,
   BrowserProfileList,
@@ -1871,6 +1872,9 @@ export const IPC_ENDPOINTS = {
     answerPermission: request<BrowserPermissionAnswer, void>()("browser:answer-permission"),
     startTeach: request<string, void>()("browser:teach-start"),
     stopTeach: request<BrowserTeachStopInput, BrowserTeachStep[]>()("browser:teach-stop"),
+    startElementPick: request<string, void>()("browser:element-pick-start"),
+    elementPickResult: request<string, BrowserElementPickState>()("browser:element-pick-result"),
+    cancelElementPick: request<string, void>()("browser:element-pick-cancel"),
     listTabs: request<undefined, BrowserTab[]>()("browser:list-tabs"),
     getDisplayState: request<undefined, BrowserDisplayState>()("browser:get-display-state"),
     getControlState: request<undefined, BrowserControlState>()("browser:get-control-state"),

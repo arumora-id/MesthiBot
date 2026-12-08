@@ -580,7 +580,8 @@ export type TeamApiBrowser = Pick<
   | "dispatchViewInput"
   | "copyViewSelection"
   | "answerViewDialog"
->;
+> &
+  Partial<Pick<BrowserHost, "startElementPick" | "elementPickResult" | "cancelElementPick">>;
 export type TeamApiBrowserView = Pick<
   BrowserViewGateway,
   | "handlesUpgrade"

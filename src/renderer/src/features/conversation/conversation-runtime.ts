@@ -84,7 +84,8 @@ export interface ConversationRuntime {
     | "startTeach"
     | "stopTeach"
     | "takeControl"
-  >;
+  > &
+    Partial<Pick<MesthiBotDesktopApi["browser"], "startElementPick" | "elementPickResult" | "cancelElementPick">>;
   voice: Pick<
     MesthiBotDesktopApi["voice"],
     | "getSettings"
