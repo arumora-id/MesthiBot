@@ -1,4 +1,4 @@
-import { LOCAL_SERVER_ID, type ServerSummary } from "@mesthibot/contracts/ipc";
+import { LOCAL_SERVER_ID, type ServerSummary, type WorkspaceTurnChanges } from "@mesthibot/contracts/ipc";
 import { AGENT_MEMORY_LIMIT_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-memory-limit-v1";
 import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-notification-levels-v1";
 import { BROWSER_PROFILES_CAPABILITY } from "@mesthibot/contracts/team-protocol/browser-profiles-v1";
@@ -26,6 +26,7 @@ import { SideQuestionPanel } from "@mesthibot/ui/features/conversation/SideQuest
 import { SubagentPanel } from "@mesthibot/ui/features/conversation/Subagents";
 import { ThreadsPane } from "@mesthibot/ui/features/conversation/threads/ThreadsPane";
 import { VoicePill } from "@mesthibot/ui/features/conversation/VoicePill";
+import { WorkspaceChangesPane } from "@mesthibot/ui/features/conversation/WorkspaceChangesPane";
 import { McpSignInRelayDialog } from "@mesthibot/ui/features/settings/McpSignInPage";
 import { useText } from "@mesthibot/ui/text";
 import { actionToast } from "../../action-toast";
@@ -464,13 +465,88 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (channel) void replyJump.reveal(messageId, undefined, undefined);
     else void props.onOpenSearchMessage?.(messageId);
   }
+  const workspaceChangesApi = () => {
+    const agent = conversationRuntime(props).agent;
+    const { latestWorkspaceChanges, workspaceFileDiff, undoWorkspaceTurn, commitWorkspace } = agent;
+    if (!latestWorkspaceChanges || !workspaceFileDiff || !undoWorkspaceTurn || !commitWorkspace) return null;
+    return { latestWorkspaceChanges, workspaceFileDiff, undoWorkspaceTurn, commitWorkspace };
+  };
   const channelBrowserPane = () => !channel || channel.browserOwner() !== null || browserTabs().length > 0;
   const sidePanelPanes = createMemo((): SidePanelPane[] => [
     ...(props.browserEnabled !== false && channelBrowserPane() ? (["browser"] as const) : []),
     ...(filesServer() && filesSource() ? (["files"] as const) : []),
     ...(props.agent && !channel && props.threads ? (["threads"] as const) : []),
+    ...(props.agent && !channel && props.server?.kind !== "remote" && workspaceChangesApi()
+      ? (["changes"] as const)
+      : []),
     ...(props.agent || channel ? (["settings"] as const) : []),
   ]);
+  const [workspaceChanges, setWorkspaceChanges] = createSignal<WorkspaceTurnChanges | null | undefined>(undefined);
+  const [workspaceChangesError, setWorkspaceChangesError] = createSignal<string | null>(null);
+  const [workspaceChangesPath, setWorkspaceChangesPath] = createSignal<string | null>(null);
+  const [workspaceChangesDiff, setWorkspaceChangesDiff] = createSignal<string | null>(null);
+  const [workspaceChangesBusy, setWorkspaceChangesBusy] = createSignal(false);
+  const changesShown = () =>
+    activeRightPanel() === "changes" || (sidePanelOpen() && sideSplits().some((group) => group.selected === "changes"));
+  const changesFailure = (error: unknown) =>
+    setWorkspaceChangesError(error instanceof Error ? error.message : String(error));
+  const loadWorkspaceChanges = () => {
+    const api = workspaceChangesApi();
+    const agentId = props.agent?.id;
+    if (!api || !agentId) return;
+    setWorkspaceChangesError(null);
+    void api.latestWorkspaceChanges(agentId).then((changes) => {
+      if (props.agent?.id !== agentId) return;
+      setWorkspaceChanges(changes);
+      const path = untrack(workspaceChangesPath);
+      if (path && !changes?.files.some((file) => file.path === path)) {
+        setWorkspaceChangesPath(null);
+        setWorkspaceChangesDiff(null);
+      }
+    }, changesFailure);
+  };
+  createEffect(
+    () => (changesShown() ? (props.agent?.id ?? null) : null),
+    (agentId) => {
+      if (!agentId) return;
+      setWorkspaceChanges(undefined);
+      setWorkspaceChangesPath(null);
+      setWorkspaceChangesDiff(null);
+      loadWorkspaceChanges();
+    },
+  );
+  const selectWorkspaceChange = (path: string) => {
+    const api = workspaceChangesApi();
+    const agentId = props.agent?.id;
+    if (!api || !agentId) return;
+    setWorkspaceChangesPath(path);
+    setWorkspaceChangesDiff(null);
+    void api.workspaceFileDiff({ agentId, path }).then((diff) => {
+      if (untrack(workspaceChangesPath) === path) setWorkspaceChangesDiff(diff);
+    }, changesFailure);
+  };
+  const runWorkspaceChange = (operation: (agentId: string) => Promise<unknown>) => {
+    const agentId = props.agent?.id;
+    if (!agentId) return;
+    setWorkspaceChangesBusy(true);
+    setWorkspaceChangesError(null);
+    void operation(agentId)
+      .then(() => loadWorkspaceChanges(), changesFailure)
+      .finally(() => setWorkspaceChangesBusy(false));
+  };
+  const undoWorkspaceChanges = () => {
+    const api = workspaceChangesApi();
+    const turnId = untrack(workspaceChanges)?.turnId;
+    if (!api || !turnId) return;
+    setWorkspaceChangesPath(null);
+    setWorkspaceChangesDiff(null);
+    runWorkspaceChange((agentId) => api.undoWorkspaceTurn({ agentId, turnId }));
+  };
+  const commitWorkspaceChanges = (message: string) => {
+    const api = workspaceChangesApi();
+    if (!api) return;
+    runWorkspaceChange((agentId) => api.commitWorkspace({ agentId, message }));
+  };
   const panelSubagent = createMemo(() => {
     const subagentId = panelSubagentId();
     if (!subagentId) return undefined;
@@ -725,6 +801,22 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       )}
     </Show>
   );
+  const changesPane = (split: boolean) => (
+    <Show when={sidePanelPanes().includes("changes")}>
+      <WorkspaceChangesPane
+        changes={workspaceChanges()}
+        error={workspaceChangesError()}
+        selectedPath={workspaceChangesPath()}
+        diff={workspaceChangesDiff()}
+        busy={workspaceChangesBusy()}
+        resizer={paneResizer(split, "workspace-changes-panel")}
+        onSelect={selectWorkspaceChange}
+        onRefresh={loadWorkspaceChanges}
+        onUndo={undoWorkspaceChanges}
+        onCommit={commitWorkspaceChanges}
+      />
+    </Show>
+  );
   const threadsPane = (split: boolean) => (
     <Show when={sidePanelPanes().includes("threads")}>
       <ThreadsPane
@@ -936,6 +1028,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (pane === "files") return filesPane(true);
     if (pane === "question") return questionPane(true);
     if (pane === "threads") return threadsPane(true);
+    if (pane === "changes") return changesPane(true);
     if (pane === "subagent") return subagentPane(true);
     if (pane === "settings") return settingsPane(true);
     return <Show when={browserSidebarOpen()}>{browserPane(true)}</Show>;
@@ -1080,6 +1173,8 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       </Show>
 
       <Show when={activeRightPanel() === "threads"}>{threadsPane(false)}</Show>
+
+      <Show when={activeRightPanel() === "changes"}>{changesPane(false)}</Show>
 
       <Show when={activeRightPanel() === "subagent"}>{subagentPane(false)}</Show>
 

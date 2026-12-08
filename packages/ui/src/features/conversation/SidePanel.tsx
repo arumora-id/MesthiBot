@@ -10,6 +10,7 @@ import {
   ContextMenu,
   DropdownMenu,
   Ellipsis,
+  FileDiff,
   Folder,
   Globe2,
   Group,
@@ -75,6 +76,7 @@ function fileValue(key: string): string {
 const SIDE_PANEL_PANES = {
   browser: { label: "conversation.sidePanel.pane.browser", icon: () => <ComputerIcon /> },
   files: { label: "conversation.sidePanel.pane.files", icon: () => <Folder aria-hidden="true" /> },
+  changes: { label: "conversation.sidePanel.pane.changes", icon: () => <FileDiff aria-hidden="true" /> },
   threads: { label: "conversation.sidePanel.pane.threads", icon: () => <MessagesSquare aria-hidden="true" /> },
   settings: { label: "conversation.sidePanel.pane.settings", icon: () => <Settings aria-hidden="true" /> },
   question: {

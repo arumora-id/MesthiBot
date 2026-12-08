@@ -48,7 +48,13 @@ export interface ConversationRuntime {
     Partial<Pick<MesthiBotDesktopApi["agent"], "openMessageLink" | "pasteMessageLink" | "cancelMessageLink">> &
     Partial<Pick<MesthiBotDesktopApi["agent"], "stopAttachmentDownload" | "onAttachmentDownload">> &
     Partial<Pick<MesthiBotDesktopApi["agent"], "retryAttachmentImport" | "discardAttachmentImport">> &
-    Partial<Pick<MesthiBotDesktopApi["agent"], "testMcpServer">>;
+    Partial<Pick<MesthiBotDesktopApi["agent"], "testMcpServer">> &
+    Partial<
+      Pick<
+        MesthiBotDesktopApi["agent"],
+        "latestWorkspaceChanges" | "workspaceFileDiff" | "undoWorkspaceTurn" | "commitWorkspace"
+      >
+    >;
   browser: Pick<
     MesthiBotDesktopApi["browser"],
     | "capturePreview"

@@ -1,0 +1,111 @@
+.workspace-changes-scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--mesthibot-space-2);
+  min-height: 0;
+  overflow: auto;
+  padding: var(--mesthibot-space-3);
+}
+
+.workspace-changes-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mesthibot-space-2);
+}
+
+.workspace-changes-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.workspace-changes-empty,
+.workspace-changes-confirm {
+  margin: 0;
+  color: var(--mesthibot-text-secondary);
+}
+
+.workspace-changes-error {
+  margin: 0;
+  color: var(--mesthibot-danger, var(--mesthibot-text-primary));
+}
+
+.workspace-changes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-changes-row {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  gap: var(--mesthibot-space-2);
+  text-align: start;
+}
+
+.workspace-changes-row[aria-current="true"] {
+  background: var(--mesthibot-hover);
+}
+
+.workspace-changes-status {
+  flex: none;
+  min-width: 4.5em;
+  font-size: 0.85em;
+  color: var(--mesthibot-text-secondary);
+}
+
+.workspace-changes-status[data-status="added"] {
+  color: var(--mesthibot-success, var(--mesthibot-text-secondary));
+}
+
+.workspace-changes-status[data-status="deleted"] {
+  color: var(--mesthibot-danger, var(--mesthibot-text-secondary));
+}
+
+.workspace-changes-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-changes-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mesthibot-space-2);
+}
+
+.workspace-changes-diff {
+  margin: 0;
+  overflow: auto;
+  border-radius: var(--mesthibot-radius-md);
+  background: var(--mesthibot-bg-subtle, var(--mesthibot-hover));
+  padding: var(--mesthibot-space-2);
+  font-family: var(--mesthibot-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.workspace-changes-diff-line {
+  display: block;
+  min-height: 1.5em;
+  white-space: pre;
+}
+
+.workspace-changes-diff-line[data-kind="add"] {
+  color: var(--mesthibot-success, inherit);
+}
+
+.workspace-changes-diff-line[data-kind="remove"] {
+  color: var(--mesthibot-danger, inherit);
+}
+
+.workspace-changes-diff-line[data-kind="hunk"],
+.workspace-changes-diff-line[data-kind="meta"] {
+  color: var(--mesthibot-text-secondary);
+}
