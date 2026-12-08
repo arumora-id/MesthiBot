@@ -185,7 +185,10 @@ import {
   CONVERSATION_UNREAD_FROM_CAPABILITY,
   CONVERSATION_UNREAD_FROM_ROUTE,
 } from "@mesthibot/contracts/team-protocol/conversation-unread-from-v1";
-import { TEAM_BROWSER_NAVIGATION_CAPABILITY, TEAM_WEB_CLIENT_PROTOCOL } from "@mesthibot/contracts/team-protocol/current";
+import {
+  TEAM_BROWSER_NAVIGATION_CAPABILITY,
+  TEAM_WEB_CLIENT_PROTOCOL,
+} from "@mesthibot/contracts/team-protocol/current";
 import { FOCUS_USE_ROUTES } from "@mesthibot/contracts/team-protocol/focus-use-v1";
 import {
   decodeCreditsHoldResponse,
@@ -1870,8 +1873,10 @@ export function createWebWorkspaceRuntime(
         leaveUsageLimit: _leaveUsageLimit,
         avatarColor,
         chatColor,
+        toolPolicy,
         ...fields
       } = input;
+      if (toolPolicy !== undefined) throw new Error(currentText().t("error.agent.toolPolicyLocalOnly"));
       if (providerAccountId !== undefined && !capabilities.includes(PROVIDER_ACCOUNTS_CAPABILITY))
         throw new Error(currentText().t("error.team.providersUnsupported"));
       const chatColors = capabilities.includes(CHAT_COLORS_CAPABILITY);

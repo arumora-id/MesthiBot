@@ -148,10 +148,10 @@ import {
   type MediaApprovalCreditsSetting,
   type MemoryReviewPreference,
   type MessagePinner,
+  type MesthiBotDesktopApi,
   nextBrowserProfileHue,
   normalizeMcpConfig,
   type OpenAttachmentInput,
-  type MesthiBotDesktopApi,
   type OpenSharedFileInput,
   type OpenWorkspaceFileInput,
   type PinnedMessage,
@@ -2744,9 +2744,12 @@ export function createMockMesthiBot(options: MockMesthiBotOptions = {}): MockMes
           allowNewChat,
           quickAcknowledgement,
           chatColor,
+          toolPolicy,
           ...updates
         } = input;
         const updated: ClientAgentSummary = { ...current, ...updates };
+        if (toolPolicy === null) delete updated.toolPolicy;
+        else if (toolPolicy !== undefined) updated.toolPolicy = toolPolicy;
         const flags = { allowAutomation, allowNewChat, quickAcknowledgement };
         for (const key of AGENT_DEFAULT_KEYS) {
           const flag = flags[key];

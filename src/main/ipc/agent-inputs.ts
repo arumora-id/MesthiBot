@@ -1,3 +1,4 @@
+import { isAgentToolPolicy } from "@mesthibot/contracts/agent-tool-policy";
 import { CHAT_VISUAL_PAGE_LIMIT } from "@mesthibot/contracts/chat-visual";
 import { ATTACHMENT_LIMITS, INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
 import {
@@ -802,6 +803,10 @@ export function parseUpdateAgent(value: unknown): UpdateAgentInput {
     if (value.allowAutomation !== null && !isBoolean(value.allowAutomation))
       throw new Error("Invalid automation value.");
     result.allowAutomation = value.allowAutomation;
+  }
+  if (value.toolPolicy !== undefined) {
+    if (value.toolPolicy !== null && !isAgentToolPolicy(value.toolPolicy)) throw new Error("Invalid tool policy.");
+    result.toolPolicy = value.toolPolicy;
   }
   if (value.allowNewChat !== undefined) {
     if (value.allowNewChat !== null && !isBoolean(value.allowNewChat)) throw new Error("Invalid new chat value.");

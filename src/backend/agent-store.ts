@@ -17,6 +17,11 @@ import {
 } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
+import {
+  type AgentToolPolicy,
+  DEFAULT_NEW_AGENT_ROLE,
+  isAgentToolPolicy,
+} from "@mesthibot/contracts/agent-tool-policy";
 import { avatarFileExtension, isAvatarMimeType, isValidAvatarImage } from "@mesthibot/contracts/avatar-images";
 import { INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
 import type { AgentProfileDraft } from "@mesthibot/contracts/ipc";
@@ -92,6 +97,7 @@ type PersistedStoredAgent = Omit<StoredAgent, "avatarUrl" | "provider" | "access
   additionalFolders?: string[];
   excludedFolders?: string[];
   allowAutomation?: boolean;
+  toolPolicy?: AgentToolPolicy;
   allowNewChat?: boolean;
   quickAcknowledgement?: boolean;
   ownBrowserSession?: boolean;
@@ -716,6 +722,11 @@ export class AgentStore {
         if (!isBoolean(input.allowAutomation)) throw new Error("Invalid automation value.");
         next.allowAutomation = input.allowAutomation;
       }
+      if (input.toolPolicy === null) delete next.toolPolicy;
+      else if (input.toolPolicy !== undefined) {
+        if (!isAgentToolPolicy(input.toolPolicy)) throw new Error("Invalid tool policy.");
+        next.toolPolicy = input.toolPolicy;
+      }
       if (input.allowNewChat === null) delete next.allowNewChat;
       else if (input.allowNewChat !== undefined) {
         if (!isBoolean(input.allowNewChat)) throw new Error("Invalid new chat value.");
@@ -853,6 +864,7 @@ export class AgentStore {
       if (next.pinnedAccountId === undefined) delete agent.pinnedAccountId;
       if (next.browserProfileId === undefined) delete agent.browserProfileId;
       if (next.allowAutomation === undefined) delete agent.allowAutomation;
+      if (next.toolPolicy === undefined) delete agent.toolPolicy;
       if (next.allowNewChat === undefined) delete agent.allowNewChat;
       if (next.quickAcknowledgement === undefined) delete agent.quickAcknowledgement;
       if (next.memory === undefined) delete agent.memory;
@@ -874,6 +886,7 @@ export class AgentStore {
         if (previous.pinnedAccountId === undefined) delete agent.pinnedAccountId;
         if (previous.browserProfileId === undefined) delete agent.browserProfileId;
         if (previous.allowAutomation === undefined) delete agent.allowAutomation;
+        if (previous.toolPolicy === undefined) delete agent.toolPolicy;
         if (previous.allowNewChat === undefined) delete agent.allowNewChat;
         if (previous.quickAcknowledgement === undefined) delete agent.quickAcknowledgement;
         if (previous.memory === undefined) delete agent.memory;
@@ -1581,6 +1594,7 @@ export class AgentStore {
       reasoningEffort: DEFAULT_REASONING_EFFORT,
       access: DEFAULT_AGENT_ACCESS,
       computerUse: true,
+      toolPolicy: { role: DEFAULT_NEW_AGENT_ROLE },
       threadId: null,
       workspacePath: join(this.#agentsRoot, id),
       preview: NEW_AGENT_PREVIEW,
@@ -1877,6 +1891,7 @@ function isStoredAgent(value: unknown): value is PersistedStoredAgent {
     (record.excludedFolders === undefined || isAgentAdditionalFolders(record.excludedFolders)) &&
     (record.computerUse === undefined || isBoolean(record.computerUse)) &&
     (record.allowAutomation === undefined || isBoolean(record.allowAutomation)) &&
+    (record.toolPolicy === undefined || isAgentToolPolicy(record.toolPolicy)) &&
     (record.allowNewChat === undefined || isBoolean(record.allowNewChat)) &&
     (record.quickAcknowledgement === undefined || isBoolean(record.quickAcknowledgement)) &&
     (record.memory === undefined || record.memory === false) &&
@@ -1945,6 +1960,10 @@ function readStoredAgent(value: unknown): ReadStoredAgent | UnreadableStoredAgen
     value.allowAutomation === undefined || isBoolean(value.allowAutomation)
       ? value.allowAutomation
       : reset("allowAutomation", undefined);
+  const toolPolicy =
+    value.toolPolicy === undefined || isAgentToolPolicy(value.toolPolicy)
+      ? value.toolPolicy
+      : reset("toolPolicy", undefined);
   const allowNewChat =
     value.allowNewChat === undefined || isBoolean(value.allowNewChat)
       ? value.allowNewChat
@@ -2047,6 +2066,7 @@ function readStoredAgent(value: unknown): ReadStoredAgent | UnreadableStoredAgen
     ...(excludedFolders === undefined || excludedFolders.length === 0 ? {} : { excludedFolders }),
     ...(computerUse === undefined ? {} : { computerUse }),
     ...(allowAutomation === undefined ? {} : { allowAutomation }),
+    ...(toolPolicy === undefined ? {} : { toolPolicy }),
     ...(allowNewChat === undefined ? {} : { allowNewChat }),
     ...(quickAcknowledgement === undefined ? {} : { quickAcknowledgement }),
     ...(memory === undefined ? {} : { memory }),

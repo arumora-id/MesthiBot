@@ -97,7 +97,8 @@ export const messages = defineMessages("error.agent", {
   "error.agent.changedWhileDuplicating": "The agent changed while it was being duplicated. Try again.",
   "error.agent.duplicatedAgentGone": "The duplicated agent no longer exists.",
   "error.agent.stateCorrupt": "Agent state is corrupt or from a newer MesthiBot version; refusing to overwrite it.",
-  "error.agent.oldRoleField": "Stored agent profiles use the old role field; update the data before starting MesthiBot.",
+  "error.agent.oldRoleField":
+    "Stored agent profiles use the old role field; update the data before starting MesthiBot.",
   "error.agent.duplicateIds": "Agent state contains duplicate agent ids; refusing to overwrite it.",
   "error.agent.copyNameFailed": "MesthiBot could not create a unique agent copy name.",
   "error.agent.endpointRemoved": "The endpoint this agent used was removed. Choose another model for it.",
@@ -145,6 +146,7 @@ export const messages = defineMessages("error.agent", {
   "error.agent.queueEditRejected": "Queue edit rejected: {reason}",
   "error.agent.computerUseLocalOnly": "Computer Use can only be changed on the computer that runs the agent.",
   "error.agent.automationLocalOnly": "Local scripts can only be allowed on the computer that runs the agent.",
+  "error.agent.toolPolicyLocalOnly": "Change the role of this agent on the computer that runs it.",
   "error.agent.newChatLocalOnly": "Only the computer that runs the agent can let it start new chats.",
   "error.agent.quickAcknowledgementLocalOnly": "Only the computer that runs the agent can change this setting.",
   "error.agent.sideQuestionBusy": "Too many side questions are running. Try again shortly.",

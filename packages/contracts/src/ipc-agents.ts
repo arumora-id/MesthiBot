@@ -1,4 +1,5 @@
 import { type AgentProviderRef, isAgentProviderRef } from "./agent-providers";
+import { type AgentToolPolicy, isAgentToolPolicy } from "./agent-tool-policy";
 import { INPUT_LIMITS } from "./input-limits";
 import { isAgentAdditionalFolders } from "./ipc-agent-folders";
 import {
@@ -55,7 +56,8 @@ export type AgentDefaults = Record<AgentDefaultKey, boolean> & {
   commitCoAuthor: boolean;
 };
 
-export const MESTHIBOT_COMMIT_TRAILER = "Co-authored-by: MesthiBot <335604065+mesthibotgit[bot]@users.noreply.github.com>";
+export const MESTHIBOT_COMMIT_TRAILER =
+  "Co-authored-by: MesthiBot <335604065+mesthibotgit[bot]@users.noreply.github.com>";
 
 export const DEFAULT_PLAN_START_AFTER_MS = 10_000;
 export const MIN_PLAN_START_AFTER_MS = 5_000;
@@ -232,6 +234,7 @@ export interface AgentSummary {
   computerUse?: boolean;
   memory?: boolean;
   allowAutomation?: boolean;
+  toolPolicy?: AgentToolPolicy;
   allowNewChat?: boolean;
   quickAcknowledgement?: boolean;
   ownBrowserSession?: boolean;
@@ -291,6 +294,7 @@ function hasAgentSummaryFields(value: DynamicRecord): boolean {
     (value.computerUse === undefined || isBoolean(value.computerUse)) &&
     (value.memory === undefined || isBoolean(value.memory)) &&
     (value.allowAutomation === undefined || isBoolean(value.allowAutomation)) &&
+    (value.toolPolicy === undefined || isAgentToolPolicy(value.toolPolicy)) &&
     (value.allowNewChat === undefined || isBoolean(value.allowNewChat)) &&
     (value.quickAcknowledgement === undefined || isBoolean(value.quickAcknowledgement)) &&
     (value.ownBrowserSession === undefined || isBoolean(value.ownBrowserSession)) &&
@@ -345,6 +349,7 @@ export interface UpdateAgentInput {
   computerUse?: boolean;
   memory?: boolean;
   allowAutomation?: boolean | null;
+  toolPolicy?: AgentToolPolicy | null;
   allowNewChat?: boolean | null;
   quickAcknowledgement?: boolean | null;
   fastMode?: boolean;

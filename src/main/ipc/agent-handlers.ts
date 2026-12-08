@@ -926,6 +926,9 @@ export function agentIpcHandlers({
           if (input.allowAutomation !== undefined) {
             throw new Error(sourceText("error.agent.automationLocalOnly"));
           }
+          if (input.toolPolicy !== undefined) {
+            throw new Error(sourceText("error.agent.toolPolicyLocalOnly"));
+          }
           if (input.allowNewChat !== undefined) {
             throw new Error(sourceText("error.agent.newChatLocalOnly"));
           }
