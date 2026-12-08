@@ -63,8 +63,10 @@ export function createAgentSettingsApi(request: TeamApiRequest, capabilities: re
         leaveUsageLimit: _leaveUsageLimit,
         avatarColor,
         chatColor,
+        toolPolicy,
         ...fields
       } = input;
+      if (toolPolicy !== undefined) throw new Error(currentText().t("error.agent.toolPolicyLocalOnly"));
       const chatColors = has(CHAT_COLORS_CAPABILITY);
       if (chatColor !== undefined && !chatColors) throw new Error(currentText().t("error.team.chatColorsUnsupported"));
       if (chatColor !== undefined)
