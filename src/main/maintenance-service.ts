@@ -12,6 +12,7 @@ import type { AgentService } from "../backend/agent-service";
 import type { BrowserHost } from "../backend/browser-host";
 import type { MailboxStore } from "../backend/mailbox-store";
 import { type ArchiveOperationError, archiveCall, archiveFailure, archiveSync } from "./archive-effects";
+import { writeDirectoryZip } from "./directory-zip";
 import type { ResourceMonitor } from "./resource-monitor";
 import type { StartAttemptsSummary } from "./start-attempts";
 import { TraceFile } from "./trace-file";
@@ -106,10 +107,14 @@ export const exportMesthiBotData = Effect.fn("Archive.exportMesthiBotData")(func
               `Compress-Archive -LiteralPath '${powerShellLiteral(exportRoot)}' -DestinationPath '${powerShellLiteral(archiveCandidate)}' -Force`,
             ]),
           ).pipe(Effect.uninterruptible);
-        } else {
+        } else if (process.platform === "darwin") {
           yield* archiveCall(() =>
             execFileAsync("/usr/bin/ditto", ["-c", "-k", "--keepParent", exportRoot, archiveCandidate]),
           ).pipe(Effect.uninterruptible);
+        } else {
+          yield* archiveCall(() => writeDirectoryZip(exportRoot, archiveCandidate, "MesthiBot Backup")).pipe(
+            Effect.uninterruptible,
+          );
         }
         yield* archiveCall(() => rename(archiveCandidate, destination)).pipe(Effect.uninterruptible);
         return { saved: true };
