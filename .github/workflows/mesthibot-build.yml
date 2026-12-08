@@ -107,7 +107,7 @@ jobs:
           path: |
             dist/*.AppImage
             dist/SHA256SUMS-linux.txt
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: error
 
   docker:
@@ -222,7 +222,7 @@ jobs:
           path: |
             dist/*.exe
             dist/SHA256SUMS-windows.txt
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: error
 
   macos:
@@ -315,7 +315,7 @@ jobs:
           path: |
             dist/*.dmg
             dist/SHA256SUMS-macos-${{ matrix.arch }}.txt
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: error
 
       - name: Launch the packaged app
@@ -399,7 +399,7 @@ jobs:
         with:
           name: mesthibot-android-debug-key
           path: apk/
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: error
 
   android-sign:
@@ -492,7 +492,7 @@ jobs:
         with:
           name: mesthibot-android
           path: signed/
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: error
 
   worker:
@@ -531,5 +531,5 @@ jobs:
         with:
           name: mesthibot-content-art
           path: apps/auth-api/content-art/
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: error
