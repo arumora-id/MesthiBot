@@ -8,6 +8,7 @@
     "./bloub-avatar": "./src/bloub-avatar.ts",
     "./bloub-avatar-motion": "./src/bloub-avatar-motion.ts",
     "./fauna": "./src/fauna.ts",
+    "./fauna-avatar": "./src/fauna-avatar.ts",
     "./chat-colors": "./src/chat-colors.ts",
     "./chat-backdrop-scenes": "./src/chat-backdrop-scenes.ts",
     "./logo.css": "./src/logo.css",

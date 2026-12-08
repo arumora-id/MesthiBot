@@ -1,9 +1,7 @@
-import { BloubBot } from "@norbert_bodziony/bloub";
 import { bloubAvatarProfile } from "@mesthibot/brand/bloub-avatar";
-import { faunaForSeed, faunaLayers } from "@mesthibot/brand/fauna";
+import { faunaForSeed } from "@mesthibot/brand/fauna";
+import { faunaAvatarDocument, faunaFaceForExpression } from "@mesthibot/brand/fauna-avatar";
 import type { AvatarColor, AvatarHue } from "@mesthibot/contracts/ipc";
-import { render } from "@solidjs/web";
-import { flush } from "solid-js";
 
 export type AvatarMotion = "hover" | "always" | "idle";
 export {
@@ -38,55 +36,21 @@ export function createStaticAvatarSvg(
   hue: AvatarHue | null,
   color: AvatarColor | null = null,
 ): SVGSVGElement {
-  const host = document.createElement("span");
-  const dispose = mountStaticAvatar(host, seed, hue, color);
-  const svg = host.querySelector("svg");
-  if (!svg) {
-    dispose();
-    throw new Error("Bloub did not render an SVG avatar.");
-  }
-  const result = svg.cloneNode(true);
-  if (!(result instanceof SVGSVGElement)) {
-    dispose();
-    throw new Error("Bloub did not clone an SVG avatar.");
-  }
-  dispose();
   const profile = bloubAvatarProfile(seed, hue, color);
-  const layers = faunaLayers(faunaForSeed(seed), profile.shape, profile.color);
-  result.insertAdjacentHTML("afterbegin", `<g class="fauna-layer-back">${layers.back}</g>`);
-  result.insertAdjacentHTML("beforeend", `<g class="fauna-layer-front">${layers.front}</g>`);
-  return result;
-}
-
-function mountStaticAvatar(
-  host: HTMLElement,
-  seed: string,
-  hue: AvatarHue | null,
-  color: AvatarColor | null,
-): () => void {
-  const profile = bloubAvatarProfile(seed, hue, color);
-  const dispose = render(
-    () => (
-      <BloubBot
-        size={100}
-        shape={profile.shape}
-        color={profile.color}
-        expression={profile.expression}
-        frozenAt={0}
-        ariaLabel=""
-      />
-    ),
-    host,
-  );
-  flush();
-  const svg = host.querySelector("svg");
-  if (!svg) {
-    dispose();
-    throw new Error("Bloub did not render an SVG avatar.");
-  }
-  svg.removeAttribute("role");
-  svg.removeAttribute("aria-label");
+  staticAvatarCounter += 1;
+  const markup = faunaAvatarDocument({
+    fauna: faunaForSeed(seed),
+    shape: profile.shape,
+    face: faunaFaceForExpression(profile.expression),
+    color: hue === null && color === null ? null : profile.color,
+    id: `s${staticAvatarCounter}`,
+  });
+  const parsed = new DOMParser().parseFromString(markup, "image/svg+xml").documentElement;
+  const svg = document.importNode(parsed, true);
+  if (!(svg instanceof SVGSVGElement)) throw new Error("The animal avatar did not render as SVG.");
   svg.setAttribute("aria-hidden", "true");
   svg.setAttribute("focusable", "false");
-  return dispose;
+  return svg;
 }
+
+let staticAvatarCounter = 0;

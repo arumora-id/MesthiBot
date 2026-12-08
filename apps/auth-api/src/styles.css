@@ -11735,7 +11735,7 @@ svg[data-icon="arrow-right"]:dir(rtl) {
   height: 100%;
 }
 
-.marketplace-site-avatar :is(.bloub-avatar-svg, .fauna-layer) {
+.marketplace-site-avatar :is(.bloub-avatar-svg, .fauna-avatar-svg) {
   scale: calc(1.45 / 1.15);
 }
 

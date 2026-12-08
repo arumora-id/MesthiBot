@@ -1,82 +1,25 @@
-import { BloubBot, type ExpressionId, POSES } from "@norbert_bodziony/bloub";
-import { PlushBot, type PlushState, type PlushTransition } from "@norbert_bodziony/bloub/plush";
-import { type AvatarMood, avatarMoodPresentation, type ShapeSafeStateId } from "@mesthibot/brand/bloub-avatar-motion";
-import { type FaunaId, faunaForSeed, faunaLayers, FAUNA_VIEWBOX } from "@mesthibot/brand/fauna";
+import type { AvatarMood } from "@mesthibot/brand/bloub-avatar-motion";
+import { type FaunaId, faunaForSeed } from "@mesthibot/brand/fauna";
+import {
+  FAUNA_AVATAR_VIEWBOX,
+  type FaunaFace,
+  faunaAvatarSvg,
+  faunaFaceForExpression,
+} from "@mesthibot/brand/fauna-avatar";
 import type { AgentStepActivity, AvatarColor, AvatarHue } from "@mesthibot/contracts/ipc";
 import { prefersReducedMotion } from "@mesthibot/ui/utils";
+import type { ExpressionId } from "@norbert_bodziony/bloub";
+import type { PlushTransition } from "@norbert_bodziony/bloub/plush";
 import { createEffect, createMemo, createSignal, onSettled, Show } from "solid-js";
 import { useAmbientMotion } from "../../ambient-motion";
-import {
-  AVATAR_EXPRESSIONS,
-  type AvatarMotion,
-  avatarStyleForSeed,
-  bloubAvatarProfile,
-  type SupportedAvatarSilhouetteId,
-} from "../../bloub-avatar";
+import { type AvatarMotion, bloubAvatarProfile, type SupportedAvatarSilhouetteId } from "../../bloub-avatar";
 import type { AgentProfile } from "../../data";
-import { documentFocused } from "../../document-focus";
 import { documentStillFaces } from "../../document-rendering";
-import { observeOnScreen } from "../../on-screen";
-import "./fauna-layer.css";
-
-const AVATAR_FPS = 80;
-const BACKGROUND_AVATAR_FPS = 30;
-
-interface PlushMood {
-  state: PlushState;
-  expression: ExpressionId | null;
-  busy: boolean;
-}
-
-const PLUSH_MOODS: Readonly<Record<AvatarMood, PlushMood>> = {
-  idle: { state: "idle", expression: null, busy: false },
-  working: { state: "thinking", expression: "attentif", busy: true },
-  connecting: { state: "thinking", expression: "attentif", busy: true },
-  waiting: { state: "notify", expression: "curieux", busy: false },
-  failed: { state: "failed", expression: null, busy: false },
-  responded: { state: "idle", expression: "heureux", busy: false },
-  asleep: { state: "asleep", expression: null, busy: false },
-};
-
-interface HoverFace {
-  state: PlushState;
-  expression: ExpressionId | null;
-}
-
-const HOVER_WINK: HoverFace = { state: "wink", expression: null };
-const HOVER_FACES: readonly HoverFace[] = [
-  HOVER_WINK,
-  { state: "idle", expression: "surpris" },
-  { state: "idle", expression: "excite" },
-  { state: "idle", expression: "attentif" },
-  { state: "idle", expression: "curieux" },
-];
-
-const WORKING_FACE_MIN_MS = 700;
-const WORKING_FACE_MAX_MS = 3200;
-
-const ACTIVITY_MOODS: Readonly<Record<AgentStepActivity, PlushMood>> = {
-  searching: { state: "idle", expression: "curieux", busy: true },
-  browsing: { state: "wide", expression: null, busy: true },
-  reading: { state: "idle", expression: "attentif", busy: true },
-  running: { state: "idle", expression: "excite", busy: true },
-  editing: { state: "idle", expression: "fier", busy: true },
-  delegating: { state: "wink", expression: null, busy: true },
-  working: { state: "idle", expression: "attentif", busy: true },
-  reviewing: PLUSH_MOODS.working,
-};
-
-const ACTIVITY_HOLD_MS = 1_400;
+import "./fauna-avatar.css";
 
 const PHOTO_BREATHE = "0.03";
 
-const PLUSH_BODY_STYLE = { transform: "scale(1.15)" } as const;
-
-function frozenPose(state: PlushState): number {
-  return POSES[state === "wink" || state === "wide" || state === "notify" ? state : "idle"];
-}
-
-const STATIC_MOTIONS: ReadonlySet<AvatarMotion> = new Set(["hover", "idle"]);
+const PLUSH_MOODS_BUSY: ReadonlySet<AvatarMood> = new Set(["working", "connecting"]);
 
 const HOVER_GROUP = "[data-avatar-hover], button, a, [role='button'], [role='link'], [role='menuitem']";
 
@@ -119,7 +62,7 @@ export function AgentAvatar(props: AgentAvatarProps) {
   );
   const className = () => `agent-avatar agent-avatar-motion-${motion()} ${props.class ?? ""}`;
   const ambientMotion = useAmbientMotion();
-  const breathe = () => (PLUSH_MOODS[mood()].busy && ambientMotion() ? PHOTO_BREATHE : undefined);
+  const breathe = () => (PLUSH_MOODS_BUSY.has(mood()) && ambientMotion() ? PHOTO_BREATHE : undefined);
   const photoStyle = (): Record<string, string> => {
     const amount = breathe();
     return amount ? { ...props.style, "--agent-avatar-breathe": amount } : { ...props.style };
@@ -166,6 +109,18 @@ function AvatarImage(props: { url: string | null; onFailed: () => void }) {
   return <img src={props.url ?? ""} alt="" draggable={false} onError={() => props.onFailed()} />;
 }
 
+let avatarCounter = 0;
+
+const MOOD_FACES: Readonly<Record<AvatarMood, FaunaFace | null>> = {
+  idle: null,
+  working: "think",
+  connecting: "think",
+  waiting: "wide",
+  failed: "sad",
+  responded: "happy",
+  asleep: "blink",
+};
+
 function GeneratedAvatar(props: {
   seed: string;
   hue: AvatarHue | null;
@@ -185,287 +140,67 @@ function GeneratedAvatar(props: {
   style?: Record<string, string> | undefined;
 }) {
   let element: HTMLSpanElement | undefined;
-  const [interacting, setInteracting] = createSignal(false);
+  avatarCounter += 1;
+  const id = `a${avatarCounter}`;
+  const [hovered, setHovered] = createSignal(false);
   const [prefersReduced, setPrefersReduced] = createSignal(prefersReducedMotion());
-  const [onScreen, setOnScreen] = createSignal(true);
-  const reducedMotion = () => prefersReduced() || documentStillFaces();
   const ambientMotion = useAmbientMotion();
-  const cyclesFaces = () => props.workingFaces && props.mood === "working";
-  const [workingFace, setWorkingFace] = createSignal<ExpressionId>(nextWorkingFace(null));
-  const requestedActivity = () =>
-    props.mood === "working" && !props.workingFaces && !reducedMotion() ? props.activity : null;
-  const shownActivity = createHeldActivity(requestedActivity, ACTIVITY_HOLD_MS);
-  const activityMood = () => {
-    const activity = shownActivity();
-    return activity ? ACTIVITY_MOODS[activity] : null;
-  };
-  const plushMood = createMemo((): PlushMood => {
-    if (cyclesFaces()) return { state: "idle", expression: reducedMotion() ? "attentif" : workingFace(), busy: true };
-    return activityMood() ?? PLUSH_MOODS[props.mood];
-  });
   const profile = createMemo(() => bloubAvatarProfile(props.seed, props.hue, props.color));
-  const restingExpression = () => props.expression ?? profile().expression;
-  const hovered = () =>
-    interacting() &&
-    !reducedMotion() &&
-    props.mood === "idle" &&
-    props.shape === undefined &&
-    props.expression === undefined;
-  const [hoverFace, setHoverFace] = createSignal<HoverFace | null>(null);
-  const appearance = createMemo(
-    () => {
-      const hover = hovered() ? hoverFace() : null;
-      return {
-        shape: props.shape ?? profile().shape,
-        color: profile().color,
-        expression: plushMood().expression ?? hover?.expression ?? restingExpression(),
-        state: hover?.state ?? plushMood().state,
-      };
-    },
-    { equals: sameAppearance },
+  const face = createMemo((): FaunaFace => {
+    const moodFace = MOOD_FACES[props.mood];
+    if (moodFace) return moodFace;
+    if (hovered() && props.expression === undefined && props.shape === undefined) return "happy";
+    return faunaFaceForExpression(props.expression ?? profile().expression);
+  });
+  const markup = createMemo(() =>
+    faunaAvatarSvg({
+      fauna: props.fauna ?? faunaForSeed(props.seed),
+      shape: props.shape ?? profile().shape,
+      face: face(),
+      color: props.hue === null && props.color === null ? null : profile().color,
+      id,
+    }),
   );
-  const flat = createMemo(() => avatarStyleForSeed(props.seed) === "flat");
-  const flatAppearance = createMemo(
-    () => {
-      const presentation = avatarMoodPresentation(props.mood);
-      const hover = hovered() ? hoverFace() : null;
-      const stepMood = activityMood();
-      const working = cyclesFaces() ? plushMood().expression : (stepMood?.expression ?? null);
-      const motionState = stepMood?.state === "wide" || stepMood?.state === "wink" ? stepMood.state : null;
-      const state: ShapeSafeStateId = hover?.state === "wink" ? "wink" : (motionState ?? presentation.state);
-      return {
-        shape: props.shape ?? profile().shape,
-        color: profile().color,
-        expression: working ?? presentation.expression ?? hover?.expression ?? restingExpression(),
-        state,
-      };
-    },
-    { equals: sameAppearance },
-  );
-  const flatBreathe = () => {
-    const amount = flat() && ambientMotion() ? avatarMoodPresentation(props.mood).breathe : 0;
-    return amount > 0 ? String(amount) : undefined;
-  };
-  const spanStyle = () => {
-    const amount = flatBreathe();
-    return amount ? { ...props.style, "--agent-avatar-breathe": amount } : props.style;
-  };
-  const animated = () =>
-    (props.followPointer && documentFocused() && onScreen()) ||
-    (plushMood().busy && ambientMotion()) ||
-    (!STATIC_MOTIONS.has(props.motion) && documentFocused()) ||
-    interacting();
-  const frameRate = () =>
-    interacting() || props.followPointer || !STATIC_MOTIONS.has(props.motion) ? AVATAR_FPS : BACKGROUND_AVATAR_FPS;
-
-  createEffect(
-    () => cyclesFaces() && !reducedMotion() && ambientMotion() && onScreen(),
-    (cycling) => {
-      if (!cycling) return;
-      let timer = 0;
-      const schedule = () => {
-        timer = window.setTimeout(
-          () => {
-            setWorkingFace((current) => nextWorkingFace(current));
-            schedule();
-          },
-          WORKING_FACE_MIN_MS + Math.random() * (WORKING_FACE_MAX_MS - WORKING_FACE_MIN_MS),
-        );
-      };
-      schedule();
-      return () => window.clearTimeout(timer);
-    },
-  );
+  const animated = () => ambientMotion() && !prefersReduced() && !documentStillFaces();
+  const phase = () => `${-(props.animationOffset ?? avatarAnimationPhase(props.seed))}s`;
 
   onSettled(() => {
     const media = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     const syncReducedMotion = () => setPrefersReduced(media?.matches ?? false);
     syncReducedMotion();
     media?.addEventListener?.("change", syncReducedMotion);
-    const stopObservingVisibility = element ? observeOnScreen(element, setOnScreen) : undefined;
-
     const group = element?.closest<HTMLElement>(`${HOVER_GROUP}, [tabindex]`);
     const interactionTarget = group?.matches(HOVER_GROUP) ? group : element;
-    const startInteraction = () => {
-      if (!interacting()) setHoverFace((previous) => randomHoverFace(previous, restingExpression()));
-      setInteracting(true);
-    };
-    const stopInteraction = () => setInteracting(false);
-    const startFocusInteraction = (event: FocusEvent) => {
-      if (event.target instanceof Element && event.target.matches(":focus-visible")) startInteraction();
-    };
-    const stopFocusInteraction = (event: FocusEvent) => {
-      if (!(event.relatedTarget instanceof Node) || !interactionTarget?.contains(event.relatedTarget)) {
-        stopInteraction();
-      }
-    };
-    interactionTarget?.addEventListener("pointerenter", startInteraction);
-    interactionTarget?.addEventListener("pointerleave", stopInteraction);
-    interactionTarget?.addEventListener("focusin", startFocusInteraction);
-    interactionTarget?.addEventListener("focusout", stopFocusInteraction);
-
+    const start = () => setHovered(true);
+    const stop = () => setHovered(false);
+    interactionTarget?.addEventListener("pointerenter", start);
+    interactionTarget?.addEventListener("pointerleave", stop);
     return () => {
-      stopObservingVisibility?.();
       media?.removeEventListener?.("change", syncReducedMotion);
-      interactionTarget?.removeEventListener("pointerenter", startInteraction);
-      interactionTarget?.removeEventListener("pointerleave", stopInteraction);
-      interactionTarget?.removeEventListener("focusin", startFocusInteraction);
-      interactionTarget?.removeEventListener("focusout", stopFocusInteraction);
+      interactionTarget?.removeEventListener("pointerenter", start);
+      interactionTarget?.removeEventListener("pointerleave", stop);
     };
   });
-
-  const avatar = () => (
-    <PlushBot
-      size={100}
-      shape={appearance().shape}
-      color={appearance().color}
-      expression={appearance().expression}
-      state={appearance().state}
-      transition={props.transition}
-      paused={!animated()}
-      fps={frameRate()}
-      autoPause
-      initialPhase={props.animationOffset ?? avatarAnimationPhase(props.seed)}
-      follow={props.followPointer}
-      eyeScale={props.eyeScale ?? 1}
-      ariaLabel=""
-      class="bloub-avatar-svg"
-      style={PLUSH_BODY_STYLE}
-    />
-  );
-
-  const flatAvatar = () => (
-    <BloubBot
-      size={100}
-      shape={flatAppearance().shape}
-      color={flatAppearance().color}
-      expression={flatAppearance().expression}
-      state={flatAppearance().state}
-      paused={!animated()}
-      fps={frameRate()}
-      autoPause
-      initialPhase={props.animationOffset ?? avatarAnimationPhase(props.seed)}
-      follow={props.followPointer}
-      ariaLabel=""
-      class="bloub-avatar-svg"
-    />
-  );
-
-  const plushAvatar = () => (
-    <Show
-      when={!reducedMotion()}
-      fallback={
-        <Show when={appearance()} keyed>
-          {(frozen) => (
-            <PlushBot
-              size={100}
-              shape={frozen.shape}
-              color={frozen.color}
-              expression={frozen.expression}
-              state={frozen.state}
-              frozenAt={frozenPose(frozen.state)}
-              eyeScale={props.eyeScale ?? 1}
-              ariaLabel=""
-              class="bloub-avatar-svg"
-              style={PLUSH_BODY_STYLE}
-            />
-          )}
-        </Show>
-      }
-    >
-      {avatar()}
-    </Show>
-  );
-
-  const fauna = createMemo(() => {
-    const look = flat() ? flatAppearance() : appearance();
-    return faunaLayers(props.fauna ?? faunaForSeed(props.seed), look.shape, look.color);
-  });
-  const faunaStyle = () => (flat() ? undefined : PLUSH_BODY_STYLE);
 
   return (
     <span
       ref={element}
-      class={`${props.class} agent-avatar-bloub`}
-      style={spanStyle()}
+      class={`${props.class} agent-avatar-bloub agent-avatar-fauna`}
+      style={props.style}
       data-avatar="generated"
       data-mood={props.mood}
-      data-breathe={flatBreathe()}
+      data-animate={animated() ? "true" : undefined}
       aria-hidden="true"
     >
-      <Show when={flat()} fallback={plushAvatar()}>
-        <Show
-          when={!reducedMotion()}
-          fallback={
-            <Show when={flatAppearance()} keyed>
-              {(frozen) => (
-                <BloubBot
-                  size={100}
-                  shape={frozen.shape}
-                  color={frozen.color}
-                  expression={frozen.expression}
-                  state={frozen.state}
-                  frozenAt={POSES[frozen.state]}
-                  ariaLabel=""
-                  class="bloub-avatar-svg"
-                />
-              )}
-            </Show>
-          }
-        >
-          {flatAvatar()}
-        </Show>
-      </Show>
       <svg
-        class="fauna-layer fauna-layer-back"
-        viewBox={FAUNA_VIEWBOX}
-        style={faunaStyle()}
+        class="fauna-avatar-svg"
+        viewBox={FAUNA_AVATAR_VIEWBOX}
+        style={{ "--fauna-phase": phase() }}
         aria-hidden="true"
-        innerHTML={fauna().back}
-      />
-      <svg
-        class="fauna-layer fauna-layer-front"
-        viewBox={FAUNA_VIEWBOX}
-        style={faunaStyle()}
-        aria-hidden="true"
-        innerHTML={fauna().front}
+        innerHTML={markup()}
       />
     </span>
   );
-}
-
-function randomHoverFace(previous: HoverFace | null, resting: ExpressionId): HoverFace {
-  const choices = HOVER_FACES.filter((face) => face !== previous && face.expression !== resting);
-  return choices[Math.floor(Math.random() * choices.length)] ?? HOVER_WINK;
-}
-
-function nextWorkingFace(current: ExpressionId | null): ExpressionId {
-  const choices = AVATAR_EXPRESSIONS.filter((face) => face !== current);
-  return choices[Math.floor(Math.random() * choices.length)] ?? "attentif";
-}
-
-function createHeldActivity(value: () => AgentStepActivity | null, holdMs: number): () => AgentStepActivity | null {
-  const [shown, setShown] = createSignal<AgentStepActivity | null>(null);
-  let shownAt = 0;
-  createEffect(value, (next) => {
-    const wait = shownAt + holdMs - Date.now();
-    const show = () => {
-      shownAt = Date.now();
-      setShown(next);
-    };
-    if (wait <= 0) {
-      show();
-      return;
-    }
-    const timer = window.setTimeout(show, wait);
-    return () => window.clearTimeout(timer);
-  });
-  return shown;
-}
-
-function sameAppearance<T extends object>(a: T, b: T): boolean {
-  for (const key in a) if (a[key] !== b[key]) return false;
-  return true;
 }
 
 function avatarAnimationPhase(seed: string): number {

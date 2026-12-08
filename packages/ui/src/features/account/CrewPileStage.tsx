@@ -1,6 +1,7 @@
+import { FAUNA } from "@mesthibot/brand/fauna";
+import { FAUNA_AVATAR_VIEWBOX, faunaAvatarSvg, faunaFaceForExpression } from "@mesthibot/brand/fauna-avatar";
 import type { BotExpression, ExpressionId } from "@norbert_bodziony/bloub";
-import { PLUSH_CHARACTER_BY_ID, PlushBot } from "@norbert_bodziony/bloub/plush";
-import { FAUNA, FAUNA_VIEWBOX, faunaLayers } from "@mesthibot/brand/fauna";
+import { PLUSH_CHARACTER_BY_ID } from "@norbert_bodziony/bloub/plush";
 import { createEffect, createSignal, For, onSettled, untrack } from "solid-js";
 import type { CrewFace, CrewFilm, CrewMember, CrewPile } from "./crew-pile";
 
@@ -8,10 +9,14 @@ function restFace(member: CrewMember): BotExpression | undefined {
   return PLUSH_CHARACTER_BY_ID.get(member.character)?.face;
 }
 
-function crewFauna(member: CrewMember, index: number) {
+function crewFauna(member: CrewMember, index: number, expression: BotExpression | ExpressionId): string {
   const character = PLUSH_CHARACTER_BY_ID.get(member.character);
-  const fauna = FAUNA[index % FAUNA.length]?.id ?? "badak";
-  return faunaLayers(fauna, character?.shape ?? "cercle", character?.ink ?? "#ff9a3d");
+  return faunaAvatarSvg({
+    fauna: FAUNA[index % FAUNA.length]?.id ?? "badak",
+    shape: character?.shape ?? "cercle",
+    face: faunaFaceForExpression(typeof expression === "string" ? expression : "neutre"),
+    id: `crew-${member.id}`,
+  });
 }
 
 function crewExpression(member: CrewMember, face: CrewFace): BotExpression | ExpressionId {
@@ -256,12 +261,10 @@ export function CrewPileStage(props: CrewPileStageProps) {
             const index = untrack(position);
             const [face, setFace] = createSignal(pile.startFaces[index]);
             faces[index] = (next) => setFace(next);
-            const crewState = () => face()?.state ?? "idle";
             const expression = () => {
               const current = face();
               return current ? crewExpression(member, current) : (restFace(member) ?? "neutre");
             };
-            const fauna = crewFauna(member, index);
             return (
               <div
                 ref={(element) => {
@@ -283,27 +286,9 @@ export function CrewPileStage(props: CrewPileStageProps) {
                 >
                   <svg
                     class="app-loading-fauna"
-                    data-layer="back"
-                    viewBox={FAUNA_VIEWBOX}
+                    viewBox={FAUNA_AVATAR_VIEWBOX}
                     aria-hidden="true"
-                    innerHTML={fauna.back}
-                  />
-                  <PlushBot
-                    character={member.character}
-                    state={crewState()}
-                    expression={expression()}
-                    size={member.size}
-                    initialPhase={index * 0.7}
-                    autoPause={false}
-                    paused={true}
-                    ariaLabel=""
-                  />
-                  <svg
-                    class="app-loading-fauna"
-                    data-layer="front"
-                    viewBox={FAUNA_VIEWBOX}
-                    aria-hidden="true"
-                    innerHTML={fauna.front}
+                    innerHTML={crewFauna(member, index, expression())}
                   />
                 </div>
               </div>
