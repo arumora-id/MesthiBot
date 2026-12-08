@@ -217,7 +217,7 @@ export class WorkspaceChanges {
       }),
     );
     if (raw === null) return null;
-    const parsed: unknown = JSON.parse(raw);
+    const parsed = JSON.parse(raw);
     return isTurnSnapshot(parsed) ? parsed : null;
   });
 
