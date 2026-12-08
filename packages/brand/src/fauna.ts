@@ -13,7 +13,7 @@ export const FAUNA = [
 
 export type FaunaId = (typeof FAUNA)[number]["id"];
 
-const FAUNA_MARK = "~";
+const FAUNA_SEGMENT = "fauna-";
 
 function isFaunaId(value: string): value is FaunaId {
   return FAUNA.some((entry) => entry.id === value);
@@ -24,15 +24,14 @@ function seedHead(seed: string): string {
 }
 
 export function chosenFauna(seed: string): FaunaId | null {
-  const head = seedHead(seed);
-  const mark = head.lastIndexOf(FAUNA_MARK);
-  if (mark <= 0) return null;
-  const name = head.slice(mark + 1);
+  const segment = seed.split(":")[1];
+  if (!segment?.startsWith(FAUNA_SEGMENT)) return null;
+  const name = segment.slice(FAUNA_SEGMENT.length);
   return isFaunaId(name) ? name : null;
 }
 
 export function faunaSeedBase(agentId: string, fauna: FaunaId | null): string {
-  return fauna ? `${agentId}${FAUNA_MARK}${fauna}` : agentId;
+  return fauna ? `${agentId}:${FAUNA_SEGMENT}${fauna}` : agentId;
 }
 
 export function faunaForSeed(seed: string): FaunaId {
