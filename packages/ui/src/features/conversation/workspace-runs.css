@@ -7,11 +7,25 @@
 }
 
 .workspace-runs-script,
-.workspace-runs-run {
+.workspace-runs-run-main {
   display: flex;
   align-items: center;
   gap: var(--mesthibot-space-2);
   min-width: 0;
+}
+
+.workspace-runs-run {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.workspace-runs-ports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mesthibot-space-2);
+  padding-inline-start: var(--mesthibot-space-3);
 }
 
 .workspace-runs-script {
@@ -38,7 +52,7 @@
   white-space: nowrap;
 }
 
-.workspace-runs-run .workspace-changes-row {
+.workspace-runs-run-main .workspace-changes-row {
   flex: 1;
   min-width: 0;
 }

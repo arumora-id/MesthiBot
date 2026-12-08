@@ -1513,6 +1513,22 @@
     "tr",
     "zh"
   ],
+  "conversation.workspaceRuns.preview": [
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "he",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt",
+    "ru",
+    "tr",
+    "zh"
+  ],
   "conversation.workspaceRuns.refresh": [
     "ar",
     "de",

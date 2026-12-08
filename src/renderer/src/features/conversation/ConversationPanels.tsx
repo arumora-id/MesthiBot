@@ -856,6 +856,14 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
         onStart={workspaceRuns.start}
         onStop={workspaceRuns.stop}
         onSelect={workspaceRuns.select}
+        onPreview={
+          sidePanelPanes().includes("browser")
+            ? (port) => {
+                openSidePanelPane("browser");
+                void openBrowserAddress(`http://localhost:${port}/`, true);
+              }
+            : undefined
+        }
       />
     </Show>
   );

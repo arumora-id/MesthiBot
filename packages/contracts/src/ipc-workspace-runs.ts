@@ -23,6 +23,7 @@ export interface WorkspaceRun {
   exitCode: number | null;
   startedAt: string;
   endedAt: string | null;
+  ports: number[];
 }
 
 export interface WorkspaceRunsState {
@@ -66,13 +67,15 @@ function isWorkspaceRun(value: unknown): value is WorkspaceRun {
     isOneOf(WORKSPACE_RUN_STATUSES, value.status) &&
     (value.exitCode === null || typeof value.exitCode === "number") &&
     isString(value.startedAt) &&
-    (value.endedAt === null || isString(value.endedAt))
+    (value.endedAt === null || isString(value.endedAt)) &&
+    Array.isArray(value.ports) &&
+    value.ports.every((port) => Number.isInteger(port) && port > 0 && port < 65_536)
   );
 }
 
 export function decodeWorkspaceRun(value: unknown): WorkspaceRun {
   if (!isWorkspaceRun(value)) throw new Error("Invalid workspace run response.");
-  return { ...value };
+  return { ...value, ports: [...value.ports] };
 }
 
 export function decodeWorkspaceRunsState(value: unknown): WorkspaceRunsState {

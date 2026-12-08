@@ -8,6 +8,7 @@ import { isDynamicRecord, isString } from "@mesthibot/contracts/runtime-values";
 import { Effect, Schema } from "effect";
 import { causeHelpers } from "./effect-boundary";
 import { isMissingFileError } from "./file-errors";
+import { listeningPorts, portsInText } from "./listening-ports";
 
 export class WorkspaceRunsError extends Schema.TaggedError<WorkspaceRunsError>()("WorkspaceRunsError", {
   cause: Schema.Unknown,
@@ -21,6 +22,9 @@ interface LiveRun {
   log: WriteStream;
   written: number;
   stopping: boolean;
+  logPorts: Set<number>;
+  logTail: string;
+  portsCheckedAt: number;
 }
 
 const MAX_SCRIPTS = 60;
@@ -28,6 +32,8 @@ const MAX_LOG_BYTES = 2 * 1024 * 1024;
 const MAX_RUNS_KEPT = 20;
 const MAX_LOG_READ = 256 * 1024;
 const SCRIPT_NAME = /^[A-Za-z0-9:._-]{1,80}$/u;
+const PORT_CHECK_MS = 2_000;
+const LOG_TAIL = 200;
 
 export interface WorkspaceRunsOptions {
   stateRoot: string;
@@ -82,11 +88,24 @@ export class WorkspaceRuns {
       exitCode: null,
       startedAt: new Date().toISOString(),
       endedAt: null,
+      ports: [],
     };
-    const live: LiveRun = { run, child, log, written: 0, stopping: false };
+    const live: LiveRun = {
+      run,
+      child,
+      log,
+      written: 0,
+      stopping: false,
+      logPorts: new Set(),
+      logTail: "",
+      portsCheckedAt: 0,
+    };
     this.#live.set(runId, live);
     this.#remember(run);
     const write = (chunk: Buffer) => {
+      const text = live.logTail + chunk.toString("utf8");
+      for (const port of portsInText(text)) live.logPorts.add(port);
+      live.logTail = text.slice(-LOG_TAIL);
       if (live.written >= MAX_LOG_BYTES) return;
       const room = MAX_LOG_BYTES - live.written;
       const part = chunk.length > room ? chunk.subarray(0, room) : chunk;
@@ -100,6 +119,7 @@ export class WorkspaceRuns {
       run.exitCode = code;
       run.status = live.stopping ? "stopped" : code === 0 ? "succeeded" : "failed";
       run.endedAt = new Date().toISOString();
+      run.ports = [];
       this.#live.delete(runId);
       log.end();
       this.#onChange?.({ ...run });
@@ -152,8 +172,18 @@ export class WorkspaceRuns {
     });
   });
 
+  readonly refreshPorts = Effect.fn("WorkspaceRuns.refreshPorts")(function* (this: WorkspaceRuns, agentId: string) {
+    const now = Date.now();
+    for (const live of this.#live.values()) {
+      if (live.run.agentId !== agentId || now - live.portsCheckedAt < PORT_CHECK_MS) continue;
+      live.portsCheckedAt = now;
+      const groupId = process.platform === "win32" ? undefined : live.child.pid;
+      live.run.ports = yield* io(() => listeningPorts(groupId, [...live.logPorts]));
+    }
+  });
+
   runs(agentId: string): WorkspaceRun[] {
-    return (this.#history.get(agentId) ?? []).map((run) => ({ ...run }));
+    return (this.#history.get(agentId) ?? []).map((run) => ({ ...run, ports: [...run.ports] }));
   }
 
   ownsRun(agentId: string, runId: string): boolean {

@@ -2,6 +2,7 @@ import {
   type AdminDecoder,
   adminRoute,
   boolean,
+  count,
   fields,
   identifier,
   list,
@@ -34,6 +35,7 @@ const run = fields({
   exitCode: nullable(exitCode),
   startedAt: string(64),
   endedAt: nullable(string(64)),
+  ports: list(count, 8),
 });
 
 const script = fields({

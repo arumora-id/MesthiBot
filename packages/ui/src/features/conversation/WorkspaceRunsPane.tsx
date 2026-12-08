@@ -1,6 +1,6 @@
 import type { WorkspaceRun, WorkspaceRunStatus, WorkspaceRunsState } from "@mesthibot/contracts/ipc";
 import type { AppTextKey } from "@mesthibot/i18n";
-import { Button, Play, Square } from "@mesthibot/ui";
+import { Button, Globe2, Play, Square } from "@mesthibot/ui";
 import { useText } from "@mesthibot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
@@ -19,6 +19,7 @@ export interface WorkspaceRunsPaneProps {
   onStart: (scriptId: string) => void;
   onStop: (runId: string) => void;
   onSelect: (runId: string) => void;
+  onPreview?: ((port: number) => void) | undefined;
 }
 
 const STATUS_LABELS = {
@@ -92,29 +93,43 @@ export function WorkspaceRunsPane(props: WorkspaceRunsPaneProps) {
               <For each={runs()}>
                 {(run) => (
                   <li class="workspace-runs-run">
-                    <Button
-                      variant="ghost"
-                      class="workspace-changes-row"
-                      aria-current={props.selectedRunId === run.runId ? "true" : undefined}
-                      onClick={() => props.onSelect(run.runId)}
-                    >
-                      <span class="workspace-runs-status" data-status={run.status}>
-                        {t(STATUS_LABELS[run.status])}
-                      </span>
-                      <span class="workspace-changes-path">{run.command}</span>
-                      <span class="workspace-runs-time">{runTime(run)}</span>
-                    </Button>
-                    <Show when={props.canRun && run.status === "running"}>
+                    <div class="workspace-runs-run-main">
                       <Button
                         variant="ghost"
-                        size="sm"
-                        disabled={props.busy}
-                        aria-label={t("conversation.workspaceRuns.stop")}
-                        title={t("conversation.workspaceRuns.stop")}
-                        onClick={() => props.onStop(run.runId)}
+                        class="workspace-changes-row"
+                        aria-current={props.selectedRunId === run.runId ? "true" : undefined}
+                        onClick={() => props.onSelect(run.runId)}
                       >
-                        <Square aria-hidden="true" />
+                        <span class="workspace-runs-status" data-status={run.status}>
+                          {t(STATUS_LABELS[run.status])}
+                        </span>
+                        <span class="workspace-changes-path">{run.command}</span>
+                        <span class="workspace-runs-time">{runTime(run)}</span>
                       </Button>
+                      <Show when={props.canRun && run.status === "running"}>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          disabled={props.busy}
+                          aria-label={t("conversation.workspaceRuns.stop")}
+                          title={t("conversation.workspaceRuns.stop")}
+                          onClick={() => props.onStop(run.runId)}
+                        >
+                          <Square aria-hidden="true" />
+                        </Button>
+                      </Show>
+                    </div>
+                    <Show when={props.onPreview && run.status === "running" && run.ports.length > 0}>
+                      <div class="workspace-runs-ports">
+                        <For each={run.ports}>
+                          {(port) => (
+                            <Button variant="secondary" size="sm" onClick={() => props.onPreview?.(port)}>
+                              <Globe2 aria-hidden="true" />
+                              {t("conversation.workspaceRuns.preview", { port: String(port) })}
+                            </Button>
+                          )}
+                        </For>
+                      </div>
                     </Show>
                   </li>
                 )}

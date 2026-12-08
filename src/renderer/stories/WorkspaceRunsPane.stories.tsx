@@ -19,6 +19,7 @@ const state: WorkspaceRunsState = {
       exitCode: null,
       startedAt: "2026-12-08T03:12:40.000Z",
       endedAt: null,
+      ports: [5173],
     },
     {
       runId: "run-2",
@@ -29,6 +30,7 @@ const state: WorkspaceRunsState = {
       exitCode: 1,
       startedAt: "2026-12-08T03:10:05.000Z",
       endedAt: "2026-12-08T03:10:19.000Z",
+      ports: [],
     },
     {
       runId: "run-1",
@@ -39,6 +41,7 @@ const state: WorkspaceRunsState = {
       exitCode: 0,
       startedAt: "2026-12-08T03:08:00.000Z",
       endedAt: "2026-12-08T03:08:31.000Z",
+      ports: [],
     },
   ],
 };
@@ -67,6 +70,7 @@ const meta = {
     onStart: () => undefined,
     onStop: () => undefined,
     onSelect: () => undefined,
+    onPreview: () => undefined,
   },
   render: (args) => (
     <div style={{ display: "flex", height: "640px", width: "420px" }}>

@@ -34,6 +34,7 @@ export function createWorkspaceRunsAccess(
     async state(agentId) {
       const agent = agentFor(agentId);
       const scripts = await runCauseEffect(runs.listScripts(agent.workspacePath));
+      await runCauseEffect(runs.refreshPorts(agent.id));
       return { scripts, runs: runs.runs(agent.id) };
     },
     async start(agentId, scriptId) {

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
+import { createServer, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { AgentSummary, WorkspaceRun } from "@mesthibot/contracts/ipc";
@@ -81,10 +82,41 @@ try {
   assert.equal((await finished(viaAccess.runId)).status, "succeeded");
   assert.match(await access.log("agent-b", viaAccess.runId), /make-ok/);
 
+  const listen = (server: Server) =>
+    new Promise<number>((done) =>
+      server.listen(0, "127.0.0.1", () => {
+        const address = server.address();
+        done(typeof address === "object" && address ? address.port : 0);
+      }),
+    );
+  const outsider = createServer((_request, response) => response.end("outsider"));
+  const outsiderPort = await listen(outsider);
+  const probe = createServer();
+  const servePort = await listen(probe);
+  await new Promise((done) => probe.close(done));
+  writeFileSync(
+    join(root, "server.js"),
+    `require("node:http").createServer((q, s) => s.end("preview")).listen(${servePort}, "127.0.0.1", () => console.log("ready on http://localhost:${servePort}/"));\n`,
+  );
+  writeFileSync(join(root, "package.json"), JSON.stringify({ scripts: { serve: "node server.js" } }));
+  const serve = await access.start("agent-a", "npm:serve");
+  const serveDone = finished(serve.runId);
+  let detected: number[] = [];
+  for (let attempt = 0; attempt < 40 && !detected.includes(servePort); attempt += 1) {
+    await new Promise((done) => setTimeout(done, 500));
+    detected = (await access.state("agent-a")).runs.find((run) => run.runId === serve.runId)?.ports ?? [];
+  }
+  assert.deepEqual(detected, [servePort]);
+  assert.equal(detected.includes(outsiderPort), false);
+  assert.equal(await access.stop("agent-a", serve.runId), true);
+  assert.equal((await serveDone).status, "stopped");
+  assert.deepEqual((await access.state("agent-a")).runs.find((run) => run.runId === serve.runId)?.ports, []);
+  outsider.close();
+
   mkdirSync(OUT, { recursive: true });
   writeFileSync(
     join(OUT, "report.json"),
-    `${JSON.stringify({ ok: true, scripts: ids, runs: runs.runs("agent-a").map((run) => [run.scriptId, run.status, run.exitCode]) }, null, 2)}\n`,
+    `${JSON.stringify({ ok: true, scripts: ids, preview: { servePort }, runs: runs.runs("agent-a").map((run) => [run.scriptId, run.status, run.exitCode]) }, null, 2)}\n`,
   );
   process.stdout.write(`workspace runs e2e passed: ${join(OUT, "report.json")}\n`);
 } finally {

@@ -3175,10 +3175,11 @@ export function createMockMesthiBot(options: MockMesthiBotOptions = {}): MockMes
           exitCode: null,
           startedAt: new Date().toISOString(),
           endedAt: null,
+          ports: script.id === "npm:dev" ? [5173] : [],
         };
         mockWorkspaceRuns.unshift(run);
         setTimeout(() => {
-          if (run.status !== "running") return;
+          if (run.status !== "running" || script.id === "npm:dev") return;
           run.status = "succeeded";
           run.exitCode = 0;
           run.endedAt = new Date().toISOString();
@@ -3190,6 +3191,7 @@ export function createMockMesthiBot(options: MockMesthiBotOptions = {}): MockMes
         if (run?.status !== "running") return { stopped: false };
         run.status = "stopped";
         run.endedAt = new Date().toISOString();
+        run.ports = [];
         return { stopped: true };
       },
       workspaceRunLog: async (input: { agentId: string; runId: string }) => {

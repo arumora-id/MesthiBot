@@ -110,6 +110,7 @@ export const messages = defineMessages("conversation", {
   "conversation.workspaceRuns.failed": "Failed",
   "conversation.workspaceRuns.stopped": "Stopped",
   "conversation.workspaceRuns.noOutput": "No output yet.",
+  "conversation.workspaceRuns.preview": "Open preview :{port}",
   "conversation.threads.new": "New thread",
   "conversation.threads.all": "All threads",
   "conversation.threads.empty": "No threads yet",
