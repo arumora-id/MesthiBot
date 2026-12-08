@@ -26,7 +26,7 @@
     },
     "android": {
       "package": "com.mesthi.mesthibot.mobile",
-      "versionCode": 3,
+      "versionCode": 4,
       "icon": "./assets/icons/app-icon.png",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icons/android-adaptive-eyes.png",
