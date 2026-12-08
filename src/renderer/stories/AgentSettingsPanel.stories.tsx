@@ -54,6 +54,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Working: Story = { args: { working: true } };
+export const ShuffleAnimals: Story = {
+  args: {
+    agents: [
+      STORY_AGENT,
+      { ...STORY_AGENT, id: "agent-story-two", name: "Nara", avatarSeed: "agent-story-two" },
+      { ...STORY_AGENT, id: "agent-story-three", name: "Doku", avatarSeed: "agent-story-three" },
+    ],
+  },
+};
 export const FastMode: Story = {
   args: {
     agent: { ...STORY_AGENT, provider: "codex", model: "gpt-6-luna", reasoningEffort: "high", fastMode: true },

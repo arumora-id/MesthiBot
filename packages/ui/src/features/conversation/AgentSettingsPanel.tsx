@@ -1,4 +1,5 @@
-import type { ExpressionId } from "@norbert_bodziony/bloub";
+import { chosenFauna, FAUNA, type FaunaId, faunaForSeed, faunaSeedBase } from "@mesthibot/brand/fauna";
+import { shuffleFaunaForAgents } from "@mesthibot/brand/fauna-shuffle";
 import {
   agentProviderDescriptor,
   agentProviderName,
@@ -69,7 +70,6 @@ import {
   Text,
   toast,
 } from "@mesthibot/ui";
-import { chosenFauna, FAUNA, type FaunaId, faunaForSeed, faunaSeedBase } from "@mesthibot/brand/fauna";
 import { normalizeAvatarFile } from "@mesthibot/ui/avatar-image";
 import {
   AVATAR_COLOR_CHOICES,
@@ -106,6 +106,7 @@ import {
   type BrowserProfileSelectProfile,
 } from "@mesthibot/ui/features/browser/BrowserProfileSelect";
 import { errorReference } from "@mesthibot/user-errors";
+import type { ExpressionId } from "@norbert_bodziony/bloub";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,
@@ -148,6 +149,7 @@ export type AgentRuntimeSettingsPatch =
 
 export interface AgentSettingsPanelProps {
   agent: AgentProfile;
+  agents?: readonly AgentProfile[] | undefined;
   runtimeSettings: AgentRuntimeSettings;
   agentStatus: AgentStatus;
   modelOptions: ClientAgentModelOption[];
@@ -273,6 +275,7 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
   const agentDefaults = () => props.agentDefaults ?? DEFAULT_AGENT_DEFAULTS;
   const [newChatOpen, setNewChatOpen] = createSignal(false);
   const [deleteHistoryOpen, setDeleteHistoryOpen] = createSignal(false);
+  const [animalShuffle, setAnimalShuffle] = createSignal<"idle" | "confirm" | "busy">("idle");
   const [agentToDelete, setAgentToDelete] = createSignal<AgentProfile | null>(null);
   const [draft, setDraft] = createStore<AgentSettingsDraft>({
     avatar: {
@@ -733,6 +736,21 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
     await saveAgentPatch(hue === undefined ? { avatarSeed: seed } : { avatarSeed: seed, avatarHue: hue });
   }
 
+  const shuffleTargetCount = () => (props.agents ?? []).filter((agent) => agent.avatarUrl === null).length;
+
+  async function shuffleAllAnimals(): Promise<void> {
+    setAnimalShuffle("busy");
+    try {
+      for (const update of shuffleFaunaForAgents(props.agents ?? [])) {
+        const patch: Omit<UpdateAgentInput, "agentId"> = { avatarSeed: update.avatarSeed, avatarHue: update.avatarHue };
+        if (update.avatarColor === null) patch.avatarColor = null;
+        if (!(await saveAgentPatch(patch, update.agentId))) break;
+      }
+    } finally {
+      setAnimalShuffle("idle");
+    }
+  }
+
   async function selectAvatarFace(change: {
     shape?: SupportedAvatarSilhouetteId;
     expression?: ExpressionId;
@@ -1183,6 +1201,44 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
                     <div class="avatar-editor-heading">
                       <span>{t("agentSettings.avatar.animal")}</span>
                     </div>
+                    <Show when={shuffleTargetCount() > 1}>
+                      <div class="avatar-animal-shuffle">
+                        <Show
+                          when={animalShuffle() !== "idle"}
+                          fallback={
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              type="button"
+                              onClick={() => setAnimalShuffle("confirm")}
+                            >
+                              {t("agentSettings.avatar.animalShuffle")}
+                            </Button>
+                          }
+                        >
+                          <p class="avatar-animal-shuffle-note">
+                            {t("agentSettings.avatar.animalShuffleConfirm", { count: shuffleTargetCount() })}
+                          </p>
+                          <Button
+                            size="sm"
+                            type="button"
+                            disabled={animalShuffle() === "busy"}
+                            onClick={() => void shuffleAllAnimals()}
+                          >
+                            {t("agentSettings.avatar.animalShuffleYes")}
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            type="button"
+                            disabled={animalShuffle() === "busy"}
+                            onClick={() => setAnimalShuffle("idle")}
+                          >
+                            {t("agentSettings.avatar.animalShuffleCancel")}
+                          </Button>
+                        </Show>
+                      </div>
+                    </Show>
                     <fieldset
                       class="avatar-face-grid avatar-shape-grid"
                       aria-label={t("agentSettings.avatar.animalLabel")}
@@ -1215,11 +1271,15 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
                             type="button"
                             class={[
                               "avatar-face-choice",
-                              { "avatar-choice-selected": !avatarUrl() && chosenFauna(draft.avatar.seed) === animal.id },
+                              {
+                                "avatar-choice-selected": !avatarUrl() && chosenFauna(draft.avatar.seed) === animal.id,
+                              },
                             ]}
                             aria-label={t(FAUNA_LABELS[animal.id])}
                             title={t(FAUNA_LABELS[animal.id])}
-                            aria-pressed={!avatarUrl() && chosenFauna(draft.avatar.seed) === animal.id ? "true" : "false"}
+                            aria-pressed={
+                              !avatarUrl() && chosenFauna(draft.avatar.seed) === animal.id ? "true" : "false"
+                            }
                             data-cuelume-tap="select"
                             onClick={() => void selectAvatarFace({ fauna: animal.id })}
                           >

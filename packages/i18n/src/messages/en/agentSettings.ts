@@ -136,6 +136,13 @@ export const messages = defineMessages("agentSettings", {
   "agentSettings.avatar.animal": "Animal",
   "agentSettings.avatar.animalLabel": "Avatar animal",
   "agentSettings.avatar.animalAuto": "Automatic animal",
+  "agentSettings.avatar.animalShuffle": "Shuffle animals for all agents",
+  "agentSettings.avatar.animalShuffleConfirm": {
+    one: "Give {count} agent a new animal and color?",
+    other: "Give {count} agents different animals and colors?",
+  },
+  "agentSettings.avatar.animalShuffleYes": "Shuffle",
+  "agentSettings.avatar.animalShuffleCancel": "Cancel",
   "agentSettings.avatar.animal.komodo": "Komodo dragon",
   "agentSettings.avatar.animal.orangutan": "Orangutan",
   "agentSettings.avatar.animal.tarsius": "Tarsier",
