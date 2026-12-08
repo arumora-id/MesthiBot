@@ -131,6 +131,7 @@ import { vaultIpcHandlers } from "./ipc/vault-handlers";
 import { voiceIpcHandlers } from "./ipc/voice-handlers";
 import { workflowIpcHandlers } from "./ipc/workflow-handlers";
 import { workspaceChangesIpcHandlers } from "./ipc/workspace-changes-handlers";
+import { workspaceRunsIpcHandlers } from "./ipc/workspace-runs-handlers";
 import { KeepAwake } from "./keep-awake";
 import { stopAppImageCrashpadHandlerAtExit } from "./linux-appimage-crashpad";
 import { relaunchApp } from "./linux-appimage-relaunch";
@@ -199,6 +200,7 @@ import { placeWindowButtons } from "./window-buttons";
 import { clearEarlierWindowsNotifications } from "./windows-notification-history";
 import { restartOutsideWindowsPackage } from "./windows-package-restart";
 import { createWorkspaceChangesAccess } from "./workspace-changes-access";
+import { createWorkspaceRunsAccess } from "./workspace-runs-access";
 
 guardConsoleOutput([process.stdout, process.stderr], () => {
   if (!app.isPackaged) app.quit();
@@ -749,6 +751,7 @@ function registerIpcHandlers({
   agentDefaultsSettings,
   agentFolders,
   workspaceChanges,
+  workspaceRuns,
   channelFolders,
   agentInstructions,
   browserProfiles,
@@ -924,6 +927,10 @@ function registerIpcHandlers({
     ...skillIpcHandlers({ skills, getMainWindow: getDialogParent, translate: language.translate }),
     ...workspaceChangesIpcHandlers({
       access: createWorkspaceChangesAccess(workspaceChanges, () => service.listAgents()),
+      remoteServers,
+    }),
+    ...workspaceRunsIpcHandlers({
+      access: createWorkspaceRunsAccess(workspaceRuns, () => service.listAgents()),
       remoteServers,
     }),
     ...agentFolderIpcHandlers({
@@ -2086,6 +2093,7 @@ function prepareForShutdown(deadlineMs = SHUTDOWN_DEADLINE_MS): Promise<void> {
       hideWindowsForQuit();
       services?.dynamicIsland.destroy();
       services?.agentDock.destroy();
+      services?.workspaceRuns.stopAll();
       macHapticFeedback.destroy();
       await teardown.runAll();
       if (serverSafeMode) await Effect.runPromise(serverSafeMode.stop);

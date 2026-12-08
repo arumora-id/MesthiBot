@@ -82,6 +82,10 @@ import {
   decodeWorkspaceCommitResult,
   decodeWorkspaceDirectory,
   decodeWorkspaceFileDiff,
+  decodeWorkspaceRun,
+  decodeWorkspaceRunLog,
+  decodeWorkspaceRunStopResult,
+  decodeWorkspaceRunsState,
   decodeWorkspaceTurnChanges,
   decodeWorkspaceUndoResult,
   isAccountUsage,
@@ -97,6 +101,9 @@ import {
   isSidebarLayoutSnapshot,
   isTeamPresenceSnapshot,
   type WorkspaceCommitResult,
+  type WorkspaceRun,
+  type WorkspaceRunStopResult,
+  type WorkspaceRunsState,
   type WorkspaceTurnChanges,
   type WorkspaceUndoResult,
   withFastServiceTiers,
@@ -262,6 +269,7 @@ import {
   WORKSPACE_DIRECTORY_ROUTES,
 } from "@mesthibot/contracts/team-protocol/workspace-directory-v1";
 import { WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-only-process-limit-v1";
+import { WORKSPACE_RUNS_CAPABILITY, WORKSPACE_RUNS_ROUTES } from "@mesthibot/contracts/team-protocol/workspace-runs-v1";
 import { runTeamEffect } from "@mesthibot/team-client";
 import { bytesToBase64 } from "@mesthibot/team-client/base64";
 import { createRemoteBrowserView, type RemoteBrowserView } from "@mesthibot/team-client/browser-view";
@@ -463,6 +471,10 @@ export interface WebWorkspaceRuntime {
   workspaceFileDiff(agentId: string, path: string): Promise<string>;
   undoWorkspaceTurn(agentId: string, turnId: string): Promise<WorkspaceUndoResult>;
   commitWorkspace(agentId: string, message: string): Promise<WorkspaceCommitResult>;
+  workspaceRunsState(agentId: string): Promise<WorkspaceRunsState>;
+  startWorkspaceRun(agentId: string, scriptId: string): Promise<WorkspaceRun>;
+  stopWorkspaceRun(agentId: string, runId: string): Promise<WorkspaceRunStopResult>;
+  workspaceRunLog(agentId: string, runId: string): Promise<string>;
   listHiddenAgents?: () => Promise<HiddenAgentsSnapshot>;
   setAgentHidden?: (input: SetAgentHiddenInput) => Promise<HiddenAgentsSnapshot>;
   listAgentColors?: () => Promise<AgentColors>;
@@ -872,6 +884,16 @@ export function createWebWorkspaceRuntime(
   ): Promise<T> {
     if (!capabilities.includes(WORKSPACE_CHANGES_CAPABILITY))
       throw new Error(currentText().t("error.team.workspaceChangesUnsupported"));
+    return decode(await request("POST", path, body));
+  }
+
+  async function workspaceRunsRequest<T>(
+    path: string,
+    body: Record<string, string>,
+    decode: (value: unknown) => T,
+  ): Promise<T> {
+    if (!capabilities.includes(WORKSPACE_RUNS_CAPABILITY))
+      throw new Error(currentText().t("error.team.workspaceRunsUnsupported"));
     return decode(await request("POST", path, body));
   }
 
@@ -1731,6 +1753,18 @@ export function createWebWorkspaceRuntime(
       workspaceChangesRequest(WORKSPACE_CHANGES_ROUTES.undo, { agentId, turnId }, decodeWorkspaceUndoResult),
     commitWorkspace: (agentId, message) =>
       workspaceChangesRequest(WORKSPACE_CHANGES_ROUTES.commit, { agentId, message }, decodeWorkspaceCommitResult),
+    workspaceRunsState: (agentId) =>
+      workspaceRunsRequest(WORKSPACE_RUNS_ROUTES.state, { agentId }, decodeWorkspaceRunsState),
+    startWorkspaceRun: (agentId, scriptId) =>
+      workspaceRunsRequest(WORKSPACE_RUNS_ROUTES.start, { agentId, scriptId }, (value) =>
+        decodeWorkspaceRun(isDynamicRecord(value) ? value.run : undefined),
+      ),
+    stopWorkspaceRun: (agentId, runId) =>
+      workspaceRunsRequest(WORKSPACE_RUNS_ROUTES.stop, { agentId, runId }, decodeWorkspaceRunStopResult),
+    workspaceRunLog: (agentId, runId) =>
+      workspaceRunsRequest(WORKSPACE_RUNS_ROUTES.log, { agentId, runId }, (value) =>
+        decodeWorkspaceRunLog(isDynamicRecord(value) ? value.log : undefined),
+      ),
     listHiddenAgents: () => runTeamEffect(listHiddenAgents(teamApi).pipe(Effect.mapError((error) => error.cause))),
     setAgentHidden: (input) =>
       runTeamEffect(setAgentHidden(teamApi, input).pipe(Effect.mapError((error) => error.cause))),

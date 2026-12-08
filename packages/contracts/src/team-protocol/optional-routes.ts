@@ -193,6 +193,7 @@ import { WORKFLOWS_SUNRA_CODECS } from "./workflows-sunra-v1";
 import { WORKFLOWS_CODECS } from "./workflows-v1";
 import { WORKSPACE_CHANGES_CODECS } from "./workspace-changes-v1";
 import { WORKSPACE_DIRECTORY_CODECS } from "./workspace-directory-v1";
+import { WORKSPACE_RUNS_CODECS } from "./workspace-runs-v1";
 
 export type { OptionalRouteCodec } from "./admin-wire";
 
@@ -255,6 +256,7 @@ const CODECS: ReadonlyMap<string, OptionalRouteCodec> = new Map([
   ...HOSTED_SITES_CODECS,
   ...WORKSPACE_DIRECTORY_CODECS,
   ...WORKSPACE_CHANGES_CODECS,
+  ...WORKSPACE_RUNS_CODECS,
   ...AGENT_HOST_SETTINGS_CODECS,
   ...AGENT_BACKUP_MODELS_CODECS,
   ...AGENT_TASK_LIMIT_CODECS,

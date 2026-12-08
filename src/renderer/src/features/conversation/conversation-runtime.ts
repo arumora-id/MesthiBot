@@ -52,7 +52,14 @@ export interface ConversationRuntime {
     Partial<
       Pick<
         MesthiBotDesktopApi["agent"],
-        "latestWorkspaceChanges" | "workspaceFileDiff" | "undoWorkspaceTurn" | "commitWorkspace"
+        | "latestWorkspaceChanges"
+        | "workspaceFileDiff"
+        | "undoWorkspaceTurn"
+        | "commitWorkspace"
+        | "workspaceRunsState"
+        | "startWorkspaceRun"
+        | "stopWorkspaceRun"
+        | "workspaceRunLog"
       >
     >;
   browser: Pick<

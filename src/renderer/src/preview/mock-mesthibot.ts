@@ -200,6 +200,8 @@ import {
   type UpdateQueuedMessageInput,
   type UpdateStatus,
   type WorkspaceDirectory,
+  type WorkspaceRun,
+  type WorkspaceScript,
 } from "@mesthibot/contracts/ipc";
 import { ACTIVE_QUEUE_STATUSES } from "@mesthibot/contracts/team-protocol/agent-active-queues-v1";
 import { sourceText } from "@mesthibot/i18n/source";
@@ -420,6 +422,13 @@ function mockFilePreview(path: string, fallbackName: string): FilePreview {
     }
   );
 }
+
+const MOCK_WORKSPACE_SCRIPTS: WorkspaceScript[] = [
+  { id: "npm:dev", label: "dev", command: "bun run dev", source: "package.json" },
+  { id: "npm:build", label: "build", command: "bun run build", source: "package.json" },
+  { id: "npm:test", label: "test", command: "bun run test", source: "package.json" },
+];
+const mockWorkspaceRuns: WorkspaceRun[] = [];
 
 function mockWorkspaceDirectory(path: string): WorkspaceDirectory {
   const folder = path.replace(/\/+$/u, "") || ".";
@@ -3150,6 +3159,46 @@ export function createMockMesthiBot(options: MockMesthiBotOptions = {}): MockMes
         `diff --git a/${input.path} b/${input.path}\n--- a/${input.path}\n+++ b/${input.path}\n@@ -1 +1 @@\n-export const answer = 41;\n+export const answer = 42;\n`,
       undoWorkspaceTurn: async () => ({ restored: 3 }),
       commitWorkspace: async () => ({ commit: "0123456789abcdef0123456789abcdef01234567" }),
+      workspaceRunsState: async (agentId: string) => ({
+        scripts: MOCK_WORKSPACE_SCRIPTS,
+        runs: mockWorkspaceRuns.filter((run) => run.agentId === agentId).map((run) => ({ ...run })),
+      }),
+      startWorkspaceRun: async (input: { agentId: string; scriptId: string }) => {
+        const script = MOCK_WORKSPACE_SCRIPTS.find((candidate) => candidate.id === input.scriptId);
+        if (!script) throw new Error("The script is not in this workspace.");
+        const run: WorkspaceRun = {
+          runId: `mock-run-${mockWorkspaceRuns.length + 1}`,
+          agentId: input.agentId,
+          scriptId: script.id,
+          command: script.command,
+          status: "running",
+          exitCode: null,
+          startedAt: new Date().toISOString(),
+          endedAt: null,
+        };
+        mockWorkspaceRuns.unshift(run);
+        setTimeout(() => {
+          if (run.status !== "running") return;
+          run.status = "succeeded";
+          run.exitCode = 0;
+          run.endedAt = new Date().toISOString();
+        }, 3_000);
+        return { ...run };
+      },
+      stopWorkspaceRun: async (input: { agentId: string; runId: string }) => {
+        const run = mockWorkspaceRuns.find((candidate) => candidate.runId === input.runId);
+        if (run?.status !== "running") return { stopped: false };
+        run.status = "stopped";
+        run.endedAt = new Date().toISOString();
+        return { stopped: true };
+      },
+      workspaceRunLog: async (input: { agentId: string; runId: string }) => {
+        const run = mockWorkspaceRuns.find((candidate) => candidate.runId === input.runId);
+        if (!run) return "";
+        return run.status === "running"
+          ? `$ ${run.command}\nCompiling…\n`
+          : `$ ${run.command}\nCompiling…\nDone in 2.4s.\n`;
+      },
       sendMessage: async (input: SendMessageInput) => {
         if (input.taskId)
           return runTaskTurn(findTask(input.agentId, input.taskId), input.text, input.replyToMessageId ?? null);

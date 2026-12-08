@@ -177,6 +177,7 @@ interface HostServiceOptions {
   agentTasks?: ForwardedApiOptions["agentTasks"];
   browserProfiles?: ForwardedApiOptions["browserProfiles"];
   workspaceChanges?: ForwardedApiOptions["workspaceChanges"];
+  workspaceRuns?: ForwardedApiOptions["workspaceRuns"];
   admin?: ForwardedApiOptions["admin"];
   focusUse?: ForwardedApiOptions["focusUse"];
   appVersion: string;
@@ -528,6 +529,7 @@ export class HostService extends EventEmitter<HostEvents> {
       ...(options.agentTasks === undefined ? {} : { agentTasks: options.agentTasks }),
       ...(options.browserProfiles === undefined ? {} : { browserProfiles: options.browserProfiles }),
       ...(options.workspaceChanges === undefined ? {} : { workspaceChanges: options.workspaceChanges }),
+      ...(options.workspaceRuns === undefined ? {} : { workspaceRuns: options.workspaceRuns }),
       admin: {
         ...options.admin,
         identity: { updateIdentity: (input) => this.updateIdentity(input).pipe(Effect.asVoid) },

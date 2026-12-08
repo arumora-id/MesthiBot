@@ -1,0 +1,83 @@
+import type { WorkspaceRunsState } from "@mesthibot/contracts/ipc";
+import { WorkspaceRunsPane } from "@mesthibot/ui/features/conversation/WorkspaceRunsPane";
+import type { Meta, StoryObj } from "storybook-solidjs-vite";
+
+const state: WorkspaceRunsState = {
+  scripts: [
+    { id: "npm:dev", label: "dev", command: "bun run dev", source: "package.json" },
+    { id: "npm:build", label: "build", command: "bun run build", source: "package.json" },
+    { id: "npm:test", label: "test", command: "bun run test", source: "package.json" },
+    { id: "make:migrate", label: "migrate", command: "make migrate", source: "Makefile" },
+  ],
+  runs: [
+    {
+      runId: "run-3",
+      agentId: "agent-dev",
+      scriptId: "npm:dev",
+      command: "bun run dev",
+      status: "running",
+      exitCode: null,
+      startedAt: "2026-12-08T03:12:40.000Z",
+      endedAt: null,
+    },
+    {
+      runId: "run-2",
+      agentId: "agent-dev",
+      scriptId: "npm:test",
+      command: "bun run test",
+      status: "failed",
+      exitCode: 1,
+      startedAt: "2026-12-08T03:10:05.000Z",
+      endedAt: "2026-12-08T03:10:19.000Z",
+    },
+    {
+      runId: "run-1",
+      agentId: "agent-dev",
+      scriptId: "npm:build",
+      command: "bun run build",
+      status: "succeeded",
+      exitCode: 0,
+      startedAt: "2026-12-08T03:08:00.000Z",
+      endedAt: "2026-12-08T03:08:31.000Z",
+    },
+  ],
+};
+
+const log = [
+  "$ vite --host 0.0.0.0",
+  "",
+  "  VITE v7.1.2  ready in 412 ms",
+  "",
+  "  ➜  Local:   http://localhost:5173/",
+  "  ➜  Network: http://10.0.0.12:5173/",
+].join("\n");
+
+const meta = {
+  title: "Workspace/RunPane",
+  component: WorkspaceRunsPane,
+  parameters: { layout: "fullscreen" },
+  args: {
+    state,
+    error: null,
+    selectedRunId: "run-3",
+    log,
+    busy: false,
+    canRun: true,
+    onRefresh: () => undefined,
+    onStart: () => undefined,
+    onStop: () => undefined,
+    onSelect: () => undefined,
+  },
+  render: (args) => (
+    <div style={{ display: "flex", height: "640px", width: "420px" }}>
+      <WorkspaceRunsPane {...args} />
+    </div>
+  ),
+} satisfies Meta<typeof WorkspaceRunsPane>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Running: Story = {};
+export const NoScripts: Story = { args: { state: { scripts: [], runs: [] }, selectedRunId: null, log: null } };
+export const ReadOnlyMember: Story = { args: { canRun: false } };

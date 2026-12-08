@@ -128,6 +128,10 @@ export function mockWebRuntimeFor(mock: MockMesthiBotControls, events: WebRuntim
     workspaceFileDiff: (agentId, path) => agent.workspaceFileDiff({ agentId, path }),
     undoWorkspaceTurn: (agentId, turnId) => agent.undoWorkspaceTurn({ agentId, turnId }),
     commitWorkspace: (agentId, message) => agent.commitWorkspace({ agentId, message }),
+    workspaceRunsState: (agentId) => agent.workspaceRunsState(agentId),
+    startWorkspaceRun: (agentId, scriptId) => agent.startWorkspaceRun({ agentId, scriptId }),
+    stopWorkspaceRun: (agentId, runId) => agent.stopWorkspaceRun({ agentId, runId }),
+    workspaceRunLog: (agentId, runId) => agent.workspaceRunLog({ agentId, runId }),
     react: (input) => agent.setMessageReaction(input),
     setAvatar: async (agentId, image) => {
       await agent.setAvatar({ agentId, image });

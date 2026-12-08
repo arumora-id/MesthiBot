@@ -5,6 +5,7 @@ import { BROWSER_PROFILES_CAPABILITY } from "@mesthibot/contracts/team-protocol/
 import { ROUTINE_RUN_COMMAND_CAPABILITY } from "@mesthibot/contracts/team-protocol/routine-run-command-v1";
 import { WORKSPACE_CHANGES_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-changes-v1";
 import { WORKSPACE_DIRECTORY_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-directory-v1";
+import { WORKSPACE_RUNS_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-runs-v1";
 import { classifyFailure } from "@mesthibot/telemetry";
 import { PanelResizer } from "@mesthibot/ui/components/PanelResizer";
 import { settingsPanelMaxWidth } from "@mesthibot/ui/components/SettingsPanel";
@@ -28,6 +29,7 @@ import { SubagentPanel } from "@mesthibot/ui/features/conversation/Subagents";
 import { ThreadsPane } from "@mesthibot/ui/features/conversation/threads/ThreadsPane";
 import { VoicePill } from "@mesthibot/ui/features/conversation/VoicePill";
 import { WorkspaceChangesPane } from "@mesthibot/ui/features/conversation/WorkspaceChangesPane";
+import { WorkspaceRunsPane } from "@mesthibot/ui/features/conversation/WorkspaceRunsPane";
 import { McpSignInRelayDialog } from "@mesthibot/ui/features/settings/McpSignInPage";
 import { useText } from "@mesthibot/ui/text";
 import { actionToast } from "../../action-toast";
@@ -76,6 +78,7 @@ import { MAX_SIDE_SPLITS } from "./stores/panels-store";
 import type { VoiceConversationKind } from "./stores/voice-session-store";
 import { useVoiceTalkKey } from "./voice-talk-key";
 import { setVoiceTalkMode, useVoiceTalkMode } from "./voice-talk-mode";
+import { createWorkspaceRunsController, type WorkspaceRunsApi } from "./workspace-runs-controller";
 
 const loadAgentSettingsPanel = () => import("./AgentSettingsPanel");
 
@@ -472,6 +475,12 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (!latestWorkspaceChanges || !workspaceFileDiff || !undoWorkspaceTurn || !commitWorkspace) return null;
     return { latestWorkspaceChanges, workspaceFileDiff, undoWorkspaceTurn, commitWorkspace };
   };
+  const workspaceRunsApi = (): WorkspaceRunsApi | null => {
+    const agent = conversationRuntime(props).agent;
+    const { workspaceRunsState, startWorkspaceRun, stopWorkspaceRun, workspaceRunLog } = agent;
+    if (!workspaceRunsState || !startWorkspaceRun || !stopWorkspaceRun || !workspaceRunLog) return null;
+    return { workspaceRunsState, startWorkspaceRun, stopWorkspaceRun, workspaceRunLog };
+  };
   const channelBrowserPane = () => !channel || channel.browserOwner() !== null || browserTabs().length > 0;
   const sidePanelPanes = createMemo((): SidePanelPane[] => [
     ...(props.browserEnabled !== false && channelBrowserPane() ? (["browser"] as const) : []),
@@ -482,6 +491,12 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     workspaceChangesApi() &&
     (props.server?.kind !== "remote" || serverSupportsCapability(props.server, WORKSPACE_CHANGES_CAPABILITY))
       ? (["changes"] as const)
+      : []),
+    ...(props.agent &&
+    !channel &&
+    workspaceRunsApi() &&
+    (props.server?.kind !== "remote" || serverSupportsCapability(props.server, WORKSPACE_RUNS_CAPABILITY))
+      ? (["run"] as const)
       : []),
     ...(props.agent || channel ? (["settings"] as const) : []),
   ]);
@@ -551,6 +566,12 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (!api) return;
     runWorkspaceChange((agentId) => api.commitWorkspace({ agentId, message }));
   };
+  const workspaceRuns = createWorkspaceRunsController({
+    api: workspaceRunsApi,
+    agentId: () => props.agent?.id ?? null,
+    shown: () =>
+      activeRightPanel() === "run" || (sidePanelOpen() && sideSplits().some((group) => group.selected === "run")),
+  });
   const panelSubagent = createMemo(() => {
     const subagentId = panelSubagentId();
     if (!subagentId) return undefined;
@@ -821,6 +842,23 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       />
     </Show>
   );
+  const runPane = (split: boolean) => (
+    <Show when={sidePanelPanes().includes("run")}>
+      <WorkspaceRunsPane
+        state={workspaceRuns.state()}
+        error={workspaceRuns.error()}
+        selectedRunId={workspaceRuns.selectedRunId()}
+        log={workspaceRuns.log()}
+        busy={workspaceRuns.busy()}
+        canRun={serverCanAdminister(props.server, WORKSPACE_RUNS_CAPABILITY)}
+        resizer={paneResizer(split, "workspace-runs-panel")}
+        onRefresh={workspaceRuns.refresh}
+        onStart={workspaceRuns.start}
+        onStop={workspaceRuns.stop}
+        onSelect={workspaceRuns.select}
+      />
+    </Show>
+  );
   const threadsPane = (split: boolean) => (
     <Show when={sidePanelPanes().includes("threads")}>
       <ThreadsPane
@@ -1033,6 +1071,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (pane === "question") return questionPane(true);
     if (pane === "threads") return threadsPane(true);
     if (pane === "changes") return changesPane(true);
+    if (pane === "run") return runPane(true);
     if (pane === "subagent") return subagentPane(true);
     if (pane === "settings") return settingsPane(true);
     return <Show when={browserSidebarOpen()}>{browserPane(true)}</Show>;
@@ -1179,6 +1218,8 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       <Show when={activeRightPanel() === "threads"}>{threadsPane(false)}</Show>
 
       <Show when={activeRightPanel() === "changes"}>{changesPane(false)}</Show>
+
+      <Show when={activeRightPanel() === "run"}>{runPane(false)}</Show>
 
       <Show when={activeRightPanel() === "subagent"}>{subagentPane(false)}</Show>
 

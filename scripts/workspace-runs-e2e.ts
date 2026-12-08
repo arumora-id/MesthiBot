@@ -3,8 +3,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import type { AgentSummary, WorkspaceRun } from "@mesthibot/contracts/ipc";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { type WorkspaceRun, WorkspaceRuns } from "../src/backend/workspace-runs";
+import { WorkspaceRuns } from "../src/backend/workspace-runs";
+import { WorkspaceToolDenied } from "../src/main/workspace-changes-access";
+import { createWorkspaceRunsAccess } from "../src/main/workspace-runs-access";
 
 const OUT = resolve(import.meta.dirname, "../.mesthibot-build/workspace-runs-e2e");
 
@@ -58,6 +61,25 @@ try {
   assert.equal(runs.runs("agent-a").length, 3);
   assert.equal(runs.ownsRun("agent-a", hello.runId), true);
   assert.equal(runs.ownsRun("agent-b", hello.runId), false);
+
+  const agents: Pick<AgentSummary, "id" | "workspacePath" | "toolPolicy">[] = [
+    { id: "agent-a", workspacePath: root, toolPolicy: { role: "developer" } },
+    { id: "agent-b", workspacePath: root, toolPolicy: { role: "chat" } },
+    { id: "agent-d", workspacePath: root, toolPolicy: { role: "custom", overrides: { terminal: "deny" } } },
+  ];
+  const access = createWorkspaceRunsAccess(runs, () => agents);
+  const state = await access.state("agent-a");
+  assert.equal(state.scripts.length, 4);
+  assert.equal(state.runs.length, 3);
+  assert.match(await access.log("agent-a", hello.runId), /hello-out/);
+  await assert.rejects(access.log("agent-b", hello.runId));
+  await assert.rejects(access.stop("agent-b", hello.runId));
+  await assert.rejects(access.start("agent-d", "npm:hello"), WorkspaceToolDenied);
+  await assert.rejects(access.state("agent-d"), WorkspaceToolDenied);
+  await assert.rejects(access.state("agent-missing"));
+  const viaAccess = await access.start("agent-b", "make:check");
+  assert.equal((await finished(viaAccess.runId)).status, "succeeded");
+  assert.match(await access.log("agent-b", viaAccess.runId), /make-ok/);
 
   mkdirSync(OUT, { recursive: true });
   writeFileSync(

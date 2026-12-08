@@ -372,6 +372,10 @@ export function createWebConversationRuntime(
       workspaceFileDiff: ({ agentId, path }) => remote.workspaceFileDiff(agentId, path),
       undoWorkspaceTurn: ({ agentId, turnId }) => remote.undoWorkspaceTurn(agentId, turnId),
       commitWorkspace: ({ agentId, message }) => remote.commitWorkspace(agentId, message),
+      workspaceRunsState: (agentId) => remote.workspaceRunsState(agentId),
+      startWorkspaceRun: ({ agentId, scriptId }) => remote.startWorkspaceRun(agentId, scriptId),
+      stopWorkspaceRun: ({ agentId, runId }) => remote.stopWorkspaceRun(agentId, runId),
+      workspaceRunLog: ({ agentId, runId }) => remote.workspaceRunLog(agentId, runId),
       onAttachmentImport(listener) {
         listeners.add(listener);
         return () => {

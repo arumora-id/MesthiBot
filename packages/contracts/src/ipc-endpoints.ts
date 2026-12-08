@@ -713,6 +713,13 @@ import type {
   WorkspaceUndoResult,
 } from "./ipc-workspace-changes";
 import type {
+  WorkspaceRun,
+  WorkspaceRunInput,
+  WorkspaceRunStartInput,
+  WorkspaceRunStopResult,
+  WorkspaceRunsState,
+} from "./ipc-workspace-runs";
+import type {
   LicenseCheckoutRequest,
   LicensePlanRequest,
   LicenseRenewalRequest,
@@ -1825,6 +1832,12 @@ export const IPC_ENDPOINTS = {
     undoWorkspaceTurn: scopedRequest<WorkspaceUndoInput, WorkspaceUndoResult>()("agent:workspace-changes:undo"),
     commitWorkspace: scopedRequest<WorkspaceCommitInput, WorkspaceCommitResult>()("agent:workspace-changes:commit"),
   },
+  workspaceRuns: {
+    workspaceRunsState: scopedRequest<string, WorkspaceRunsState>()("agent:workspace-runs:state"),
+    startWorkspaceRun: scopedRequest<WorkspaceRunStartInput, WorkspaceRun>()("agent:workspace-runs:start"),
+    stopWorkspaceRun: scopedRequest<WorkspaceRunInput, WorkspaceRunStopResult>()("agent:workspace-runs:stop"),
+    workspaceRunLog: scopedRequest<WorkspaceRunInput, string>()("agent:workspace-runs:log"),
+  },
   agentFolders: {
     listAgentFolders: scopedRequest<string, AgentFolderList>()("agent:folders:list"),
     chooseAgentFolder: request<ChooseAgentFolderInput, AgentFolderChange>()("agent:folders:choose"),
@@ -2183,6 +2196,7 @@ export const IPC_GROUP_PATHS = {
   agentAttachments: "agent",
   agentFolders: "agent",
   workspaceChanges: "agent",
+  workspaceRuns: "agent",
   agentInstructions: "agent",
   attachmentImports: null,
   browser: "browser",

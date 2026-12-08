@@ -1,0 +1,72 @@
+.workspace-runs-heading {
+  margin: var(--mesthibot-space-2) 0 0;
+  color: var(--mesthibot-text-secondary);
+  font-size: var(--mesthibot-text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.workspace-runs-script,
+.workspace-runs-run {
+  display: flex;
+  align-items: center;
+  gap: var(--mesthibot-space-2);
+  min-width: 0;
+}
+
+.workspace-runs-script {
+  padding: 2px var(--mesthibot-space-2);
+}
+
+.workspace-runs-script-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.workspace-runs-script-label {
+  font-weight: 500;
+}
+
+.workspace-runs-command {
+  overflow: hidden;
+  color: var(--mesthibot-text-secondary);
+  font-family: var(--mesthibot-font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-runs-run .workspace-changes-row {
+  flex: 1;
+  min-width: 0;
+}
+
+.workspace-runs-status {
+  flex: none;
+  min-width: 5em;
+  font-size: 0.85em;
+  color: var(--mesthibot-text-secondary);
+}
+
+.workspace-runs-status[data-status="succeeded"] {
+  color: var(--mesthibot-success, var(--mesthibot-text-secondary));
+}
+
+.workspace-runs-status[data-status="failed"] {
+  color: var(--mesthibot-danger, var(--mesthibot-text-secondary));
+}
+
+.workspace-runs-time {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--mesthibot-text-secondary);
+  font-size: 0.85em;
+}
+
+.workspace-runs-log {
+  max-height: 50vh;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

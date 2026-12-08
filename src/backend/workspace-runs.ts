@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { createWriteStream, type WriteStream } from "node:fs";
 import { mkdir, open, readdir, readFile, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
+import type { WorkspaceRun, WorkspaceScript } from "@mesthibot/contracts/ipc";
 import { isDynamicRecord, isString } from "@mesthibot/contracts/runtime-values";
 import { Effect, Schema } from "effect";
 import { causeHelpers } from "./effect-boundary";
@@ -13,27 +14,6 @@ export class WorkspaceRunsError extends Schema.TaggedError<WorkspaceRunsError>()
 }) {}
 
 const { io } = causeHelpers(WorkspaceRunsError);
-
-export type WorkspaceScriptSource = "package.json" | "Makefile" | "composer.json" | "dotnet";
-export type WorkspaceRunStatus = "running" | "succeeded" | "failed" | "stopped";
-
-export interface WorkspaceScript {
-  id: string;
-  label: string;
-  command: string;
-  source: WorkspaceScriptSource;
-}
-
-export interface WorkspaceRun {
-  runId: string;
-  agentId: string;
-  scriptId: string;
-  command: string;
-  status: WorkspaceRunStatus;
-  exitCode: number | null;
-  startedAt: string;
-  endedAt: string | null;
-}
 
 interface LiveRun {
   run: WorkspaceRun;

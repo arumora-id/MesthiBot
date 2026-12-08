@@ -148,6 +148,7 @@ export const messages = defineMessages("error.agent", {
   "error.agent.automationLocalOnly": "Local scripts can only be allowed on the computer that runs the agent.",
   "error.agent.toolPolicyLocalOnly": "Change the role of this agent on the computer that runs it.",
   "error.agent.workspaceToolDenied": "The role of this agent does not allow this action.",
+  "error.agent.workspaceRunNotFound": "This run is not in the list of this agent.",
   "error.agent.newChatLocalOnly": "Only the computer that runs the agent can let it start new chats.",
   "error.agent.quickAcknowledgementLocalOnly": "Only the computer that runs the agent can change this setting.",
   "error.agent.sideQuestionBusy": "Too many side questions are running. Try again shortly.",

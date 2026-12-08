@@ -537,6 +537,7 @@ import { routeWorkflowFolders } from "./team-api/route-workflow-folders";
 import { routeWorkflows } from "./team-api/route-workflows";
 import { routeWorkspaceChanges } from "./team-api/route-workspace-changes";
 import { routeWorkspaceDirectory } from "./team-api/route-workspace-directory";
+import { routeWorkspaceRuns } from "./team-api/route-workspace-runs";
 import { visibleWorkflowIds } from "./team-api/workflow-visibility";
 import { TeamStoreError } from "./team-store";
 
@@ -1436,6 +1437,8 @@ export class TeamApiServer {
         (await routeWorkspaceChanges(context, this.#options.workspaceChanges, this.#options.agents, hidden)) ===
         "handled"
       )
+        return;
+      if ((await routeWorkspaceRuns(context, this.#options.workspaceRuns, this.#options.agents, hidden)) === "handled")
         return;
       if ((await routeConversationFiles(context, this.#options.agents)) === "handled") return;
       if ((await routeThreadMessageSearch(context, this.#options.agents, hidden)) === "handled") return;

@@ -109,6 +109,7 @@ import type { VoiceOperationError } from "../voice-model-service";
 import type { WorkflowFileExporter } from "../workflow-file-export";
 import type { WorkflowFoldersService } from "../workflow-folders-service";
 import type { WorkspaceChangesAccess } from "../workspace-changes-access";
+import type { WorkspaceRunsAccess } from "../workspace-runs-access";
 
 type TeamApiAgentMethods = Pick<
   AgentService,
@@ -679,6 +680,7 @@ export interface TeamApiOptions {
   agentTasks?: TeamApiAgentTasks;
   browserProfiles?: TeamApiBrowserProfiles;
   workspaceChanges?: WorkspaceChangesAccess;
+  workspaceRuns?: WorkspaceRunsAccess;
   admin?: TeamApiAdmin;
   appVersion?: string;
   store: TeamStore;
