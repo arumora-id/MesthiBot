@@ -2,6 +2,7 @@ import { execFile } from "node:child_process";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
+import type { WorkspaceChangedFile, WorkspaceChangeStatus, WorkspaceTurnChanges } from "@mesthibot/contracts/ipc";
 import { isDynamicRecord, isString } from "@mesthibot/contracts/runtime-values";
 import { Effect, Schema } from "effect";
 import { causeHelpers } from "./effect-boundary";
@@ -15,22 +16,6 @@ export class WorkspaceChangesError extends Schema.TaggedError<WorkspaceChangesEr
 }) {}
 
 const { io } = causeHelpers(WorkspaceChangesError);
-
-export type WorkspaceChangeStatus = "added" | "modified" | "deleted";
-
-export interface WorkspaceChangedFile {
-  path: string;
-  status: WorkspaceChangeStatus;
-}
-
-export interface WorkspaceTurnChanges {
-  agentId: string;
-  turnId: string;
-  startedAt: string;
-  files: WorkspaceChangedFile[];
-  truncated: boolean;
-  committable: boolean;
-}
 
 interface TurnSnapshot {
   turnId: string;

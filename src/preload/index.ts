@@ -93,7 +93,11 @@ import {
   decodeSaveSkillSuggestionResult,
   decodeServerAuditLog,
   decodeTestCompanySignInResult,
+  decodeWorkspaceCommitResult,
   decodeWorkspaceDirectory,
+  decodeWorkspaceFileDiff,
+  decodeWorkspaceTurnChanges,
+  decodeWorkspaceUndoResult,
   type EventEndpoint,
   type GroupApi,
   groupApiMethodName,
@@ -735,6 +739,13 @@ const agentFoldersGroup = bridgeGroup(IPC_ENDPOINTS.agentFolders, {
   addAgentExclusion: decodeAgentExclusionChangeFromMain,
   removeAgentExclusion: decodeAgentExclusionChangeFromMain,
   browseAgentFolders: decodeAgentFolderBrowse,
+});
+
+const workspaceChangesGroup = bridgeGroup(IPC_ENDPOINTS.workspaceChanges, {
+  latestWorkspaceChanges: decodeWorkspaceTurnChanges,
+  workspaceFileDiff: decodeWorkspaceFileDiff,
+  undoWorkspaceTurn: decodeWorkspaceUndoResult,
+  commitWorkspace: decodeWorkspaceCommitResult,
 });
 
 const serversGroup = bridgeGroup(IPC_ENDPOINTS.servers, {
@@ -1559,6 +1570,7 @@ const mesthibotApi: MesthiBotDesktopApi = {
       listWorkspaceDirectory: decodeWorkspaceDirectory,
     }),
     ...agentFoldersGroup,
+    ...workspaceChangesGroup,
     ...bridgeGroup(IPC_ENDPOINTS.channelFolders, {
       listChannelFolders: decodeChannelFolderListFromMain,
       chooseChannelFolder: decodeChannelFolderChangeFromMain,

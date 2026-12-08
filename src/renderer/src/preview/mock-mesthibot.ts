@@ -3134,6 +3134,22 @@ export function createMockMesthiBot(options: MockMesthiBotOptions = {}): MockMes
         return mockFilePreview(input.path, "workspace-file");
       },
       listWorkspaceDirectory: async (input: OpenWorkspaceFileInput) => mockWorkspaceDirectory(input.path),
+      latestWorkspaceChanges: async (agentId: string) => ({
+        agentId,
+        turnId: "mock-turn",
+        startedAt: new Date(Date.now() - 120_000).toISOString(),
+        files: [
+          { path: "src/app.ts", status: "modified" as const },
+          { path: "src/new-file.ts", status: "added" as const },
+          { path: "notes/old.md", status: "deleted" as const },
+        ],
+        truncated: false,
+        committable: true,
+      }),
+      workspaceFileDiff: async (input: { agentId: string; path: string }) =>
+        `diff --git a/${input.path} b/${input.path}\n--- a/${input.path}\n+++ b/${input.path}\n@@ -1 +1 @@\n-export const answer = 41;\n+export const answer = 42;\n`,
+      undoWorkspaceTurn: async () => ({ restored: 3 }),
+      commitWorkspace: async () => ({ commit: "0123456789abcdef0123456789abcdef01234567" }),
       sendMessage: async (input: SendMessageInput) => {
         if (input.taskId)
           return runTaskTurn(findTask(input.agentId, input.taskId), input.text, input.replyToMessageId ?? null);

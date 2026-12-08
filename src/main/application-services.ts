@@ -138,6 +138,7 @@ import {
   type WorkflowsHandle,
   workflowNoticeEvent,
 } from "../backend/workflows/workflows";
+import { WorkspaceChanges } from "../backend/workspace-changes";
 import { ACCOUNT_ACTIVITY_PATH, HostAccountActivity } from "./account-activity-reporter";
 import { centralAuthApiUrl, createCentralAuthManager, safeStorageCipher } from "./account-service-access";
 import { type AcpRegistry, createAcpRegistry } from "./acp-registry";
@@ -732,6 +733,7 @@ export interface ApplicationServices {
   agentHostSettings: AgentHostSettingsService;
   agentDefaultsSettings: AgentDefaultsSettingsService;
   agentFolders: AgentFolders;
+  workspaceChanges: WorkspaceChanges;
   channelFolders: ChannelFolders;
   agentInstructions: AgentInstructionsFiles;
   browserProfiles: BrowserProfileService;
@@ -2740,6 +2742,13 @@ export async function createApplicationServices({
     if (event.type === "turn-started") startComputerUseHighlight();
     if (event.type === "turn-completed" && !event.continues) computerUseDisplayAwake.turnEnded();
   });
+  const workspaceChanges = new WorkspaceChanges({ stateRoot: join(app.getPath("userData"), "workspace-changes") });
+  service.on("event", (event) => {
+    if (event.type !== "turn-started") return;
+    const agent = service.listAgents().find((candidate) => candidate.id === event.agentId);
+    if (!agent?.workspacePath) return;
+    Effect.runFork(workspaceChanges.recordTurnStart(agent.id, agent.workspacePath, event.turnId).pipe(Effect.ignore));
+  });
   if (!setupState.completed || service.enabledMcpServers().length > 0)
     Effect.runFork(providerRuntimes.ensureToolRuntimes());
   performance.mark("mesthibot:services.messaging");
@@ -3830,7 +3839,9 @@ export async function createApplicationServices({
     (summary) => analytics.handleRemoteConnect(summary),
   );
   const developmentRoundTripMs = app.isPackaged ? 0 : Math.max(0, Number(process.env.MESTHIBOT_DEV_RTT_MS) || 0);
-  const developmentDownlinkKbps = app.isPackaged ? 0 : Math.max(0, Number(process.env.MESTHIBOT_DEV_DOWNLINK_KBPS) || 0);
+  const developmentDownlinkKbps = app.isPackaged
+    ? 0
+    : Math.max(0, Number(process.env.MESTHIBOT_DEV_DOWNLINK_KBPS) || 0);
   installRemoteSyncProfileSink(
     remoteSyncProfileFile({
       isPackaged: app.isPackaged,
@@ -4180,7 +4191,8 @@ export async function createApplicationServices({
     containerInstaller ||
     (app.isPackaged &&
       process.platform === "linux" &&
-      (process.env.MESTHIBOT_HOSTED_SERVER === "1" || (serverModeEnvironment !== null && installationMode === "self")) &&
+      (process.env.MESTHIBOT_HOSTED_SERVER === "1" ||
+        (serverModeEnvironment !== null && installationMode === "self")) &&
       existsSync(HOSTED_UPDATE_TRIGGER));
   const updatesEnabled =
     !localServerChild &&
@@ -4189,7 +4201,9 @@ export async function createApplicationServices({
     (hostedInstaller || (supportsInstalledUpdates(process.platform) && updateMetadataAvailable)) &&
     isValidSemver(currentVersion);
   if (app.isPackaged && updateMetadataAvailable && !isValidSemver(currentVersion)) {
-    logger.warn(`MesthiBot updates are disabled because the application version is not valid SemVer: ${currentVersion}`);
+    logger.warn(
+      `MesthiBot updates are disabled because the application version is not valid SemVer: ${currentVersion}`,
+    );
   }
   let updateAdapter: UpdateAdapter = createDisabledUpdateAdapter();
   let updaterEnabled = updatesEnabled;
@@ -4522,6 +4536,7 @@ export async function createApplicationServices({
     agentHostSettings,
     agentDefaultsSettings,
     agentFolders,
+    workspaceChanges,
     channelFolders,
     agentInstructions,
     browserProfiles,

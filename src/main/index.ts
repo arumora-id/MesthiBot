@@ -130,6 +130,7 @@ import { updateIpcHandlers } from "./ipc/update-handlers";
 import { vaultIpcHandlers } from "./ipc/vault-handlers";
 import { voiceIpcHandlers } from "./ipc/voice-handlers";
 import { workflowIpcHandlers } from "./ipc/workflow-handlers";
+import { workspaceChangesIpcHandlers } from "./ipc/workspace-changes-handlers";
 import { KeepAwake } from "./keep-awake";
 import { stopAppImageCrashpadHandlerAtExit } from "./linux-appimage-crashpad";
 import { relaunchApp } from "./linux-appimage-relaunch";
@@ -301,7 +302,9 @@ const inviteLinkOptions = {
 const developmentRemoteDebuggingPort = !app.isPackaged
   ? readDevelopmentRemoteDebuggingPort(process.env.MESTHIBOT_DEV_REMOTE_DEBUGGING_PORT)
   : null;
-const analyticsCaptureUrl = !app.isPackaged ? readAnalyticsCaptureUrl(process.env.MESTHIBOT_ANALYTICS_CAPTURE_URL) : null;
+const analyticsCaptureUrl = !app.isPackaged
+  ? readAnalyticsCaptureUrl(process.env.MESTHIBOT_ANALYTICS_CAPTURE_URL)
+  : null;
 app.commandLine.appendSwitch("disable-features", "FedCm");
 if (developmentRemoteDebuggingPort) {
   app.commandLine.appendSwitch("remote-debugging-port", developmentRemoteDebuggingPort);
@@ -743,6 +746,7 @@ function registerIpcHandlers({
   agentHostSettings,
   agentDefaultsSettings,
   agentFolders,
+  workspaceChanges,
   channelFolders,
   agentInstructions,
   browserProfiles,
@@ -916,6 +920,7 @@ function registerIpcHandlers({
     }),
     ...accountIpcHandlers({ centralAuth, host, refreshServers: () => remoteServers.requestDirectoryRefresh() }),
     ...skillIpcHandlers({ skills, getMainWindow: getDialogParent, translate: language.translate }),
+    ...workspaceChangesIpcHandlers({ changes: workspaceChanges, listAgents: () => service.listAgents() }),
     ...agentFolderIpcHandlers({
       folders: agentFolders,
       remoteServers,

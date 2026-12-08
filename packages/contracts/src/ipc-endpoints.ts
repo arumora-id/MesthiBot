@@ -705,6 +705,14 @@ import type {
   WorkflowWebhookSecret,
 } from "./ipc-workflows";
 import type {
+  WorkspaceCommitInput,
+  WorkspaceCommitResult,
+  WorkspaceFileDiffInput,
+  WorkspaceTurnChanges,
+  WorkspaceUndoInput,
+  WorkspaceUndoResult,
+} from "./ipc-workspace-changes";
+import type {
   LicenseCheckoutRequest,
   LicensePlanRequest,
   LicenseRenewalRequest,
@@ -1811,6 +1819,12 @@ export const IPC_ENDPOINTS = {
       "agent:list-workspace-directory",
     ),
   },
+  workspaceChanges: {
+    latestWorkspaceChanges: scopedRequest<string, WorkspaceTurnChanges | null>()("agent:workspace-changes:latest"),
+    workspaceFileDiff: scopedRequest<WorkspaceFileDiffInput, string>()("agent:workspace-changes:diff"),
+    undoWorkspaceTurn: scopedRequest<WorkspaceUndoInput, WorkspaceUndoResult>()("agent:workspace-changes:undo"),
+    commitWorkspace: scopedRequest<WorkspaceCommitInput, WorkspaceCommitResult>()("agent:workspace-changes:commit"),
+  },
   agentFolders: {
     listAgentFolders: scopedRequest<string, AgentFolderList>()("agent:folders:list"),
     chooseAgentFolder: request<ChooseAgentFolderInput, AgentFolderChange>()("agent:folders:choose"),
@@ -2168,6 +2182,7 @@ export const IPC_GROUP_PATHS = {
   channelFolders: "agent",
   agentAttachments: "agent",
   agentFolders: "agent",
+  workspaceChanges: "agent",
   agentInstructions: "agent",
   attachmentImports: null,
   browser: "browser",
