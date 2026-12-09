@@ -490,6 +490,22 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     return { workspaceRunsState, startWorkspaceRun, stopWorkspaceRun, workspaceRunLog };
   };
   const channelBrowserPane = () => !channel || channel.browserOwner() !== null || browserTabs().length > 0;
+  const workspaceDatabaseApi = (): WorkspaceDatabaseApi | null => {
+    if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, WORKSPACE_DATABASE_CAPABILITY))
+      return null;
+    const agent = conversationRuntime(props).agent;
+    const { workspaceDatabaseState, saveDatabaseConnection, removeDatabaseConnection, databaseTables, databaseQuery } =
+      agent;
+    if (
+      !workspaceDatabaseState ||
+      !saveDatabaseConnection ||
+      !removeDatabaseConnection ||
+      !databaseTables ||
+      !databaseQuery
+    )
+      return null;
+    return { workspaceDatabaseState, saveDatabaseConnection, removeDatabaseConnection, databaseTables, databaseQuery };
+  };
   const sidePanelPanes = createMemo((): SidePanelPane[] => [
     ...(props.browserEnabled !== false && channelBrowserPane() ? (["browser"] as const) : []),
     ...(filesServer() && filesSource() ? (["files"] as const) : []),
@@ -585,22 +601,6 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       set: async (agentId, role) => (await setAgentRole({ agentId, role })).role,
       editable: serverCanAdminister(props.server, AGENT_TOOL_POLICY_CAPABILITY),
     };
-  };
-  const workspaceDatabaseApi = (): WorkspaceDatabaseApi | null => {
-    if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, WORKSPACE_DATABASE_CAPABILITY))
-      return null;
-    const agent = conversationRuntime(props).agent;
-    const { workspaceDatabaseState, saveDatabaseConnection, removeDatabaseConnection, databaseTables, databaseQuery } =
-      agent;
-    if (
-      !workspaceDatabaseState ||
-      !saveDatabaseConnection ||
-      !removeDatabaseConnection ||
-      !databaseTables ||
-      !databaseQuery
-    )
-      return null;
-    return { workspaceDatabaseState, saveDatabaseConnection, removeDatabaseConnection, databaseTables, databaseQuery };
   };
   const workspaceDatabase = createWorkspaceDatabaseController({
     api: workspaceDatabaseApi,
