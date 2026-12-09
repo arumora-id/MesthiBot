@@ -139,6 +139,7 @@ import {
   workflowNoticeEvent,
 } from "../backend/workflows/workflows";
 import { WorkspaceChanges } from "../backend/workspace-changes";
+import { WorkspacePublish } from "../backend/workspace-publish";
 import { WorkspaceRuns } from "../backend/workspace-runs";
 import { ACCOUNT_ACTIVITY_PATH, HostAccountActivity } from "./account-activity-reporter";
 import { centralAuthApiUrl, createCentralAuthManager, safeStorageCipher } from "./account-service-access";
@@ -525,6 +526,7 @@ import { createWorkflowFileExporter, type WorkflowFileExporter } from "./workflo
 import { WorkflowFoldersService } from "./workflow-folders-service";
 import { sizeWorkflowPicture } from "./workflow-picture-size";
 import { createWorkspaceChangesAccess } from "./workspace-changes-access";
+import { createWorkspacePublishAccess } from "./workspace-publish-access";
 import { createWorkspaceRunsAccess } from "./workspace-runs-access";
 
 const logger = createMesthiBotLogger("application-services");
@@ -738,6 +740,7 @@ export interface ApplicationServices {
   agentFolders: AgentFolders;
   workspaceChanges: WorkspaceChanges;
   workspaceRuns: WorkspaceRuns;
+  workspacePublish: WorkspacePublish;
   channelFolders: ChannelFolders;
   agentInstructions: AgentInstructionsFiles;
   browserProfiles: BrowserProfileService;
@@ -2754,6 +2757,7 @@ export async function createApplicationServices({
     Effect.runFork(workspaceChanges.recordTurnStart(agent.id, agent.workspacePath, event.turnId).pipe(Effect.ignore));
   });
   const workspaceRuns = new WorkspaceRuns({ stateRoot: join(app.getPath("userData"), "workspace-runs") });
+  const workspacePublish = new WorkspacePublish({ file: join(app.getPath("userData"), "workspace-publish.json") });
   if (!setupState.completed || service.enabledMcpServers().length > 0)
     Effect.runFork(providerRuntimes.ensureToolRuntimes());
   performance.mark("mesthibot:services.messaging");
@@ -3351,6 +3355,7 @@ export async function createApplicationServices({
   const host = new HostService({
     workspaceChanges: createWorkspaceChangesAccess(workspaceChanges, () => service.listAgents()),
     workspaceRuns: createWorkspaceRunsAccess(workspaceRuns, () => service.listAgents()),
+    workspacePublish: createWorkspacePublishAccess(workspacePublish, vault, () => service.listAgents()),
     onMemberUse: (memberId) => accountActivity.memberUsed(memberId),
     appVersion: app.getVersion(),
     store: teamStore,
@@ -4545,6 +4550,7 @@ export async function createApplicationServices({
     agentFolders,
     workspaceChanges,
     workspaceRuns,
+    workspacePublish,
     channelFolders,
     agentInstructions,
     browserProfiles,

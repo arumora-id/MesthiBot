@@ -131,6 +131,7 @@ import { vaultIpcHandlers } from "./ipc/vault-handlers";
 import { voiceIpcHandlers } from "./ipc/voice-handlers";
 import { workflowIpcHandlers } from "./ipc/workflow-handlers";
 import { workspaceChangesIpcHandlers } from "./ipc/workspace-changes-handlers";
+import { workspacePublishIpcHandlers } from "./ipc/workspace-publish-handlers";
 import { workspaceRunsIpcHandlers } from "./ipc/workspace-runs-handlers";
 import { KeepAwake } from "./keep-awake";
 import { stopAppImageCrashpadHandlerAtExit } from "./linux-appimage-crashpad";
@@ -200,6 +201,7 @@ import { placeWindowButtons } from "./window-buttons";
 import { clearEarlierWindowsNotifications } from "./windows-notification-history";
 import { restartOutsideWindowsPackage } from "./windows-package-restart";
 import { createWorkspaceChangesAccess } from "./workspace-changes-access";
+import { createWorkspacePublishAccess } from "./workspace-publish-access";
 import { createWorkspaceRunsAccess } from "./workspace-runs-access";
 
 guardConsoleOutput([process.stdout, process.stderr], () => {
@@ -752,6 +754,7 @@ function registerIpcHandlers({
   agentFolders,
   workspaceChanges,
   workspaceRuns,
+  workspacePublish,
   channelFolders,
   agentInstructions,
   browserProfiles,
@@ -931,6 +934,10 @@ function registerIpcHandlers({
     }),
     ...workspaceRunsIpcHandlers({
       access: createWorkspaceRunsAccess(workspaceRuns, () => service.listAgents()),
+      remoteServers,
+    }),
+    ...workspacePublishIpcHandlers({
+      access: createWorkspacePublishAccess(workspacePublish, vault, () => service.listAgents()),
       remoteServers,
     }),
     ...agentFolderIpcHandlers({

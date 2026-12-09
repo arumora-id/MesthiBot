@@ -713,6 +713,7 @@ import type {
   WorkspaceUndoInput,
   WorkspaceUndoResult,
 } from "./ipc-workspace-changes";
+import type { PublishRecord, SetPublishTargetInput, WorkspacePublishState } from "./ipc-workspace-publish";
 import type {
   WorkspaceRun,
   WorkspaceRunInput,
@@ -1839,6 +1840,11 @@ export const IPC_ENDPOINTS = {
     stopWorkspaceRun: scopedRequest<WorkspaceRunInput, WorkspaceRunStopResult>()("agent:workspace-runs:stop"),
     workspaceRunLog: scopedRequest<WorkspaceRunInput, string>()("agent:workspace-runs:log"),
   },
+  workspacePublish: {
+    workspacePublishState: scopedRequest<string, WorkspacePublishState>()("agent:workspace-publish:state"),
+    setPublishTarget: scopedRequest<SetPublishTargetInput, WorkspacePublishState>()("agent:workspace-publish:target"),
+    publishWorkspace: scopedRequest<string, PublishRecord>()("agent:workspace-publish:publish"),
+  },
   agentFolders: {
     listAgentFolders: scopedRequest<string, AgentFolderList>()("agent:folders:list"),
     chooseAgentFolder: request<ChooseAgentFolderInput, AgentFolderChange>()("agent:folders:choose"),
@@ -2201,6 +2207,7 @@ export const IPC_GROUP_PATHS = {
   agentFolders: "agent",
   workspaceChanges: "agent",
   workspaceRuns: "agent",
+  workspacePublish: "agent",
   agentInstructions: "agent",
   attachmentImports: null,
   browser: "browser",

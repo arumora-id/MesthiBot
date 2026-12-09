@@ -20,6 +20,7 @@ export interface WorkspaceRunsPaneProps {
   onStop: (runId: string) => void;
   onSelect: (runId: string) => void;
   onPreview?: ((port: number) => void) | undefined;
+  publish?: JSX.Element;
 }
 
 const STATUS_LABELS = {
@@ -142,6 +143,7 @@ export function WorkspaceRunsPane(props: WorkspaceRunsPaneProps) {
             </pre>
           </Show>
         </Show>
+        {props.publish}
       </div>
     </aside>
   );

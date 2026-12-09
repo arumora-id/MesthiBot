@@ -60,6 +60,9 @@ export interface ConversationRuntime {
         | "startWorkspaceRun"
         | "stopWorkspaceRun"
         | "workspaceRunLog"
+        | "workspacePublishState"
+        | "setPublishTarget"
+        | "publishWorkspace"
       >
     >;
   browser: Pick<

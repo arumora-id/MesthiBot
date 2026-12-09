@@ -5,6 +5,7 @@ import { BROWSER_PROFILES_CAPABILITY } from "@mesthibot/contracts/team-protocol/
 import { ROUTINE_RUN_COMMAND_CAPABILITY } from "@mesthibot/contracts/team-protocol/routine-run-command-v1";
 import { WORKSPACE_CHANGES_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-changes-v1";
 import { WORKSPACE_DIRECTORY_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-directory-v1";
+import { WORKSPACE_PUBLISH_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-publish-v1";
 import { WORKSPACE_RUNS_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-runs-v1";
 import { classifyFailure } from "@mesthibot/telemetry";
 import { PanelResizer } from "@mesthibot/ui/components/PanelResizer";
@@ -29,6 +30,7 @@ import { SubagentPanel } from "@mesthibot/ui/features/conversation/Subagents";
 import { ThreadsPane } from "@mesthibot/ui/features/conversation/threads/ThreadsPane";
 import { VoicePill } from "@mesthibot/ui/features/conversation/VoicePill";
 import { WorkspaceChangesPane } from "@mesthibot/ui/features/conversation/WorkspaceChangesPane";
+import { WorkspacePublishSection } from "@mesthibot/ui/features/conversation/WorkspacePublishSection";
 import { WorkspaceRunsPane } from "@mesthibot/ui/features/conversation/WorkspaceRunsPane";
 import { McpSignInRelayDialog } from "@mesthibot/ui/features/settings/McpSignInPage";
 import { useText } from "@mesthibot/ui/text";
@@ -78,6 +80,7 @@ import { MAX_SIDE_SPLITS } from "./stores/panels-store";
 import type { VoiceConversationKind } from "./stores/voice-session-store";
 import { useVoiceTalkKey } from "./voice-talk-key";
 import { setVoiceTalkMode, useVoiceTalkMode } from "./voice-talk-mode";
+import { createWorkspacePublishController, type WorkspacePublishApi } from "./workspace-publish-controller";
 import { createWorkspaceRunsController, type WorkspaceRunsApi } from "./workspace-runs-controller";
 
 const loadAgentSettingsPanel = () => import("./AgentSettingsPanel");
@@ -566,6 +569,21 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (!api) return;
     runWorkspaceChange((agentId) => api.commitWorkspace({ agentId, message }));
   };
+  const workspacePublishApi = (): WorkspacePublishApi | null => {
+    if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, WORKSPACE_PUBLISH_CAPABILITY))
+      return null;
+    const agent = conversationRuntime(props).agent;
+    const { workspacePublishState, setPublishTarget, publishWorkspace } = agent;
+    if (!workspacePublishState || !setPublishTarget || !publishWorkspace) return null;
+    return { workspacePublishState, setPublishTarget, publishWorkspace };
+  };
+  const workspacePublish = createWorkspacePublishController({
+    api: workspacePublishApi,
+    agentId: () => props.agent?.id ?? null,
+    shown: () =>
+      activeRightPanel() === "run" || (sidePanelOpen() && sideSplits().some((group) => group.selected === "run")),
+    failed: (error) => actionToast.error(error instanceof Error ? error.message : String(error)),
+  });
   const workspaceRuns = createWorkspaceRunsController({
     api: workspaceRunsApi,
     agentId: () => props.agent?.id ?? null,
@@ -856,6 +874,17 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
         onStart={workspaceRuns.start}
         onStop={workspaceRuns.stop}
         onSelect={workspaceRuns.select}
+        publish={
+          workspacePublishApi() ? (
+            <WorkspacePublishSection
+              state={workspacePublish.state()}
+              busy={workspacePublish.busy()}
+              canManage={serverCanAdminister(props.server, WORKSPACE_PUBLISH_CAPABILITY)}
+              onSaveTarget={workspacePublish.saveTarget}
+              onPublish={workspacePublish.publish}
+            />
+          ) : undefined
+        }
         onPreview={
           sidePanelPanes().includes("browser")
             ? (port) => {

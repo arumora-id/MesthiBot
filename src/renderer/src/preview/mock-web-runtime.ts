@@ -135,6 +135,9 @@ export function mockWebRuntimeFor(mock: MockMesthiBotControls, events: WebRuntim
     startWorkspaceRun: (agentId, scriptId) => agent.startWorkspaceRun({ agentId, scriptId }),
     stopWorkspaceRun: (agentId, runId) => agent.stopWorkspaceRun({ agentId, runId }),
     workspaceRunLog: (agentId, runId) => agent.workspaceRunLog({ agentId, runId }),
+    workspacePublishState: (agentId) => agent.workspacePublishState(agentId),
+    setPublishTarget: (input) => agent.setPublishTarget(input),
+    publishWorkspace: (agentId) => agent.publishWorkspace(agentId),
     react: (input) => agent.setMessageReaction(input),
     setAvatar: async (agentId, image) => {
       await agent.setAvatar({ agentId, image });

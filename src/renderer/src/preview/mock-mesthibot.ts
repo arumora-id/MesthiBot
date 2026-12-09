@@ -163,6 +163,8 @@ import {
   type ProviderEnvironment,
   type ProviderEnvironmentProvider,
   type ProviderModelVisibility,
+  type PublishRecord,
+  type PublishTarget,
   parseAgentAccessChange,
   parseBrowserProxyAddress,
   parseMediaApprovalCreditsUpdate,
@@ -185,6 +187,7 @@ import {
   type ServerAuditEntry,
   type SetAgentAvatarInput,
   type SetMessageReactionInput,
+  type SetPublishTargetInput,
   type SharedTable,
   SIDEBAR_PEOPLE_SECTION_ID,
   SIDEBAR_UNASSIGNED_SECTION_ID,
@@ -429,6 +432,8 @@ const MOCK_WORKSPACE_SCRIPTS: WorkspaceScript[] = [
   { id: "npm:test", label: "test", command: "bun run test", source: "package.json" },
 ];
 const mockWorkspaceRuns: WorkspaceRun[] = [];
+let mockPublishTarget: PublishTarget | null = null;
+const mockPublishHistory: PublishRecord[] = [];
 
 function mockWorkspaceDirectory(path: string): WorkspaceDirectory {
   const folder = path.replace(/\/+$/u, "") || ".";
@@ -3159,6 +3164,39 @@ export function createMockMesthiBot(options: MockMesthiBotOptions = {}): MockMes
         `diff --git a/${input.path} b/${input.path}\n--- a/${input.path}\n+++ b/${input.path}\n@@ -1 +1 @@\n-export const answer = 41;\n+export const answer = 42;\n`,
       undoWorkspaceTurn: async () => ({ restored: 3 }),
       commitWorkspace: async () => ({ commit: "0123456789abcdef0123456789abcdef01234567" }),
+      workspacePublishState: async () => ({
+        target: mockPublishTarget,
+        history: mockPublishHistory.map((record) => ({ ...record })),
+        keys: [{ id: "vault-cloudflare", name: "Cloudflare Pages token" }],
+      }),
+      setPublishTarget: async (input: SetPublishTargetInput) => {
+        mockPublishTarget = input.target;
+        return {
+          target: mockPublishTarget,
+          history: mockPublishHistory.map((record) => ({ ...record })),
+          keys: [{ id: "vault-cloudflare", name: "Cloudflare Pages token" }],
+        };
+      },
+      publishWorkspace: async () => {
+        const record: PublishRecord = {
+          id: `mock-publish-${mockPublishHistory.length + 1}`,
+          status: "running",
+          startedAt: new Date().toISOString(),
+          endedAt: null,
+          url: null,
+          error: null,
+          files: null,
+          project: mockPublishTarget?.project ?? "site",
+        };
+        mockPublishHistory.unshift(record);
+        setTimeout(() => {
+          record.status = "succeeded";
+          record.endedAt = new Date().toISOString();
+          record.files = 42;
+          record.url = `https://${mockPublishHistory.length}.${record.project}.pages.dev`;
+        }, 2_500);
+        return { ...record };
+      },
       workspaceRunsState: async (agentId: string) => ({
         scripts: MOCK_WORKSPACE_SCRIPTS,
         runs: mockWorkspaceRuns.filter((run) => run.agentId === agentId).map((run) => ({ ...run })),

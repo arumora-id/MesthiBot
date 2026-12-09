@@ -85,6 +85,7 @@ import {
   decodeProviderModelVisibility,
   decodeProviderRelaySignInStatus,
   decodeProviderRuntimeDownload,
+  decodePublishRecord,
   decodeRegistryEntries,
   decodeRegistryInstallations,
   decodeRegistryInstallResult,
@@ -97,6 +98,7 @@ import {
   decodeWorkspaceCommitResult,
   decodeWorkspaceDirectory,
   decodeWorkspaceFileDiff,
+  decodeWorkspacePublishState,
   decodeWorkspaceRun,
   decodeWorkspaceRunLog,
   decodeWorkspaceRunStopResult,
@@ -751,6 +753,12 @@ const workspaceChangesGroup = bridgeGroup(IPC_ENDPOINTS.workspaceChanges, {
   workspaceFileDiff: decodeWorkspaceFileDiff,
   undoWorkspaceTurn: decodeWorkspaceUndoResult,
   commitWorkspace: decodeWorkspaceCommitResult,
+});
+
+const workspacePublishGroup = bridgeGroup(IPC_ENDPOINTS.workspacePublish, {
+  workspacePublishState: decodeWorkspacePublishState,
+  setPublishTarget: decodeWorkspacePublishState,
+  publishWorkspace: decodePublishRecord,
 });
 
 const workspaceRunsGroup = bridgeGroup(IPC_ENDPOINTS.workspaceRuns, {
@@ -1584,6 +1592,7 @@ const mesthibotApi: MesthiBotDesktopApi = {
     ...agentFoldersGroup,
     ...workspaceChangesGroup,
     ...workspaceRunsGroup,
+    ...workspacePublishGroup,
     ...bridgeGroup(IPC_ENDPOINTS.channelFolders, {
       listChannelFolders: decodeChannelFolderListFromMain,
       chooseChannelFolder: decodeChannelFolderChangeFromMain,

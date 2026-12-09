@@ -149,6 +149,11 @@ export const messages = defineMessages("error.agent", {
   "error.agent.toolPolicyLocalOnly": "Change the role of this agent on the computer that runs it.",
   "error.agent.workspaceToolDenied": "The role of this agent does not allow this action.",
   "error.agent.workspaceRunNotFound": "This run is not in the list of this agent.",
+  "error.agent.publishNoTarget": "Set where this agent publishes first.",
+  "error.agent.publishRunning": "A publish of this agent is still running.",
+  "error.agent.publishFolderMissing":
+    "The publish folder is not in the agent's workspace. Build the site first, or check the folder in the target.",
+  "error.agent.publishKeyMissing": "The API key for publishing is not in the vault, or this agent cannot use it.",
   "error.agent.newChatLocalOnly": "Only the computer that runs the agent can let it start new chats.",
   "error.agent.quickAcknowledgementLocalOnly": "Only the computer that runs the agent can change this setting.",
   "error.agent.sideQuestionBusy": "Too many side questions are running. Try again shortly.",

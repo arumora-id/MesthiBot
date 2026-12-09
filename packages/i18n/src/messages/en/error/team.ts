@@ -140,6 +140,7 @@ export const messages = defineMessages("error.team", {
   "error.team.agentFoldersUnsupported": "The agent folders are not supported by this connection.",
   "error.team.workspaceChangesUnsupported": "Workspace changes are not supported by this connection yet.",
   "error.team.workspaceRunsUnsupported": "Running workspace scripts is not supported by this connection yet.",
+  "error.team.workspacePublishUnsupported": "Publishing is not supported by this connection yet.",
   "error.team.channelFoldersUnsupported": "The channel folders are not supported by this connection.",
   "error.team.folderUnavailable": "This folder is not available on the host computer.",
   "error.team.memoryReviewUnsupported": "The memory review is not supported by this connection.",

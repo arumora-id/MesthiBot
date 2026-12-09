@@ -294,6 +294,7 @@ import { WORKFLOWS_CAPABILITY } from "./workflows-v1";
 import { WORKSPACE_CHANGES_CAPABILITY } from "./workspace-changes-v1";
 import { WORKSPACE_DIRECTORY_CAPABILITY } from "./workspace-directory-v1";
 import { WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY } from "./workspace-only-process-limit-v1";
+import { WORKSPACE_PUBLISH_CAPABILITY } from "./workspace-publish-v1";
 import { WORKSPACE_RUNS_CAPABILITY } from "./workspace-runs-v1";
 
 export const TEAM_SEMANTIC_TAGS_CAPABILITY = "installed-skills";
@@ -552,6 +553,7 @@ export {
   WORKSPACE_CHANGES_CAPABILITY,
   WORKSPACE_DIRECTORY_CAPABILITY,
   WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY,
+  WORKSPACE_PUBLISH_CAPABILITY,
   WORKSPACE_RUNS_CAPABILITY,
 };
 
@@ -885,6 +887,7 @@ const TEAM_CAPABILITY_REGISTRY = [
   [WORKSPACE_CHANGES_CAPABILITY, V10],
   [WORKSPACE_RUNS_CAPABILITY, V10],
   [BROWSER_ELEMENT_PICK_CAPABILITY, V10],
+  [WORKSPACE_PUBLISH_CAPABILITY, V10],
 ] as const satisfies readonly (readonly [string, TeamCapabilityPlacement])[];
 
 export const TEAM_CURRENT_CAPABILITIES = TEAM_CAPABILITY_REGISTRY.map(([capability]) => capability);

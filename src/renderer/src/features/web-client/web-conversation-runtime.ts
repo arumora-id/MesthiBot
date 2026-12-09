@@ -376,6 +376,9 @@ export function createWebConversationRuntime(
       startWorkspaceRun: ({ agentId, scriptId }) => remote.startWorkspaceRun(agentId, scriptId),
       stopWorkspaceRun: ({ agentId, runId }) => remote.stopWorkspaceRun(agentId, runId),
       workspaceRunLog: ({ agentId, runId }) => remote.workspaceRunLog(agentId, runId),
+      workspacePublishState: (agentId) => remote.workspacePublishState(agentId),
+      setPublishTarget: (input) => remote.setPublishTarget(input),
+      publishWorkspace: (agentId) => remote.publishWorkspace(agentId),
       onAttachmentImport(listener) {
         listeners.add(listener);
         return () => {

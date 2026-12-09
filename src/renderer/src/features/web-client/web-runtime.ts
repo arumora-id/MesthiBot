@@ -80,10 +80,12 @@ import {
   decodeBrowserElementPickState,
   decodeCreditsAskMuted,
   decodeProviderModelSources,
+  decodePublishRecord,
   decodeUsageCredits,
   decodeWorkspaceCommitResult,
   decodeWorkspaceDirectory,
   decodeWorkspaceFileDiff,
+  decodeWorkspacePublishState,
   decodeWorkspaceRun,
   decodeWorkspaceRunLog,
   decodeWorkspaceRunStopResult,
@@ -102,7 +104,10 @@ import {
   isQueueSnapshot,
   isSidebarLayoutSnapshot,
   isTeamPresenceSnapshot,
+  type PublishRecord,
+  type SetPublishTargetInput,
   type WorkspaceCommitResult,
+  type WorkspacePublishState,
   type WorkspaceRun,
   type WorkspaceRunStopResult,
   type WorkspaceRunsState,
@@ -275,6 +280,10 @@ import {
   WORKSPACE_DIRECTORY_ROUTES,
 } from "@mesthibot/contracts/team-protocol/workspace-directory-v1";
 import { WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-only-process-limit-v1";
+import {
+  WORKSPACE_PUBLISH_CAPABILITY,
+  WORKSPACE_PUBLISH_ROUTES,
+} from "@mesthibot/contracts/team-protocol/workspace-publish-v1";
 import { WORKSPACE_RUNS_CAPABILITY, WORKSPACE_RUNS_ROUTES } from "@mesthibot/contracts/team-protocol/workspace-runs-v1";
 import { runTeamEffect } from "@mesthibot/team-client";
 import { bytesToBase64 } from "@mesthibot/team-client/base64";
@@ -484,6 +493,9 @@ export interface WebWorkspaceRuntime {
   startWorkspaceRun(agentId: string, scriptId: string): Promise<WorkspaceRun>;
   stopWorkspaceRun(agentId: string, runId: string): Promise<WorkspaceRunStopResult>;
   workspaceRunLog(agentId: string, runId: string): Promise<string>;
+  workspacePublishState(agentId: string): Promise<WorkspacePublishState>;
+  setPublishTarget(input: SetPublishTargetInput): Promise<WorkspacePublishState>;
+  publishWorkspace(agentId: string): Promise<PublishRecord>;
   listHiddenAgents?: () => Promise<HiddenAgentsSnapshot>;
   setAgentHidden?: (input: SetAgentHiddenInput) => Promise<HiddenAgentsSnapshot>;
   listAgentColors?: () => Promise<AgentColors>;
@@ -903,6 +915,16 @@ export function createWebWorkspaceRuntime(
   ): Promise<T> {
     if (!capabilities.includes(WORKSPACE_RUNS_CAPABILITY))
       throw new Error(currentText().t("error.team.workspaceRunsUnsupported"));
+    return decode(await request("POST", path, body));
+  }
+
+  async function workspacePublishRequest<T>(
+    path: string,
+    body: TeamProtocolV2Json,
+    decode: (value: unknown) => T,
+  ): Promise<T> {
+    if (!capabilities.includes(WORKSPACE_PUBLISH_CAPABILITY))
+      throw new Error(currentText().t("error.team.workspacePublishUnsupported"));
     return decode(await request("POST", path, body));
   }
 
@@ -1784,6 +1806,18 @@ export function createWebWorkspaceRuntime(
       ),
     stopWorkspaceRun: (agentId, runId) =>
       workspaceRunsRequest(WORKSPACE_RUNS_ROUTES.stop, { agentId, runId }, decodeWorkspaceRunStopResult),
+    workspacePublishState: (agentId) =>
+      workspacePublishRequest(WORKSPACE_PUBLISH_ROUTES.state, { agentId }, decodeWorkspacePublishState),
+    setPublishTarget: (input) =>
+      workspacePublishRequest(
+        WORKSPACE_PUBLISH_ROUTES.target,
+        { agentId: input.agentId, target: input.target ? { ...input.target } : null },
+        decodeWorkspacePublishState,
+      ),
+    publishWorkspace: (agentId) =>
+      workspacePublishRequest(WORKSPACE_PUBLISH_ROUTES.publish, { agentId }, (value) =>
+        decodePublishRecord(isDynamicRecord(value) ? value.record : undefined),
+      ),
     workspaceRunLog: (agentId, runId) =>
       workspaceRunsRequest(WORKSPACE_RUNS_ROUTES.log, { agentId, runId }, (value) =>
         decodeWorkspaceRunLog(isDynamicRecord(value) ? value.log : undefined),

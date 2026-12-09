@@ -121,6 +121,7 @@ export * from "./ipc-workflow-telegram";
 export * from "./ipc-workflow-trigger-fields";
 export * from "./ipc-workflows";
 export * from "./ipc-workspace-changes";
+export * from "./ipc-workspace-publish";
 export * from "./ipc-workspace-runs";
 export * from "./marketplace-suggestion-events";
 export * from "./mcp-sign-in-events";
