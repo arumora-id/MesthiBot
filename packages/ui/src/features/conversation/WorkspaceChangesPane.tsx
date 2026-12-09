@@ -1,6 +1,6 @@
 import type { WorkspaceChangeStatus, WorkspaceTurnChanges } from "@mesthibot/contracts/ipc";
 import type { AppTextKey } from "@mesthibot/i18n";
-import { Button, Input, RotateCcw } from "@mesthibot/ui";
+import { Button, Input, RotateCcw, SwitchField } from "@mesthibot/ui";
 import { useText } from "@mesthibot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createSignal, For, Show } from "solid-js";
@@ -17,6 +17,8 @@ export interface WorkspaceChangesPaneProps {
   onRefresh: () => void;
   onUndo: () => void;
   onCommit: (message: string) => void;
+  autoOpen?: boolean | undefined;
+  onAutoOpenChange?: ((enabled: boolean) => void) | undefined;
 }
 
 const STATUS_LABELS = {
@@ -148,6 +150,16 @@ export function WorkspaceChangesPane(props: WorkspaceChangesPaneProps) {
               </Show>
             </div>
           </Show>
+        </Show>
+        <Show when={props.onAutoOpenChange}>
+          {(change) => (
+            <SwitchField
+              class="workspace-changes-auto-open"
+              checked={props.autoOpen ?? true}
+              onChange={(on: boolean) => change()(on)}
+              label={t("conversation.workspaceChanges.autoOpen")}
+            />
+          )}
         </Show>
         <Show when={props.selectedPath && props.diff !== null}>
           <pre class="workspace-changes-diff">

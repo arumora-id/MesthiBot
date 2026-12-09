@@ -97,6 +97,7 @@ export const messages = defineMessages("conversation", {
   "conversation.workspaceChanges.commitYes": "Commit",
   "conversation.workspaceChanges.undone": "{count} files were put back.",
   "conversation.workspaceChanges.committed": "Saved as commit {commit}.",
+  "conversation.workspaceChanges.autoOpen": "Open this pane when the agent changes files",
   "conversation.workspaceRuns.title": "Run",
   "conversation.workspaceRuns.refresh": "Refresh",
   "conversation.workspaceRuns.loading": "Loading scripts",

@@ -84,6 +84,7 @@ import { MAX_SIDE_SPLITS } from "./stores/panels-store";
 import type { VoiceConversationKind } from "./stores/voice-session-store";
 import { useVoiceTalkKey } from "./voice-talk-key";
 import { setVoiceTalkMode, useVoiceTalkMode } from "./voice-talk-mode";
+import { changesAutoOpen, setChangesAutoOpen } from "./workspace-changes-auto-open";
 import { createWorkspaceDatabaseController, type WorkspaceDatabaseApi } from "./workspace-database-controller";
 import { createWorkspacePublishController, type WorkspacePublishApi } from "./workspace-publish-controller";
 import { createWorkspaceRunsController, type WorkspaceRunsApi } from "./workspace-runs-controller";
@@ -530,6 +531,36 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
   const [workspaceChangesPath, setWorkspaceChangesPath] = createSignal<string | null>(null);
   const [workspaceChangesDiff, setWorkspaceChangesDiff] = createSignal<string | null>(null);
   const [workspaceChangesBusy, setWorkspaceChangesBusy] = createSignal(false);
+  const autoOpenKey = () => ({ serverId: props.server?.id ?? "local", agentId: props.agent?.id ?? "" });
+  const [changesAutoOpenOn, setChangesAutoOpenOn] = createSignal(true);
+  createEffect(autoOpenKey, ({ serverId, agentId }) => {
+    setChangesAutoOpenOn(agentId ? changesAutoOpen(serverId, agentId) : true);
+  });
+  const toggleChangesAutoOpen = (enabled: boolean) => {
+    const { serverId, agentId } = untrack(autoOpenKey);
+    if (!agentId) return;
+    setChangesAutoOpen(serverId, agentId, enabled);
+    setChangesAutoOpenOn(enabled);
+  };
+  let wasWorking = false;
+  createEffect(
+    () => ({ working: agentActivity() === "Working", agentId: props.agent?.id ?? null }),
+    ({ working, agentId }) => {
+      const finished = wasWorking && !working;
+      wasWorking = working;
+      if (!finished || !agentId || untrack(changesShown) || untrack(activeRightPanel) !== "none") return;
+      if (!untrack(changesAutoOpenOn) || !untrack(sidePanelPanes).includes("changes")) return;
+      const api = workspaceChangesApi();
+      if (!api) return;
+      void api.latestWorkspaceChanges(agentId).then(
+        (changes) => {
+          if ((changes?.files.length ?? 0) === 0 || props.agent?.id !== agentId) return;
+          if (untrack(activeRightPanel) === "none") openSidePanelPane("changes");
+        },
+        () => undefined,
+      );
+    },
+  );
   const changesShown = () =>
     activeRightPanel() === "changes" || (sidePanelOpen() && sideSplits().some((group) => group.selected === "changes"));
   const changesFailure = (error: unknown) =>
@@ -897,6 +928,8 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
         onRefresh={loadWorkspaceChanges}
         onUndo={undoWorkspaceChanges}
         onCommit={commitWorkspaceChanges}
+        autoOpen={changesAutoOpenOn()}
+        onAutoOpenChange={toggleChangesAutoOpen}
       />
     </Show>
   );
