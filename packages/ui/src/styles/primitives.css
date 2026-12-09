@@ -976,7 +976,11 @@ html.ui-textarea-resizing {
 .ui-switch[data-size="sm"] {
   --ui-switch-thumb-size: var(--mesthibot-switch-sm-thumb);
   --ui-switch-inset: var(--mesthibot-switch-sm-inset);
-  --ui-switch-travel: calc(var(--mesthibot-switch-sm-width) - var(--ui-switch-thumb-size) - (var(--ui-switch-inset) * 2));
+  --ui-switch-travel: calc(
+    var(--mesthibot-switch-sm-width) -
+    var(--ui-switch-thumb-size) -
+    (var(--ui-switch-inset) * 2)
+  );
   width: var(--mesthibot-switch-sm-width);
   height: var(--mesthibot-switch-sm-height);
 }
@@ -2104,15 +2108,15 @@ html.ui-textarea-resizing {
 }
 
 .ui-plush-fauna-ear {
-  fill: #a77fd6;
+  fill: var(--mesthibot-plush-ear);
 }
 
 .ui-plush-fauna-ear-inner {
-  fill: #d9bdf3;
+  fill: var(--mesthibot-plush-ear-inner);
 }
 
 .ui-plush-fauna-horn {
-  fill: #3b2350;
+  fill: var(--mesthibot-plush-horn);
 }
 
 .ui-plush-body-image {

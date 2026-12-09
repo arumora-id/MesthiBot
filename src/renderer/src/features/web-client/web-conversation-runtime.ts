@@ -379,6 +379,11 @@ export function createWebConversationRuntime(
       workspacePublishState: (agentId) => remote.workspacePublishState(agentId),
       setPublishTarget: (input) => remote.setPublishTarget(input),
       publishWorkspace: (agentId) => remote.publishWorkspace(agentId),
+      workspaceDatabaseState: (agentId) => remote.workspaceDatabaseState(agentId),
+      saveDatabaseConnection: (input) => remote.saveDatabaseConnection(input),
+      removeDatabaseConnection: (input) => remote.removeDatabaseConnection(input),
+      databaseTables: (input) => remote.databaseTables(input),
+      databaseQuery: (input) => remote.databaseQuery(input),
       onAttachmentImport(listener) {
         listeners.add(listener);
         return () => {

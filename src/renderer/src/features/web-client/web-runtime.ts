@@ -73,16 +73,23 @@ import type {
 import {
   type BrowserElementPickState,
   canAdministerServer,
+  type DatabaseConnectionRef,
+  type DatabaseQueryInput,
+  type DatabaseQueryResult,
+  type DatabaseTable,
   DEFAULT_PROVIDER_ACCOUNT_ID,
   decodeAgentFastModels,
   decodeAgentModelListings,
   decodeAgentSteeringModels,
   decodeBrowserElementPickState,
   decodeCreditsAskMuted,
+  decodeDatabaseQueryResult,
+  decodeDatabaseTables,
   decodeProviderModelSources,
   decodePublishRecord,
   decodeUsageCredits,
   decodeWorkspaceCommitResult,
+  decodeWorkspaceDatabaseState,
   decodeWorkspaceDirectory,
   decodeWorkspaceFileDiff,
   decodeWorkspacePublishState,
@@ -105,8 +112,10 @@ import {
   isSidebarLayoutSnapshot,
   isTeamPresenceSnapshot,
   type PublishRecord,
+  type SaveDatabaseConnectionInput,
   type SetPublishTargetInput,
   type WorkspaceCommitResult,
+  type WorkspaceDatabaseState,
   type WorkspacePublishState,
   type WorkspaceRun,
   type WorkspaceRunStopResult,
@@ -275,6 +284,10 @@ import {
   WORKSPACE_CHANGES_CAPABILITY,
   WORKSPACE_CHANGES_ROUTES,
 } from "@mesthibot/contracts/team-protocol/workspace-changes-v1";
+import {
+  WORKSPACE_DATABASE_CAPABILITY,
+  WORKSPACE_DATABASE_ROUTES,
+} from "@mesthibot/contracts/team-protocol/workspace-database-v1";
 import {
   WORKSPACE_DIRECTORY_CAPABILITY,
   WORKSPACE_DIRECTORY_ROUTES,
@@ -496,6 +509,11 @@ export interface WebWorkspaceRuntime {
   workspacePublishState(agentId: string): Promise<WorkspacePublishState>;
   setPublishTarget(input: SetPublishTargetInput): Promise<WorkspacePublishState>;
   publishWorkspace(agentId: string): Promise<PublishRecord>;
+  workspaceDatabaseState(agentId: string): Promise<WorkspaceDatabaseState>;
+  saveDatabaseConnection(input: SaveDatabaseConnectionInput): Promise<WorkspaceDatabaseState>;
+  removeDatabaseConnection(input: DatabaseConnectionRef): Promise<WorkspaceDatabaseState>;
+  databaseTables(input: DatabaseConnectionRef): Promise<DatabaseTable[]>;
+  databaseQuery(input: DatabaseQueryInput): Promise<DatabaseQueryResult>;
   listHiddenAgents?: () => Promise<HiddenAgentsSnapshot>;
   setAgentHidden?: (input: SetAgentHiddenInput) => Promise<HiddenAgentsSnapshot>;
   listAgentColors?: () => Promise<AgentColors>;
@@ -915,6 +933,16 @@ export function createWebWorkspaceRuntime(
   ): Promise<T> {
     if (!capabilities.includes(WORKSPACE_RUNS_CAPABILITY))
       throw new Error(currentText().t("error.team.workspaceRunsUnsupported"));
+    return decode(await request("POST", path, body));
+  }
+
+  async function workspaceDatabaseRequest<T>(
+    path: string,
+    body: TeamProtocolV2Json,
+    decode: (value: unknown) => T,
+  ): Promise<T> {
+    if (!capabilities.includes(WORKSPACE_DATABASE_CAPABILITY))
+      throw new Error(currentText().t("error.team.workspaceDatabaseUnsupported"));
     return decode(await request("POST", path, body));
   }
 
@@ -1806,6 +1834,22 @@ export function createWebWorkspaceRuntime(
       ),
     stopWorkspaceRun: (agentId, runId) =>
       workspaceRunsRequest(WORKSPACE_RUNS_ROUTES.stop, { agentId, runId }, decodeWorkspaceRunStopResult),
+    workspaceDatabaseState: (agentId) =>
+      workspaceDatabaseRequest(WORKSPACE_DATABASE_ROUTES.state, { agentId }, decodeWorkspaceDatabaseState),
+    saveDatabaseConnection: (input) =>
+      workspaceDatabaseRequest(
+        WORKSPACE_DATABASE_ROUTES.save,
+        { agentId: input.agentId, connection: { ...input.connection } },
+        decodeWorkspaceDatabaseState,
+      ),
+    removeDatabaseConnection: (input) =>
+      workspaceDatabaseRequest(WORKSPACE_DATABASE_ROUTES.remove, { ...input }, decodeWorkspaceDatabaseState),
+    databaseTables: (input) =>
+      workspaceDatabaseRequest(WORKSPACE_DATABASE_ROUTES.tables, { ...input }, (value) =>
+        decodeDatabaseTables(isDynamicRecord(value) ? value.tables : undefined),
+      ),
+    databaseQuery: (input) =>
+      workspaceDatabaseRequest(WORKSPACE_DATABASE_ROUTES.query, { ...input }, decodeDatabaseQueryResult),
     workspacePublishState: (agentId) =>
       workspacePublishRequest(WORKSPACE_PUBLISH_ROUTES.state, { agentId }, decodeWorkspacePublishState),
     setPublishTarget: (input) =>

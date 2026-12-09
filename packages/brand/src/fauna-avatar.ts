@@ -127,7 +127,7 @@ function eyes(spec: EyeSpec, face: FaunaFace): string {
     const grow = face === "wide" ? 1.18 : 1;
     const lookX = face === "think" ? 5 : 0;
     const lookY = face === "think" ? -6 : 0;
-    out += `<g class="fauna-eye"><ellipse cx="${x}" cy="${y}" rx="${round(rx * grow)}" ry="${round(ry * grow)}" fill="${fill}"/>`;
+    out += `<g data-fauna-part="eye"><ellipse cx="${x}" cy="${y}" rx="${round(rx * grow)}" ry="${round(ry * grow)}" fill="${fill}"/>`;
     if (pupil) out += `<circle cx="${x + lookX}" cy="${y + lookY}" r="${round(pupil * grow)}" fill="#141008"/>`;
     const shineX = x + lookX - rx * 0.35;
     const shineY = y + lookY - ry * 0.4;

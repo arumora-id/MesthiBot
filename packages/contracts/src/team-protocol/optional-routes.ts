@@ -193,6 +193,7 @@ import { WORKFLOWS_STEP_SETTINGS_CODECS } from "./workflows-step-settings-v1";
 import { WORKFLOWS_SUNRA_CODECS } from "./workflows-sunra-v1";
 import { WORKFLOWS_CODECS } from "./workflows-v1";
 import { WORKSPACE_CHANGES_CODECS } from "./workspace-changes-v1";
+import { WORKSPACE_DATABASE_CODECS } from "./workspace-database-v1";
 import { WORKSPACE_DIRECTORY_CODECS } from "./workspace-directory-v1";
 import { WORKSPACE_PUBLISH_CODECS } from "./workspace-publish-v1";
 import { WORKSPACE_RUNS_CODECS } from "./workspace-runs-v1";
@@ -260,6 +261,7 @@ const CODECS: ReadonlyMap<string, OptionalRouteCodec> = new Map([
   ...WORKSPACE_CHANGES_CODECS,
   ...WORKSPACE_RUNS_CODECS,
   ...WORKSPACE_PUBLISH_CODECS,
+  ...WORKSPACE_DATABASE_CODECS,
   ...AGENT_HOST_SETTINGS_CODECS,
   ...AGENT_BACKUP_MODELS_CODECS,
   ...AGENT_TASK_LIMIT_CODECS,

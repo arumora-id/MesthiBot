@@ -4,6 +4,7 @@ import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@mesthibot/contracts/team-
 import { BROWSER_PROFILES_CAPABILITY } from "@mesthibot/contracts/team-protocol/browser-profiles-v1";
 import { ROUTINE_RUN_COMMAND_CAPABILITY } from "@mesthibot/contracts/team-protocol/routine-run-command-v1";
 import { WORKSPACE_CHANGES_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-changes-v1";
+import { WORKSPACE_DATABASE_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-database-v1";
 import { WORKSPACE_DIRECTORY_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-directory-v1";
 import { WORKSPACE_PUBLISH_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-publish-v1";
 import { WORKSPACE_RUNS_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-runs-v1";
@@ -30,6 +31,7 @@ import { SubagentPanel } from "@mesthibot/ui/features/conversation/Subagents";
 import { ThreadsPane } from "@mesthibot/ui/features/conversation/threads/ThreadsPane";
 import { VoicePill } from "@mesthibot/ui/features/conversation/VoicePill";
 import { WorkspaceChangesPane } from "@mesthibot/ui/features/conversation/WorkspaceChangesPane";
+import { WorkspaceDatabasePane } from "@mesthibot/ui/features/conversation/WorkspaceDatabasePane";
 import { WorkspacePublishSection } from "@mesthibot/ui/features/conversation/WorkspacePublishSection";
 import { WorkspaceRunsPane } from "@mesthibot/ui/features/conversation/WorkspaceRunsPane";
 import { McpSignInRelayDialog } from "@mesthibot/ui/features/settings/McpSignInPage";
@@ -80,6 +82,7 @@ import { MAX_SIDE_SPLITS } from "./stores/panels-store";
 import type { VoiceConversationKind } from "./stores/voice-session-store";
 import { useVoiceTalkKey } from "./voice-talk-key";
 import { setVoiceTalkMode, useVoiceTalkMode } from "./voice-talk-mode";
+import { createWorkspaceDatabaseController, type WorkspaceDatabaseApi } from "./workspace-database-controller";
 import { createWorkspacePublishController, type WorkspacePublishApi } from "./workspace-publish-controller";
 import { createWorkspaceRunsController, type WorkspaceRunsApi } from "./workspace-runs-controller";
 
@@ -501,6 +504,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     (props.server?.kind !== "remote" || serverSupportsCapability(props.server, WORKSPACE_RUNS_CAPABILITY))
       ? (["run"] as const)
       : []),
+    ...(props.agent && !channel && workspaceDatabaseApi() ? (["database"] as const) : []),
     ...(props.agent || channel ? (["settings"] as const) : []),
   ]);
   const [workspaceChanges, setWorkspaceChanges] = createSignal<WorkspaceTurnChanges | null | undefined>(undefined);
@@ -569,6 +573,29 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (!api) return;
     runWorkspaceChange((agentId) => api.commitWorkspace({ agentId, message }));
   };
+  const workspaceDatabaseApi = (): WorkspaceDatabaseApi | null => {
+    if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, WORKSPACE_DATABASE_CAPABILITY))
+      return null;
+    const agent = conversationRuntime(props).agent;
+    const { workspaceDatabaseState, saveDatabaseConnection, removeDatabaseConnection, databaseTables, databaseQuery } =
+      agent;
+    if (
+      !workspaceDatabaseState ||
+      !saveDatabaseConnection ||
+      !removeDatabaseConnection ||
+      !databaseTables ||
+      !databaseQuery
+    )
+      return null;
+    return { workspaceDatabaseState, saveDatabaseConnection, removeDatabaseConnection, databaseTables, databaseQuery };
+  };
+  const workspaceDatabase = createWorkspaceDatabaseController({
+    api: workspaceDatabaseApi,
+    agentId: () => props.agent?.id ?? null,
+    shown: () =>
+      activeRightPanel() === "database" ||
+      (sidePanelOpen() && sideSplits().some((group) => group.selected === "database")),
+  });
   const workspacePublishApi = (): WorkspacePublishApi | null => {
     if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, WORKSPACE_PUBLISH_CAPABILITY))
       return null;
@@ -860,6 +887,30 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       />
     </Show>
   );
+  const databasePane = (split: boolean) => (
+    <Show when={sidePanelPanes().includes("database")}>
+      <WorkspaceDatabasePane
+        state={workspaceDatabase.state()}
+        selectedId={workspaceDatabase.selectedId()}
+        tables={workspaceDatabase.tables()}
+        result={workspaceDatabase.result()}
+        error={workspaceDatabase.error()}
+        busy={workspaceDatabase.busy()}
+        sql={workspaceDatabase.sql()}
+        confirmWrite={workspaceDatabase.confirmWrite()}
+        canManage={serverCanAdminister(props.server, WORKSPACE_DATABASE_CAPABILITY)}
+        resizer={paneResizer(split, "workspace-database-panel")}
+        onSelect={workspaceDatabase.select}
+        onSqlChange={workspaceDatabase.setSql}
+        onRun={workspaceDatabase.run}
+        onConfirmWrite={workspaceDatabase.confirm}
+        onCancelWrite={workspaceDatabase.cancelWrite}
+        onOpenTable={workspaceDatabase.openTable}
+        onSave={workspaceDatabase.save}
+        onRemove={workspaceDatabase.remove}
+      />
+    </Show>
+  );
   const runPane = (split: boolean) => (
     <Show when={sidePanelPanes().includes("run")}>
       <WorkspaceRunsPane
@@ -1109,6 +1160,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (pane === "threads") return threadsPane(true);
     if (pane === "changes") return changesPane(true);
     if (pane === "run") return runPane(true);
+    if (pane === "database") return databasePane(true);
     if (pane === "subagent") return subagentPane(true);
     if (pane === "settings") return settingsPane(true);
     return <Show when={browserSidebarOpen()}>{browserPane(true)}</Show>;
@@ -1257,6 +1309,8 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       <Show when={activeRightPanel() === "changes"}>{changesPane(false)}</Show>
 
       <Show when={activeRightPanel() === "run"}>{runPane(false)}</Show>
+
+      <Show when={activeRightPanel() === "database"}>{databasePane(false)}</Show>
 
       <Show when={activeRightPanel() === "subagent"}>{subagentPane(false)}</Show>
 

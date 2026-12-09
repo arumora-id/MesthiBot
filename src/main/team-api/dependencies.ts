@@ -109,6 +109,7 @@ import type { VoiceOperationError } from "../voice-model-service";
 import type { WorkflowFileExporter } from "../workflow-file-export";
 import type { WorkflowFoldersService } from "../workflow-folders-service";
 import type { WorkspaceChangesAccess } from "../workspace-changes-access";
+import type { WorkspaceDatabaseAccess } from "../workspace-database-access";
 import type { WorkspacePublishAccess } from "../workspace-publish-access";
 import type { WorkspaceRunsAccess } from "../workspace-runs-access";
 
@@ -684,6 +685,7 @@ export interface TeamApiOptions {
   workspaceChanges?: WorkspaceChangesAccess;
   workspaceRuns?: WorkspaceRunsAccess;
   workspacePublish?: WorkspacePublishAccess;
+  workspaceDatabase?: WorkspaceDatabaseAccess;
   admin?: TeamApiAdmin;
   appVersion?: string;
   store: TeamStore;

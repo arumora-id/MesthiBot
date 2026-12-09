@@ -8,6 +8,7 @@ import {
   buttonVariants,
   ChevronDown,
   ContextMenu,
+  Database,
   DropdownMenu,
   Ellipsis,
   FileDiff,
@@ -79,6 +80,7 @@ const SIDE_PANEL_PANES = {
   files: { label: "conversation.sidePanel.pane.files", icon: () => <Folder aria-hidden="true" /> },
   changes: { label: "conversation.sidePanel.pane.changes", icon: () => <FileDiff aria-hidden="true" /> },
   run: { label: "conversation.sidePanel.pane.run", icon: () => <SquareTerminal aria-hidden="true" /> },
+  database: { label: "conversation.sidePanel.pane.database", icon: () => <Database aria-hidden="true" /> },
   threads: { label: "conversation.sidePanel.pane.threads", icon: () => <MessagesSquare aria-hidden="true" /> },
   settings: { label: "conversation.sidePanel.pane.settings", icon: () => <Settings aria-hidden="true" /> },
   question: {

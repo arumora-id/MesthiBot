@@ -220,6 +220,8 @@
     "./team-protocol/workspace-changes-v1": "./src/team-protocol/workspace-changes-v1.ts",
     "./team-protocol/workspace-runs-v1": "./src/team-protocol/workspace-runs-v1.ts",
     "./team-protocol/workspace-publish-v1": "./src/team-protocol/workspace-publish-v1.ts",
+    "./team-protocol/workspace-database-v1": "./src/team-protocol/workspace-database-v1.ts",
+    "./database-sql": "./src/database-sql.ts",
     "./team-protocol/browser-element-pick-v1": "./src/team-protocol/browser-element-pick-v1.ts",
     "./team-protocol/conversation-file-search-v1": "./src/team-protocol/conversation-file-search-v1.ts",
     "./team-protocol/routine-flow-stop-v1": "./src/team-protocol/routine-flow-stop-v1.ts",

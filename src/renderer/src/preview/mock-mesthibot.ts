@@ -87,6 +87,9 @@ import {
   type CustomProviderSummary,
   channelFolderCoverage,
   createMcpServerId,
+  type DatabaseConnection,
+  type DatabaseConnectionRef,
+  type DatabaseQueryInput,
   DEFAULT_AGENT_ACCESS,
   DEFAULT_AGENT_DEFAULTS,
   DEFAULT_AGENT_MEMORY_LIMIT,
@@ -183,6 +186,7 @@ import {
   type Routine,
   type RoutineRun,
   type RoutineSchedule,
+  type SaveDatabaseConnectionInput,
   type SendMessageInput,
   type ServerAuditEntry,
   type SetAgentAvatarInput,
@@ -433,6 +437,22 @@ const MOCK_WORKSPACE_SCRIPTS: WorkspaceScript[] = [
 ];
 const mockWorkspaceRuns: WorkspaceRun[] = [];
 let mockPublishTarget: PublishTarget | null = null;
+const mockDatabaseConnections: DatabaseConnection[] = [
+  {
+    id: "db-main",
+    name: "Shop database",
+    kind: "postgres",
+    host: "db.example.com",
+    port: 5432,
+    database: "shop",
+    user: "app_reader",
+    credentialId: "vault-db",
+    ssl: true,
+    path: "",
+    readOnly: true,
+    production: true,
+  },
+];
 const mockPublishHistory: PublishRecord[] = [];
 
 function mockWorkspaceDirectory(path: string): WorkspaceDirectory {
@@ -3164,6 +3184,44 @@ export function createMockMesthiBot(options: MockMesthiBotOptions = {}): MockMes
         `diff --git a/${input.path} b/${input.path}\n--- a/${input.path}\n+++ b/${input.path}\n@@ -1 +1 @@\n-export const answer = 41;\n+export const answer = 42;\n`,
       undoWorkspaceTurn: async () => ({ restored: 3 }),
       commitWorkspace: async () => ({ commit: "0123456789abcdef0123456789abcdef01234567" }),
+      workspaceDatabaseState: async () => ({
+        connections: mockDatabaseConnections.map((connection) => ({ ...connection })),
+        credentials: [{ id: "vault-db", name: "db.example.com (app_reader)" }],
+      }),
+      saveDatabaseConnection: async (input: SaveDatabaseConnectionInput) => {
+        const index = mockDatabaseConnections.findIndex((entry) => entry.id === input.connection.id);
+        if (index === -1) mockDatabaseConnections.push({ ...input.connection });
+        else mockDatabaseConnections[index] = { ...input.connection };
+        return {
+          connections: mockDatabaseConnections.map((connection) => ({ ...connection })),
+          credentials: [{ id: "vault-db", name: "db.example.com (app_reader)" }],
+        };
+      },
+      removeDatabaseConnection: async (input: DatabaseConnectionRef) => {
+        const index = mockDatabaseConnections.findIndex((entry) => entry.id === input.connectionId);
+        if (index !== -1) mockDatabaseConnections.splice(index, 1);
+        return {
+          connections: mockDatabaseConnections.map((connection) => ({ ...connection })),
+          credentials: [{ id: "vault-db", name: "db.example.com (app_reader)" }],
+        };
+      },
+      databaseTables: async () => [
+        { schema: "public", name: "customers", kind: "table" as const },
+        { schema: "public", name: "orders", kind: "table" as const },
+        { schema: "public", name: "monthly_revenue", kind: "view" as const },
+      ],
+      databaseQuery: async (input: DatabaseQueryInput) => ({
+        columns: ["id", "name", "city", "created_at"],
+        rows: [
+          ["1", "Toko Sinar", "Jakarta", "2026-11-02T08:00:00.000Z"],
+          ["2", "CV Maju", "Bandung", "2026-11-05T10:30:00.000Z"],
+          ["3", "Warung Bu Sri", null, "2026-11-09T14:12:00.000Z"],
+        ],
+        rowCount: 3,
+        truncated: false,
+        durationMs: 18,
+        statement: /^\s*(select|with)/iu.test(input.sql) ? ("read" as const) : ("write" as const),
+      }),
       workspacePublishState: async () => ({
         target: mockPublishTarget,
         history: mockPublishHistory.map((record) => ({ ...record })),

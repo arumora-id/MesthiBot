@@ -47,7 +47,7 @@
   overflow: hidden;
   color: var(--mesthibot-text-secondary);
   font-family: var(--mesthibot-font-mono, ui-monospace, monospace);
-  font-size: 12px;
+  font-size: var(--mesthibot-text-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -60,7 +60,7 @@
 .workspace-runs-status {
   flex: none;
   min-width: 5em;
-  font-size: 0.85em;
+  font-size: var(--mesthibot-text-xs);
   color: var(--mesthibot-text-secondary);
 }
 
@@ -76,7 +76,7 @@
   flex: none;
   margin-inline-start: auto;
   color: var(--mesthibot-text-secondary);
-  font-size: 0.85em;
+  font-size: var(--mesthibot-text-xs);
 }
 
 .workspace-runs-log {

@@ -131,6 +131,7 @@ import { vaultIpcHandlers } from "./ipc/vault-handlers";
 import { voiceIpcHandlers } from "./ipc/voice-handlers";
 import { workflowIpcHandlers } from "./ipc/workflow-handlers";
 import { workspaceChangesIpcHandlers } from "./ipc/workspace-changes-handlers";
+import { workspaceDatabaseIpcHandlers } from "./ipc/workspace-database-handlers";
 import { workspacePublishIpcHandlers } from "./ipc/workspace-publish-handlers";
 import { workspaceRunsIpcHandlers } from "./ipc/workspace-runs-handlers";
 import { KeepAwake } from "./keep-awake";
@@ -201,6 +202,7 @@ import { placeWindowButtons } from "./window-buttons";
 import { clearEarlierWindowsNotifications } from "./windows-notification-history";
 import { restartOutsideWindowsPackage } from "./windows-package-restart";
 import { createWorkspaceChangesAccess } from "./workspace-changes-access";
+import { createWorkspaceDatabaseAccess } from "./workspace-database-access";
 import { createWorkspacePublishAccess } from "./workspace-publish-access";
 import { createWorkspaceRunsAccess } from "./workspace-runs-access";
 
@@ -755,6 +757,7 @@ function registerIpcHandlers({
   workspaceChanges,
   workspaceRuns,
   workspacePublish,
+  workspaceDatabases,
   channelFolders,
   agentInstructions,
   browserProfiles,
@@ -938,6 +941,10 @@ function registerIpcHandlers({
     }),
     ...workspacePublishIpcHandlers({
       access: createWorkspacePublishAccess(workspacePublish, vault, () => service.listAgents()),
+      remoteServers,
+    }),
+    ...workspaceDatabaseIpcHandlers({
+      access: createWorkspaceDatabaseAccess(workspaceDatabases, vault, () => service.listAgents()),
       remoteServers,
     }),
     ...agentFolderIpcHandlers({

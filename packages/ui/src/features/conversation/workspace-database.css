@@ -1,0 +1,64 @@
+.workspace-database-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mesthibot-space-2);
+  margin: 0;
+  color: var(--mesthibot-text-secondary);
+  font-size: var(--mesthibot-text-xs);
+}
+
+.workspace-database-production {
+  color: var(--mesthibot-danger, var(--mesthibot-text-primary));
+  font-weight: 600;
+}
+
+.workspace-database-tables {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 180px;
+  margin: 0;
+  overflow: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-database-sql {
+  font-family: var(--mesthibot-font-mono, ui-monospace, monospace);
+  font-size: var(--mesthibot-text-xs);
+}
+
+.workspace-database-grid {
+  max-height: 50vh;
+  overflow: auto;
+  border: 1px solid var(--mesthibot-border);
+  border-radius: var(--mesthibot-radius-md);
+}
+
+.workspace-database-grid table {
+  border-collapse: collapse;
+  font-family: var(--mesthibot-font-mono, ui-monospace, monospace);
+  font-size: var(--mesthibot-text-xs);
+}
+
+.workspace-database-grid th,
+.workspace-database-grid td {
+  max-width: 320px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--mesthibot-border);
+  padding: 4px 8px;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-database-grid th {
+  position: sticky;
+  top: 0;
+  background: var(--mesthibot-bg-subtle, var(--mesthibot-hover));
+  font-weight: 600;
+}
+
+.workspace-database-grid td[data-null] {
+  color: var(--mesthibot-text-muted);
+}

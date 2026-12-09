@@ -63,6 +63,11 @@ export interface ConversationRuntime {
         | "workspacePublishState"
         | "setPublishTarget"
         | "publishWorkspace"
+        | "workspaceDatabaseState"
+        | "saveDatabaseConnection"
+        | "removeDatabaseConnection"
+        | "databaseTables"
+        | "databaseQuery"
       >
     >;
   browser: Pick<

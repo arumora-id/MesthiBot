@@ -43,6 +43,8 @@ import {
   decodeCompanySignInSettings,
   decodeCreditsAskMuted,
   decodeCreditsHoldResult,
+  decodeDatabaseQueryResult,
+  decodeDatabaseTables,
   decodeHermesImportPreview,
   decodeHermesImportResult,
   decodeHostAgentMemoryLimit,
@@ -96,6 +98,7 @@ import {
   decodeServerAuditLog,
   decodeTestCompanySignInResult,
   decodeWorkspaceCommitResult,
+  decodeWorkspaceDatabaseState,
   decodeWorkspaceDirectory,
   decodeWorkspaceFileDiff,
   decodeWorkspacePublishState,
@@ -753,6 +756,14 @@ const workspaceChangesGroup = bridgeGroup(IPC_ENDPOINTS.workspaceChanges, {
   workspaceFileDiff: decodeWorkspaceFileDiff,
   undoWorkspaceTurn: decodeWorkspaceUndoResult,
   commitWorkspace: decodeWorkspaceCommitResult,
+});
+
+const workspaceDatabaseGroup = bridgeGroup(IPC_ENDPOINTS.workspaceDatabase, {
+  workspaceDatabaseState: decodeWorkspaceDatabaseState,
+  saveDatabaseConnection: decodeWorkspaceDatabaseState,
+  removeDatabaseConnection: decodeWorkspaceDatabaseState,
+  databaseTables: decodeDatabaseTables,
+  databaseQuery: decodeDatabaseQueryResult,
 });
 
 const workspacePublishGroup = bridgeGroup(IPC_ENDPOINTS.workspacePublish, {
@@ -1593,6 +1604,7 @@ const mesthibotApi: MesthiBotDesktopApi = {
     ...workspaceChangesGroup,
     ...workspaceRunsGroup,
     ...workspacePublishGroup,
+    ...workspaceDatabaseGroup,
     ...bridgeGroup(IPC_ENDPOINTS.channelFolders, {
       listChannelFolders: decodeChannelFolderListFromMain,
       chooseChannelFolder: decodeChannelFolderChangeFromMain,

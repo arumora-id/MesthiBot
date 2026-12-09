@@ -26,7 +26,7 @@
   }
 }
 
-.agent-avatar-fauna[data-animate] .fauna-eye {
+.agent-avatar-fauna[data-animate] [data-fauna-part="eye"] {
   transform-box: fill-box;
   transform-origin: center;
   animation: fauna-avatar-blink 5.5s ease-in-out infinite;
@@ -39,7 +39,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .agent-avatar-fauna .fauna-eye,
+  .agent-avatar-fauna [data-fauna-part="eye"],
   .agent-avatar-fauna > .fauna-avatar-svg {
     animation: none;
   }

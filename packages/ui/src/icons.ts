@@ -57,6 +57,7 @@ export { default as CornerDownLeft } from "lucide-solid/icons/corner-down-left";
 export { default as Cpu } from "lucide-solid/icons/cpu";
 export { default as CreditCard } from "lucide-solid/icons/credit-card";
 export { default as Crown } from "lucide-solid/icons/crown";
+export { default as Database } from "lucide-solid/icons/database";
 export { default as DecimalsArrowRight } from "lucide-solid/icons/decimals-arrow-right";
 export { default as Download } from "lucide-solid/icons/download";
 export { default as Ellipsis } from "lucide-solid/icons/ellipsis";

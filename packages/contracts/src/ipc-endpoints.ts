@@ -713,6 +713,14 @@ import type {
   WorkspaceUndoInput,
   WorkspaceUndoResult,
 } from "./ipc-workspace-changes";
+import type {
+  DatabaseConnectionRef,
+  DatabaseQueryInput,
+  DatabaseQueryResult,
+  DatabaseTable,
+  SaveDatabaseConnectionInput,
+  WorkspaceDatabaseState,
+} from "./ipc-workspace-database";
 import type { PublishRecord, SetPublishTargetInput, WorkspacePublishState } from "./ipc-workspace-publish";
 import type {
   WorkspaceRun,
@@ -1845,6 +1853,17 @@ export const IPC_ENDPOINTS = {
     setPublishTarget: scopedRequest<SetPublishTargetInput, WorkspacePublishState>()("agent:workspace-publish:target"),
     publishWorkspace: scopedRequest<string, PublishRecord>()("agent:workspace-publish:publish"),
   },
+  workspaceDatabase: {
+    workspaceDatabaseState: scopedRequest<string, WorkspaceDatabaseState>()("agent:workspace-database:state"),
+    saveDatabaseConnection: scopedRequest<SaveDatabaseConnectionInput, WorkspaceDatabaseState>()(
+      "agent:workspace-database:save",
+    ),
+    removeDatabaseConnection: scopedRequest<DatabaseConnectionRef, WorkspaceDatabaseState>()(
+      "agent:workspace-database:remove",
+    ),
+    databaseTables: scopedRequest<DatabaseConnectionRef, DatabaseTable[]>()("agent:workspace-database:tables"),
+    databaseQuery: scopedRequest<DatabaseQueryInput, DatabaseQueryResult>()("agent:workspace-database:query"),
+  },
   agentFolders: {
     listAgentFolders: scopedRequest<string, AgentFolderList>()("agent:folders:list"),
     chooseAgentFolder: request<ChooseAgentFolderInput, AgentFolderChange>()("agent:folders:choose"),
@@ -2208,6 +2227,7 @@ export const IPC_GROUP_PATHS = {
   workspaceChanges: "agent",
   workspaceRuns: "agent",
   workspacePublish: "agent",
+  workspaceDatabase: "agent",
   agentInstructions: "agent",
   attachmentImports: null,
   browser: "browser",

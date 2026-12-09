@@ -203,7 +203,7 @@ body[data-browser-full-view] .app-frame {
   flex: none;
   max-width: 96px;
   max-height: 64px;
-  border-radius: 4px;
+  border-radius: var(--mesthibot-radius-xs);
   object-fit: contain;
   background: var(--mesthibot-bg);
 }

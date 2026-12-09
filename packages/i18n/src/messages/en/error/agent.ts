@@ -150,6 +150,13 @@ export const messages = defineMessages("error.agent", {
   "error.agent.workspaceToolDenied": "The role of this agent does not allow this action.",
   "error.agent.workspaceRunNotFound": "This run is not in the list of this agent.",
   "error.agent.publishNoTarget": "Set where this agent publishes first.",
+  "error.agent.databaseConnectionMissing": "This database connection does not exist anymore.",
+  "error.agent.databaseFileMissing": "The SQLite file is not in the agent's workspace.",
+  "error.agent.databaseCredentialMissing":
+    "The sign-in for this database is not in the vault, or this agent cannot use it.",
+  "error.agent.databaseOneStatement": "Run one SQL statement at a time.",
+  "error.agent.databaseReadOnly": "This connection is read-only. An admin can allow changes in its settings.",
+  "error.agent.databaseWriteConfirm": "This query changes data. Confirm it first.",
   "error.agent.publishRunning": "A publish of this agent is still running.",
   "error.agent.publishFolderMissing":
     "The publish folder is not in the agent's workspace. Build the site first, or check the folder in the target.",

@@ -138,6 +138,11 @@ export function mockWebRuntimeFor(mock: MockMesthiBotControls, events: WebRuntim
     workspacePublishState: (agentId) => agent.workspacePublishState(agentId),
     setPublishTarget: (input) => agent.setPublishTarget(input),
     publishWorkspace: (agentId) => agent.publishWorkspace(agentId),
+    workspaceDatabaseState: (agentId) => agent.workspaceDatabaseState(agentId),
+    saveDatabaseConnection: (input) => agent.saveDatabaseConnection(input),
+    removeDatabaseConnection: (input) => agent.removeDatabaseConnection(input),
+    databaseTables: (input) => agent.databaseTables(input),
+    databaseQuery: (input) => agent.databaseQuery(input),
     react: (input) => agent.setMessageReaction(input),
     setAvatar: async (agentId, image) => {
       await agent.setAvatar({ agentId, image });
