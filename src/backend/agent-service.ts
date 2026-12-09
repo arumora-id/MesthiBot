@@ -297,6 +297,7 @@ import type { ProviderAccountStore } from "./agent/provider-account-store";
 import { isBalanceDiagnostic, isPlanLimitDiagnostic, providerResetDelayMs } from "./agent/provider-diagnostics";
 import { type AgentClientFactory, ProviderRuntime, toProviderOperationFailed } from "./agent/provider-runtime";
 import { ProviderSignInWaits } from "./agent/provider-sign-in-waits";
+import type { AgentQaTools } from "./agent/qa-tools";
 import { QueueControls } from "./agent/queue-controls";
 import {
   type FollowsUpOwnAnswer,
@@ -464,6 +465,7 @@ export interface AgentServiceOptions {
   visualPreview?: ChatVisualPreviewHost | null;
   setCommitCoAuthor?: SetCommitCoAuthor | undefined;
   databaseTools?: (() => AgentDatabaseTools | null) | undefined;
+  qaTools?: (() => AgentQaTools | null) | undefined;
   clearPictureBackground?: ((bytes: Uint8Array) => Uint8Array | null) | undefined;
   screenCapture?: ScreenCaptureHost | null;
   videoReader?: VideoReaderHost | null;
@@ -2183,6 +2185,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
       ...(options.visualPreview === undefined ? {} : { visualPreview: options.visualPreview }),
       ...(options.setCommitCoAuthor === undefined ? {} : { setCommitCoAuthor: options.setCommitCoAuthor }),
       ...(options.databaseTools === undefined ? {} : { databaseTools: options.databaseTools }),
+      ...(options.qaTools === undefined ? {} : { qaTools: options.qaTools }),
       ...(options.screenCapture === undefined ? {} : { screenCapture: options.screenCapture }),
       ...(options.videoReader === undefined ? {} : { videoReader: options.videoReader }),
       ...(options.avatarDecoder === undefined ? {} : { avatarDecoder: options.avatarDecoder }),

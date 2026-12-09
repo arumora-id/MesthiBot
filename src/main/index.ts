@@ -135,6 +135,7 @@ import { workflowIpcHandlers } from "./ipc/workflow-handlers";
 import { workspaceChangesIpcHandlers } from "./ipc/workspace-changes-handlers";
 import { workspaceDatabaseIpcHandlers } from "./ipc/workspace-database-handlers";
 import { workspacePublishIpcHandlers } from "./ipc/workspace-publish-handlers";
+import { workspaceQaIpcHandlers } from "./ipc/workspace-qa-handlers";
 import { workspaceRunsIpcHandlers } from "./ipc/workspace-runs-handlers";
 import { KeepAwake } from "./keep-awake";
 import { stopAppImageCrashpadHandlerAtExit } from "./linux-appimage-crashpad";
@@ -206,6 +207,7 @@ import { restartOutsideWindowsPackage } from "./windows-package-restart";
 import { createWorkspaceChangesAccess } from "./workspace-changes-access";
 import { createWorkspaceDatabaseAccess } from "./workspace-database-access";
 import { createWorkspacePublishAccess } from "./workspace-publish-access";
+import { createWorkspaceQaAccess } from "./workspace-qa-access";
 import { createWorkspaceRunsAccess } from "./workspace-runs-access";
 
 guardConsoleOutput([process.stdout, process.stderr], () => {
@@ -760,6 +762,7 @@ function registerIpcHandlers({
   workspaceRuns,
   workspacePublish,
   workspaceDatabases,
+  workspaceQa,
   channelFolders,
   agentInstructions,
   browserProfiles,
@@ -942,7 +945,16 @@ function registerIpcHandlers({
       remoteServers,
     }),
     ...workspacePublishIpcHandlers({
-      access: createWorkspacePublishAccess(workspacePublish, vault, () => service.listAgents()),
+      access: createWorkspacePublishAccess(
+        workspacePublish,
+        vault,
+        () => service.listAgents(),
+        (workspacePath) => workspaceQa.state(workspacePath).then((qa) => qa.gate),
+      ),
+      remoteServers,
+    }),
+    ...workspaceQaIpcHandlers({
+      access: createWorkspaceQaAccess(workspaceQa, () => service.listAgents()),
       remoteServers,
     }),
     ...workspaceDatabaseIpcHandlers({

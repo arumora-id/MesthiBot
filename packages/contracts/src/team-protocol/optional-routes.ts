@@ -197,6 +197,7 @@ import { WORKSPACE_CHANGES_CODECS } from "./workspace-changes-v1";
 import { WORKSPACE_DATABASE_CODECS } from "./workspace-database-v1";
 import { WORKSPACE_DIRECTORY_CODECS } from "./workspace-directory-v1";
 import { WORKSPACE_PUBLISH_CODECS } from "./workspace-publish-v1";
+import { WORKSPACE_QA_CODECS } from "./workspace-qa-v1";
 import { WORKSPACE_RUNS_CODECS } from "./workspace-runs-v1";
 
 export type { OptionalRouteCodec } from "./admin-wire";
@@ -264,6 +265,7 @@ const CODECS: ReadonlyMap<string, OptionalRouteCodec> = new Map([
   ...WORKSPACE_PUBLISH_CODECS,
   ...WORKSPACE_DATABASE_CODECS,
   ...AGENT_TOOL_POLICY_CODECS,
+  ...WORKSPACE_QA_CODECS,
   ...AGENT_HOST_SETTINGS_CODECS,
   ...AGENT_BACKUP_MODELS_CODECS,
   ...AGENT_TASK_LIMIT_CODECS,

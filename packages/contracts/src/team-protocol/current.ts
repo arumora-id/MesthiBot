@@ -297,6 +297,7 @@ import { WORKSPACE_DATABASE_CAPABILITY } from "./workspace-database-v1";
 import { WORKSPACE_DIRECTORY_CAPABILITY } from "./workspace-directory-v1";
 import { WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY } from "./workspace-only-process-limit-v1";
 import { WORKSPACE_PUBLISH_CAPABILITY } from "./workspace-publish-v1";
+import { WORKSPACE_QA_CAPABILITY } from "./workspace-qa-v1";
 import { WORKSPACE_RUNS_CAPABILITY } from "./workspace-runs-v1";
 
 export const TEAM_SEMANTIC_TAGS_CAPABILITY = "installed-skills";
@@ -558,6 +559,7 @@ export {
   WORKSPACE_DIRECTORY_CAPABILITY,
   WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY,
   WORKSPACE_PUBLISH_CAPABILITY,
+  WORKSPACE_QA_CAPABILITY,
   WORKSPACE_RUNS_CAPABILITY,
 };
 
@@ -894,6 +896,7 @@ const TEAM_CAPABILITY_REGISTRY = [
   [WORKSPACE_PUBLISH_CAPABILITY, V10],
   [WORKSPACE_DATABASE_CAPABILITY, V10],
   [AGENT_TOOL_POLICY_CAPABILITY, V10],
+  [WORKSPACE_QA_CAPABILITY, V10],
 ] as const satisfies readonly (readonly [string, TeamCapabilityPlacement])[];
 
 export const TEAM_CURRENT_CAPABILITIES = TEAM_CAPABILITY_REGISTRY.map(([capability]) => capability);

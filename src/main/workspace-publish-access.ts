@@ -30,6 +30,7 @@ export function createWorkspacePublishAccess(
   publisher: WorkspacePublish,
   vault: PublishVault,
   listAgents: () => readonly PublishAgent[],
+  qaGate?: (workspacePath: string) => Promise<{ total: number; ready: boolean }>,
 ): WorkspacePublishAccess {
   function agentFor(agentId: string, tool: WorkspaceTool): PublishAgent {
     const agent = listAgents().find((candidate) => candidate.id === agentId);
@@ -68,6 +69,8 @@ export function createWorkspacePublishAccess(
       if (!target) throw new Error(sourceText("error.agent.publishNoTarget"));
       if (!keys(agent.id).some((key) => key.id === target.keyId))
         throw new Error(sourceText("error.agent.publishKeyMissing"));
+      const gate = qaGate ? await qaGate(agent.workspacePath).catch(() => null) : null;
+      if (gate && gate.total > 0 && !gate.ready) throw new Error(sourceText("error.agent.publishQaBlocked"));
       const token = vault.reveal({ id: target.keyId, field: "key" });
       try {
         return await publisher.publish(agent.id, agent.workspacePath, token);

@@ -7,6 +7,7 @@ import {
   Button,
   buttonVariants,
   ChevronDown,
+  ClipboardCheck,
   ContextMenu,
   Database,
   DropdownMenu,
@@ -81,6 +82,7 @@ const SIDE_PANEL_PANES = {
   changes: { label: "conversation.sidePanel.pane.changes", icon: () => <FileDiff aria-hidden="true" /> },
   run: { label: "conversation.sidePanel.pane.run", icon: () => <SquareTerminal aria-hidden="true" /> },
   database: { label: "conversation.sidePanel.pane.database", icon: () => <Database aria-hidden="true" /> },
+  qa: { label: "conversation.sidePanel.pane.qa", icon: () => <ClipboardCheck aria-hidden="true" /> },
   threads: { label: "conversation.sidePanel.pane.threads", icon: () => <MessagesSquare aria-hidden="true" /> },
   settings: { label: "conversation.sidePanel.pane.settings", icon: () => <Settings aria-hidden="true" /> },
   question: {

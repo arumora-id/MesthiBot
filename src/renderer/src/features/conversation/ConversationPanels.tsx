@@ -8,6 +8,7 @@ import { WORKSPACE_CHANGES_CAPABILITY } from "@mesthibot/contracts/team-protocol
 import { WORKSPACE_DATABASE_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-database-v1";
 import { WORKSPACE_DIRECTORY_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-directory-v1";
 import { WORKSPACE_PUBLISH_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-publish-v1";
+import { WORKSPACE_QA_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-qa-v1";
 import { WORKSPACE_RUNS_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-runs-v1";
 import { classifyFailure } from "@mesthibot/telemetry";
 import { PanelResizer } from "@mesthibot/ui/components/PanelResizer";
@@ -35,6 +36,7 @@ import { VoicePill } from "@mesthibot/ui/features/conversation/VoicePill";
 import { WorkspaceChangesPane } from "@mesthibot/ui/features/conversation/WorkspaceChangesPane";
 import { WorkspaceDatabasePane } from "@mesthibot/ui/features/conversation/WorkspaceDatabasePane";
 import { WorkspacePublishSection } from "@mesthibot/ui/features/conversation/WorkspacePublishSection";
+import { WorkspaceQaPane } from "@mesthibot/ui/features/conversation/WorkspaceQaPane";
 import { WorkspaceRunsPane } from "@mesthibot/ui/features/conversation/WorkspaceRunsPane";
 import { McpSignInRelayDialog } from "@mesthibot/ui/features/settings/McpSignInPage";
 import { useText } from "@mesthibot/ui/text";
@@ -87,6 +89,7 @@ import { setVoiceTalkMode, useVoiceTalkMode } from "./voice-talk-mode";
 import { changesAutoOpen, setChangesAutoOpen } from "./workspace-changes-auto-open";
 import { createWorkspaceDatabaseController, type WorkspaceDatabaseApi } from "./workspace-database-controller";
 import { createWorkspacePublishController, type WorkspacePublishApi } from "./workspace-publish-controller";
+import { createWorkspaceQaController, type WorkspaceQaApi } from "./workspace-qa-controller";
 import { createWorkspaceRunsController, type WorkspaceRunsApi } from "./workspace-runs-controller";
 
 const loadAgentSettingsPanel = () => import("./AgentSettingsPanel");
@@ -226,6 +229,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     previewWorkspaceAgentId,
     quoteSelection,
     addPreviewPageText,
+    addPageText,
     setPreviewPageContext,
     sidebarFileBack,
     openSidebarFileBack,
@@ -524,6 +528,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       ? (["run"] as const)
       : []),
     ...(props.agent && !channel && workspaceDatabaseApi() ? (["database"] as const) : []),
+    ...(props.agent && !channel && workspaceQaApi() ? (["qa"] as const) : []),
     ...(props.agent || channel ? (["settings"] as const) : []),
   ]);
   const [workspaceChanges, setWorkspaceChanges] = createSignal<WorkspaceTurnChanges | null | undefined>(undefined);
@@ -622,6 +627,19 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (!api) return;
     runWorkspaceChange((agentId) => api.commitWorkspace({ agentId, message }));
   };
+  const workspaceQaApi = (): WorkspaceQaApi | null => {
+    if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, WORKSPACE_QA_CAPABILITY))
+      return null;
+    const { workspaceQaState, saveQaItem, setQaStatus, removeQaItem } = conversationRuntime(props).agent;
+    if (!workspaceQaState || !saveQaItem || !setQaStatus || !removeQaItem) return null;
+    return { workspaceQaState, saveQaItem, setQaStatus, removeQaItem };
+  };
+  const workspaceQa = createWorkspaceQaController({
+    api: workspaceQaApi,
+    agentId: () => props.agent?.id ?? null,
+    shown: () =>
+      activeRightPanel() === "qa" || (sidePanelOpen() && sideSplits().some((group) => group.selected === "qa")),
+  });
   const agentRoleCalls = (): AgentRoleCalls | undefined => {
     if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, AGENT_TOOL_POLICY_CAPABILITY))
       return undefined;
@@ -933,6 +951,32 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       />
     </Show>
   );
+  const qaPane = (split: boolean) => (
+    <Show when={sidePanelPanes().includes("qa")}>
+      <WorkspaceQaPane
+        state={workspaceQa.state()}
+        error={workspaceQa.error()}
+        busy={workspaceQa.busy()}
+        canWaive={serverCanAdminister(props.server, WORKSPACE_QA_CAPABILITY)}
+        resizer={paneResizer(split, "workspace-qa-panel")}
+        onSave={workspaceQa.save}
+        onStatus={workspaceQa.status}
+        onRemove={serverCanAdminister(props.server, WORKSPACE_QA_CAPABILITY) ? workspaceQa.remove : undefined}
+        onRefresh={workspaceQa.refresh}
+        onSendToAgent={(item) => {
+          const lines = [
+            t("conversation.workspaceQa.failureMessage"),
+            "",
+            t("conversation.workspaceQa.failureDetails", { title: item.title }),
+            item.steps ? `${t("conversation.workspaceQa.steps")}: ${item.steps}` : "",
+            item.expected ? `${t("conversation.workspaceQa.expected")}: ${item.expected}` : "",
+            item.note ? `${t("conversation.workspaceQa.note")}: ${item.note}` : "",
+          ].filter((line, index) => index === 1 || line.length > 0);
+          addPageText(lines.join(`\n`));
+        }}
+      />
+    </Show>
+  );
   const databasePane = (split: boolean) => (
     <Show when={sidePanelPanes().includes("database")}>
       <WorkspaceDatabasePane
@@ -1208,6 +1252,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (pane === "changes") return changesPane(true);
     if (pane === "run") return runPane(true);
     if (pane === "database") return databasePane(true);
+    if (pane === "qa") return qaPane(true);
     if (pane === "subagent") return subagentPane(true);
     if (pane === "settings") return settingsPane(true);
     return <Show when={browserSidebarOpen()}>{browserPane(true)}</Show>;
@@ -1358,6 +1403,8 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       <Show when={activeRightPanel() === "run"}>{runPane(false)}</Show>
 
       <Show when={activeRightPanel() === "database"}>{databasePane(false)}</Show>
+
+      <Show when={activeRightPanel() === "qa"}>{qaPane(false)}</Show>
 
       <Show when={activeRightPanel() === "subagent"}>{subagentPane(false)}</Show>
 

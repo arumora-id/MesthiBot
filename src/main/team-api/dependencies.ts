@@ -112,6 +112,7 @@ import type { WorkflowFoldersService } from "../workflow-folders-service";
 import type { WorkspaceChangesAccess } from "../workspace-changes-access";
 import type { WorkspaceDatabaseAccess } from "../workspace-database-access";
 import type { WorkspacePublishAccess } from "../workspace-publish-access";
+import type { WorkspaceQaAccess } from "../workspace-qa-access";
 import type { WorkspaceRunsAccess } from "../workspace-runs-access";
 
 type TeamApiAgentMethods = Pick<
@@ -688,6 +689,7 @@ export interface TeamApiOptions {
   workspacePublish?: WorkspacePublishAccess;
   workspaceDatabase?: WorkspaceDatabaseAccess;
   agentToolPolicy?: AgentToolPolicyAccess;
+  workspaceQa?: WorkspaceQaAccess;
   admin?: TeamApiAdmin;
   appVersion?: string;
   store: TeamStore;

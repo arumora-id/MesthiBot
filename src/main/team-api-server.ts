@@ -540,6 +540,7 @@ import { routeWorkspaceChanges } from "./team-api/route-workspace-changes";
 import { routeWorkspaceDatabase } from "./team-api/route-workspace-database";
 import { routeWorkspaceDirectory } from "./team-api/route-workspace-directory";
 import { routeWorkspacePublish } from "./team-api/route-workspace-publish";
+import { routeWorkspaceQa } from "./team-api/route-workspace-qa";
 import { routeWorkspaceRuns } from "./team-api/route-workspace-runs";
 import { visibleWorkflowIds } from "./team-api/workflow-visibility";
 import { TeamStoreError } from "./team-store";
@@ -1456,6 +1457,8 @@ export class TeamApiServer {
       if (
         (await routeAgentToolPolicy(context, this.#options.agentToolPolicy, this.#options.agents, hidden)) === "handled"
       )
+        return;
+      if ((await routeWorkspaceQa(context, this.#options.workspaceQa, this.#options.agents, hidden)) === "handled")
         return;
       if ((await routeConversationFiles(context, this.#options.agents)) === "handled") return;
       if ((await routeThreadMessageSearch(context, this.#options.agents, hidden)) === "handled") return;

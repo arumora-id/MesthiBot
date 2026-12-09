@@ -150,6 +150,8 @@ export const messages = defineMessages("error.agent", {
   "error.agent.workspaceToolDenied": "The role of this agent does not allow this action.",
   "error.agent.workspaceRunNotFound": "This run is not in the list of this agent.",
   "error.agent.publishNoTarget": "Set where this agent publishes first.",
+  "error.agent.publishQaBlocked":
+    "The QA checklist of this agent has failed or unchecked items. Pass them, or let an admin waive them, before you publish.",
   "error.agent.databaseConnectionMissing": "This database connection does not exist anymore.",
   "error.agent.databaseFileMissing": "The SQLite file is not in the agent's workspace.",
   "error.agent.databaseCredentialMissing":

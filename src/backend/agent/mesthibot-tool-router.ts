@@ -243,6 +243,7 @@ import {
   widensAgentSettings,
 } from "./profile-tools";
 import { apiKeyFormSpec, browserUserControlResult, locationFormSpec } from "./prompts";
+import { type AgentQaTools, handleQaTool } from "./qa-tools";
 import { ROUTINE_NO_UPDATE_MARKER, ROUTINE_NO_UPDATE_TOOL, ROUTINE_REPORT_FAILURE_TOOL } from "./routine-quiet-runs";
 import type { RoutineScheduler } from "./routine-scheduler";
 import { type MesthiBotToolResponse, mesthiBotToolFailure, mesthiBotToolResult } from "./routine-tools";
@@ -523,6 +524,7 @@ export interface MesthiBotToolRouterOptions {
   visualPreview?: ChatVisualPreviewHost | null | undefined;
   setCommitCoAuthor?: SetCommitCoAuthor | undefined;
   databaseTools?: (() => AgentDatabaseTools | null) | undefined;
+  qaTools?: (() => AgentQaTools | null) | undefined;
   screenCapture?: ScreenCaptureHost | null | undefined;
   videoReader?: VideoReaderHost | null | undefined;
   fitImage?: ImageFitter | null | undefined;
@@ -582,6 +584,7 @@ export class MesthiBotToolRouter {
   readonly #visualPreview: ChatVisualPreviewHost | null;
   readonly #setCommitCoAuthor: SetCommitCoAuthor | null;
   readonly #databaseTools: () => AgentDatabaseTools | null;
+  readonly #qaTools: () => AgentQaTools | null;
   readonly #screenCapture: ScreenCaptureHost | null;
   readonly #videoReader: VideoReaderHost | null;
   readonly #fitImage: ImageFitter | null;
@@ -655,6 +658,7 @@ export class MesthiBotToolRouter {
     this.#visualPreview = options.visualPreview ?? null;
     this.#setCommitCoAuthor = options.setCommitCoAuthor ?? null;
     this.#databaseTools = options.databaseTools ?? (() => null);
+    this.#qaTools = options.qaTools ?? (() => null);
     this.#screenCapture = options.screenCapture ?? null;
     this.#videoReader = options.videoReader ?? null;
     this.#fitImage = options.fitImage ?? null;
@@ -2547,6 +2551,9 @@ export class MesthiBotToolRouter {
       approve: (reason) => this.#ownerApproval(client, request, params, senderAgentId, reason),
     });
     if (databaseResult) return databaseResult;
+
+    const qaResult = yield* handleQaTool(params, senderAgentId, this.#qaTools());
+    if (qaResult) return qaResult;
 
     if (params.tool === "suggest_marketplace_app") {
       const args = params.arguments;

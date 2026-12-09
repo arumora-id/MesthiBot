@@ -103,6 +103,7 @@ import {
   decodeWorkspaceDirectory,
   decodeWorkspaceFileDiff,
   decodeWorkspacePublishState,
+  decodeWorkspaceQaState,
   decodeWorkspaceRun,
   decodeWorkspaceRunLog,
   decodeWorkspaceRunStopResult,
@@ -757,6 +758,13 @@ const workspaceChangesGroup = bridgeGroup(IPC_ENDPOINTS.workspaceChanges, {
   workspaceFileDiff: decodeWorkspaceFileDiff,
   undoWorkspaceTurn: decodeWorkspaceUndoResult,
   commitWorkspace: decodeWorkspaceCommitResult,
+});
+
+const workspaceQaGroup = bridgeGroup(IPC_ENDPOINTS.workspaceQa, {
+  workspaceQaState: decodeWorkspaceQaState,
+  saveQaItem: decodeWorkspaceQaState,
+  setQaStatus: decodeWorkspaceQaState,
+  removeQaItem: decodeWorkspaceQaState,
 });
 
 const agentToolPolicyGroup = bridgeGroup(IPC_ENDPOINTS.agentToolPolicy, {
@@ -1612,6 +1620,7 @@ const mesthibotApi: MesthiBotDesktopApi = {
     ...workspacePublishGroup,
     ...workspaceDatabaseGroup,
     ...agentToolPolicyGroup,
+    ...workspaceQaGroup,
     ...bridgeGroup(IPC_ENDPOINTS.channelFolders, {
       listChannelFolders: decodeChannelFolderListFromMain,
       chooseChannelFolder: decodeChannelFolderChangeFromMain,

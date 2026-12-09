@@ -142,6 +142,7 @@ import {
 import { WorkspaceChanges } from "../backend/workspace-changes";
 import { WorkspaceDatabases } from "../backend/workspace-databases";
 import { WorkspacePublish } from "../backend/workspace-publish";
+import { WorkspaceQa } from "../backend/workspace-qa";
 import { WorkspaceRuns } from "../backend/workspace-runs";
 import { ACCOUNT_ACTIVITY_PATH, HostAccountActivity } from "./account-activity-reporter";
 import { centralAuthApiUrl, createCentralAuthManager, safeStorageCipher } from "./account-service-access";
@@ -531,6 +532,7 @@ import { sizeWorkflowPicture } from "./workflow-picture-size";
 import { createWorkspaceChangesAccess } from "./workspace-changes-access";
 import { createWorkspaceDatabaseAccess } from "./workspace-database-access";
 import { createWorkspacePublishAccess } from "./workspace-publish-access";
+import { createWorkspaceQaAccess } from "./workspace-qa-access";
 import { createWorkspaceRunsAccess } from "./workspace-runs-access";
 
 const logger = createMesthiBotLogger("application-services");
@@ -746,6 +748,7 @@ export interface ApplicationServices {
   workspaceRuns: WorkspaceRuns;
   workspacePublish: WorkspacePublish;
   workspaceDatabases: WorkspaceDatabases;
+  workspaceQa: WorkspaceQa;
   channelFolders: ChannelFolders;
   agentInstructions: AgentInstructionsFiles;
   browserProfiles: BrowserProfileService;
@@ -2177,6 +2180,7 @@ export async function createApplicationServices({
   });
   let hostedStorageGb: number | null = null;
   const workspaceDatabases = new WorkspaceDatabases(join(app.getPath("userData"), "workspace-databases.json"));
+  const workspaceQa = new WorkspaceQa();
   const service: AgentService = new AgentService({
     store,
     mailbox,
@@ -2189,6 +2193,21 @@ export async function createApplicationServices({
     visualPreview: new ChatVisualPreviewer(),
     avatarDecoder: (bytes) => !nativeImage.createFromBuffer(Buffer.from(bytes)).isEmpty(),
     setCommitCoAuthor: (enabled) => agentDefaultsSettings.update({ commitCoAuthor: enabled }),
+    qaTools: () => {
+      const access = createWorkspaceQaAccess(workspaceQa, () => service.listAgents());
+      return {
+        state: (agentId) => access.state(agentId),
+        save: (agentId, item) => access.save(agentId, item),
+        record: (agentId, itemId, status, note) =>
+          access.setStatus(
+            agentId,
+            itemId,
+            status,
+            note,
+            service.listAgents().find((agent) => agent.id === agentId)?.name ?? agentId,
+          ),
+      };
+    },
     databaseTools: () => {
       const access = createWorkspaceDatabaseAccess(workspaceDatabases, vault, () => service.listAgents());
       return {
@@ -3374,7 +3393,13 @@ export async function createApplicationServices({
   const host = new HostService({
     workspaceChanges: createWorkspaceChangesAccess(workspaceChanges, () => service.listAgents()),
     workspaceRuns: createWorkspaceRunsAccess(workspaceRuns, () => service.listAgents()),
-    workspacePublish: createWorkspacePublishAccess(workspacePublish, vault, () => service.listAgents()),
+    workspacePublish: createWorkspacePublishAccess(
+      workspacePublish,
+      vault,
+      () => service.listAgents(),
+      (workspacePath) => workspaceQa.state(workspacePath).then((qa) => qa.gate),
+    ),
+    workspaceQa: createWorkspaceQaAccess(workspaceQa, () => service.listAgents()),
     workspaceDatabase: createWorkspaceDatabaseAccess(workspaceDatabases, vault, () => service.listAgents()),
     agentToolPolicy: createAgentToolPolicyAccess(
       () => service.listAgents(),
@@ -4576,6 +4601,7 @@ export async function createApplicationServices({
     workspaceRuns,
     workspacePublish,
     workspaceDatabases,
+    workspaceQa,
     channelFolders,
     agentInstructions,
     browserProfiles,

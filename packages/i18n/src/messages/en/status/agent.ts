@@ -71,6 +71,7 @@ export const messages = defineMessages("status.agent", {
   "status.agent.commitCoAuthorOff": "Stop adding MesthiBot as a co-author to the commits of all agents.",
   "status.agent.commitCoAuthorOn": "Add MesthiBot as a co-author to the commits of all agents again.",
   "status.agent.databaseRead": "Read data from {name}: {sql}",
+  "status.agent.qaOwnerTester": "Owner",
   "status.agent.databaseWrite": "Change data in {name}: {sql}",
   "status.agent.databaseWriteProduction": "Change PRODUCTION data in {name}: {sql}",
   "status.agent.browserProfileNew":

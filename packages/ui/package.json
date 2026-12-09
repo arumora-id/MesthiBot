@@ -496,6 +496,7 @@
     "./features/conversation/WorkspaceChangesPane": "./src/features/conversation/WorkspaceChangesPane.tsx",
     "./features/conversation/WorkspaceDatabasePane": "./src/features/conversation/WorkspaceDatabasePane.tsx",
     "./features/conversation/WorkspacePublishSection": "./src/features/conversation/WorkspacePublishSection.tsx",
+    "./features/conversation/WorkspaceQaPane": "./src/features/conversation/WorkspaceQaPane.tsx",
     "./features/conversation/WorkspaceRunsPane": "./src/features/conversation/WorkspaceRunsPane.tsx",
     "./features/conversation/BrowserPreviewSidebar": "./src/features/conversation/BrowserPreviewSidebar.tsx",
     "./styles/sliding-tabs.css": "./src/styles/sliding-tabs.css",

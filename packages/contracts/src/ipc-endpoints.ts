@@ -724,6 +724,7 @@ import type {
   WorkspaceDatabaseState,
 } from "./ipc-workspace-database";
 import type { PublishRecord, SetPublishTargetInput, WorkspacePublishState } from "./ipc-workspace-publish";
+import type { QaItemRef, SaveQaItemInput, SetQaStatusInput, WorkspaceQaState } from "./ipc-workspace-qa";
 import type {
   WorkspaceRun,
   WorkspaceRunInput,
@@ -1855,6 +1856,12 @@ export const IPC_ENDPOINTS = {
     setPublishTarget: scopedRequest<SetPublishTargetInput, WorkspacePublishState>()("agent:workspace-publish:target"),
     publishWorkspace: scopedRequest<string, PublishRecord>()("agent:workspace-publish:publish"),
   },
+  workspaceQa: {
+    workspaceQaState: scopedRequest<string, WorkspaceQaState>()("agent:workspace-qa:state"),
+    saveQaItem: scopedRequest<SaveQaItemInput, WorkspaceQaState>()("agent:workspace-qa:save"),
+    setQaStatus: scopedRequest<SetQaStatusInput, WorkspaceQaState>()("agent:workspace-qa:status"),
+    removeQaItem: scopedRequest<QaItemRef, WorkspaceQaState>()("agent:workspace-qa:remove"),
+  },
   agentToolPolicy: {
     agentToolPolicy: scopedRequest<string, AgentToolPolicy>()("agent:tool-policy:get"),
     setAgentRole: scopedRequest<SetAgentRoleInput, AgentToolPolicy>()("agent:tool-policy:set-role"),
@@ -2235,6 +2242,7 @@ export const IPC_GROUP_PATHS = {
   workspacePublish: "agent",
   workspaceDatabase: "agent",
   agentToolPolicy: "agent",
+  workspaceQa: "agent",
   agentInstructions: "agent",
   attachmentImports: null,
   browser: "browser",

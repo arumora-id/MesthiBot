@@ -90,6 +90,10 @@ function mesthibotGuidance(namespace: string, tool: string): string {
     case "database_tables":
     case "database_query":
       return "These tools reach the databases that an admin connected to you in the Database pane, not the shared SQLite tables. Read the tables first, query only what the task needs, and report the result in plain words. Never print passwords or connection strings. A change to data needs the user's approval on a card; propose the exact statement and why before you run it, and never change production data unless the user asked for that change.";
+    case "qa_checklist":
+    case "qa_save_item":
+    case "qa_record_result":
+      return "The QA checklist lives in .mesthibot/qa.json of your workspace and gates Publish. Keep each scenario small and testable. Record a result only after you ran the steps yourself, and describe a failure precisely so a developer can fix it. Never mark an item passed to open the gate.";
     case "list_sites":
     case "publish_site":
     case "replace_site":

@@ -174,10 +174,12 @@ import {
   parseProviderModelVisibilityChange,
   parseSetMcpAccessInput,
   providerEnvironmentProblem,
+  type QaItem,
   type QueueDelivery,
   type QueuedMessageReceipt,
   type QueueHold,
   type QueueSnapshot,
+  qaGate,
   type RemoteDesktopSession,
   type RemoteNetworkRouteState,
   type RemoteSessionReusePreference,
@@ -187,11 +189,13 @@ import {
   type RoutineRun,
   type RoutineSchedule,
   type SaveDatabaseConnectionInput,
+  type SaveQaItemInput,
   type SendMessageInput,
   type ServerAuditEntry,
   type SetAgentAvatarInput,
   type SetMessageReactionInput,
   type SetPublishTargetInput,
+  type SetQaStatusInput,
   type SharedTable,
   SIDEBAR_PEOPLE_SECTION_ID,
   SIDEBAR_UNASSIGNED_SECTION_ID,
@@ -438,6 +442,32 @@ const MOCK_WORKSPACE_SCRIPTS: WorkspaceScript[] = [
 const mockWorkspaceRuns: WorkspaceRun[] = [];
 let mockPublishTarget: PublishTarget | null = null;
 const mockAgentRoles = new Map<string, "chat" | "developer" | "reviewer" | "custom">();
+const mockQaItems: QaItem[] = [
+  {
+    id: "qa-login",
+    title: "Sign in with email",
+    steps: "1. Open /login\n2. Enter a valid email and password\n3. Press Sign in",
+    expected: "The dashboard opens and shows the user's name.",
+    status: "passed",
+    tester: "Owner",
+    note: "",
+    updatedAt: "2026-12-09T03:00:00.000Z",
+  },
+  {
+    id: "qa-checkout",
+    title: "Checkout with a saved card",
+    steps: "1. Add one product to the cart\n2. Open the cart\n3. Pay with the saved card",
+    expected: "The order page shows the order number.",
+    status: "failed",
+    tester: "QA Agent",
+    note: "The Pay button stays disabled on a 390px screen.",
+    updatedAt: "2026-12-09T03:10:00.000Z",
+  },
+];
+function mockQaState() {
+  const items = mockQaItems.map((item) => ({ ...item }));
+  return { items, gate: qaGate(items) };
+}
 const mockDatabaseConnections: DatabaseConnection[] = [
   {
     id: "db-main",
@@ -3185,6 +3215,24 @@ export function createMockMesthiBot(options: MockMesthiBotOptions = {}): MockMes
         `diff --git a/${input.path} b/${input.path}\n--- a/${input.path}\n+++ b/${input.path}\n@@ -1 +1 @@\n-export const answer = 41;\n+export const answer = 42;\n`,
       undoWorkspaceTurn: async () => ({ restored: 3 }),
       commitWorkspace: async () => ({ commit: "0123456789abcdef0123456789abcdef01234567" }),
+      workspaceQaState: async () => mockQaState(),
+      saveQaItem: async (input: SaveQaItemInput) => {
+        const index = mockQaItems.findIndex((item) => item.id === input.item.id);
+        const base = { status: "untested" as const, tester: null, note: "", updatedAt: new Date().toISOString() };
+        if (index === -1) mockQaItems.push({ ...input.item, ...base });
+        else mockQaItems[index] = { ...(mockQaItems[index] ?? base), ...input.item };
+        return mockQaState();
+      },
+      setQaStatus: async (input: SetQaStatusInput) => {
+        const item = mockQaItems.find((entry) => entry.id === input.itemId);
+        if (item) Object.assign(item, { status: input.status, note: input.note, tester: "Owner" });
+        return mockQaState();
+      },
+      removeQaItem: async (input: { agentId: string; itemId: string }) => {
+        const index = mockQaItems.findIndex((entry) => entry.id === input.itemId);
+        if (index !== -1) mockQaItems.splice(index, 1);
+        return mockQaState();
+      },
       agentToolPolicy: async (agentId: string) => ({ role: mockAgentRoles.get(agentId) ?? ("custom" as const) }),
       setAgentRole: async (input: { agentId: string; role: "chat" | "developer" | "reviewer" | "custom" }) => {
         mockAgentRoles.set(input.agentId, input.role);

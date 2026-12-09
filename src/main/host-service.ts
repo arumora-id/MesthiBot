@@ -181,6 +181,7 @@ interface HostServiceOptions {
   workspacePublish?: ForwardedApiOptions["workspacePublish"];
   workspaceDatabase?: ForwardedApiOptions["workspaceDatabase"];
   agentToolPolicy?: ForwardedApiOptions["agentToolPolicy"];
+  workspaceQa?: ForwardedApiOptions["workspaceQa"];
   admin?: ForwardedApiOptions["admin"];
   focusUse?: ForwardedApiOptions["focusUse"];
   appVersion: string;
@@ -536,6 +537,7 @@ export class HostService extends EventEmitter<HostEvents> {
       ...(options.workspacePublish === undefined ? {} : { workspacePublish: options.workspacePublish }),
       ...(options.workspaceDatabase === undefined ? {} : { workspaceDatabase: options.workspaceDatabase }),
       ...(options.agentToolPolicy === undefined ? {} : { agentToolPolicy: options.agentToolPolicy }),
+      ...(options.workspaceQa === undefined ? {} : { workspaceQa: options.workspaceQa }),
       admin: {
         ...options.admin,
         identity: { updateIdentity: (input) => this.updateIdentity(input).pipe(Effect.asVoid) },

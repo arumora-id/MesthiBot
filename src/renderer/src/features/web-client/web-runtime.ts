@@ -95,6 +95,7 @@ import {
   decodeWorkspaceDirectory,
   decodeWorkspaceFileDiff,
   decodeWorkspacePublishState,
+  decodeWorkspaceQaState,
   decodeWorkspaceRun,
   decodeWorkspaceRunLog,
   decodeWorkspaceRunStopResult,
@@ -114,12 +115,16 @@ import {
   isSidebarLayoutSnapshot,
   isTeamPresenceSnapshot,
   type PublishRecord,
+  type QaItemRef,
   type SaveDatabaseConnectionInput,
+  type SaveQaItemInput,
   type SetAgentRoleInput,
   type SetPublishTargetInput,
+  type SetQaStatusInput,
   type WorkspaceCommitResult,
   type WorkspaceDatabaseState,
   type WorkspacePublishState,
+  type WorkspaceQaState,
   type WorkspaceRun,
   type WorkspaceRunStopResult,
   type WorkspaceRunsState,
@@ -304,6 +309,7 @@ import {
   WORKSPACE_PUBLISH_CAPABILITY,
   WORKSPACE_PUBLISH_ROUTES,
 } from "@mesthibot/contracts/team-protocol/workspace-publish-v1";
+import { WORKSPACE_QA_CAPABILITY, WORKSPACE_QA_ROUTES } from "@mesthibot/contracts/team-protocol/workspace-qa-v1";
 import { WORKSPACE_RUNS_CAPABILITY, WORKSPACE_RUNS_ROUTES } from "@mesthibot/contracts/team-protocol/workspace-runs-v1";
 import { runTeamEffect } from "@mesthibot/team-client";
 import { bytesToBase64 } from "@mesthibot/team-client/base64";
@@ -518,6 +524,10 @@ export interface WebWorkspaceRuntime {
   publishWorkspace(agentId: string): Promise<PublishRecord>;
   workspaceDatabaseState(agentId: string): Promise<WorkspaceDatabaseState>;
   agentToolPolicy(agentId: string): Promise<AgentToolPolicy>;
+  workspaceQaState(agentId: string): Promise<WorkspaceQaState>;
+  saveQaItem(input: SaveQaItemInput): Promise<WorkspaceQaState>;
+  setQaStatus(input: SetQaStatusInput): Promise<WorkspaceQaState>;
+  removeQaItem(input: QaItemRef): Promise<WorkspaceQaState>;
   setAgentRole(input: SetAgentRoleInput): Promise<AgentToolPolicy>;
   saveDatabaseConnection(input: SaveDatabaseConnectionInput): Promise<WorkspaceDatabaseState>;
   removeDatabaseConnection(input: DatabaseConnectionRef): Promise<WorkspaceDatabaseState>;
@@ -943,6 +953,12 @@ export function createWebWorkspaceRuntime(
     if (!capabilities.includes(WORKSPACE_RUNS_CAPABILITY))
       throw new Error(currentText().t("error.team.workspaceRunsUnsupported"));
     return decode(await request("POST", path, body));
+  }
+
+  async function workspaceQaRequest(path: string, body: TeamProtocolV2Json): Promise<WorkspaceQaState> {
+    if (!capabilities.includes(WORKSPACE_QA_CAPABILITY))
+      throw new Error(currentText().t("error.team.workspaceQaUnsupported"));
+    return decodeWorkspaceQaState(await request("POST", path, body));
   }
 
   async function workspaceDatabaseRequest<T>(
@@ -1843,6 +1859,11 @@ export function createWebWorkspaceRuntime(
       ),
     stopWorkspaceRun: (agentId, runId) =>
       workspaceRunsRequest(WORKSPACE_RUNS_ROUTES.stop, { agentId, runId }, decodeWorkspaceRunStopResult),
+    workspaceQaState: (agentId) => workspaceQaRequest(WORKSPACE_QA_ROUTES.state, { agentId }),
+    saveQaItem: (input) =>
+      workspaceQaRequest(WORKSPACE_QA_ROUTES.save, { agentId: input.agentId, item: { ...input.item } }),
+    setQaStatus: (input) => workspaceQaRequest(WORKSPACE_QA_ROUTES.status, { ...input }),
+    removeQaItem: (input) => workspaceQaRequest(WORKSPACE_QA_ROUTES.remove, { ...input }),
     agentToolPolicy: async (agentId) => {
       if (!capabilities.includes(AGENT_TOOL_POLICY_CAPABILITY))
         throw new Error(currentText().t("error.agent.toolPolicyLocalOnly"));
