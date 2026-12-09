@@ -64,6 +64,8 @@ export interface ConversationRuntime {
         | "setPublishTarget"
         | "publishWorkspace"
         | "workspaceDatabaseState"
+        | "agentToolPolicy"
+        | "setAgentRole"
         | "saveDatabaseConnection"
         | "removeDatabaseConnection"
         | "databaseTables"

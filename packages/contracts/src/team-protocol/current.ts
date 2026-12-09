@@ -43,6 +43,7 @@ import { AGENT_THREAD_READS_CAPABILITY } from "./agent-thread-reads-v1";
 import { AGENT_THREAD_REPLIES_CAPABILITY } from "./agent-thread-replies-v1";
 import { AGENT_THREAD_REQUESTS_CAPABILITY } from "./agent-thread-requests-v1";
 import { AGENT_THREADS_CAPABILITY } from "./agent-threads-v1";
+import { AGENT_TOOL_POLICY_CAPABILITY } from "./agent-tool-policy-v1";
 import { AGENT_UPDATE_CAPABILITY } from "./agent-update-v1";
 import { AGENT_USAGE_LIMIT_CAPABILITY } from "./agent-usage-limit-v1";
 import { AGENT_WAITS_CAPABILITY } from "./agent-waits-v1";
@@ -354,6 +355,7 @@ export {
   AGENT_THREAD_REPLIES_CAPABILITY,
   AGENT_THREAD_REQUESTS_CAPABILITY,
   AGENT_THREADS_CAPABILITY,
+  AGENT_TOOL_POLICY_CAPABILITY,
   AGENT_UPDATE_CAPABILITY,
   AGENT_WAITS_CAPABILITY,
   AGENT_WELCOME_CAPABILITY,
@@ -891,6 +893,7 @@ const TEAM_CAPABILITY_REGISTRY = [
   [BROWSER_ELEMENT_PICK_CAPABILITY, V10],
   [WORKSPACE_PUBLISH_CAPABILITY, V10],
   [WORKSPACE_DATABASE_CAPABILITY, V10],
+  [AGENT_TOOL_POLICY_CAPABILITY, V10],
 ] as const satisfies readonly (readonly [string, TeamCapabilityPlacement])[];
 
 export const TEAM_CURRENT_CAPABILITIES = TEAM_CAPABILITY_REGISTRY.map(([capability]) => capability);

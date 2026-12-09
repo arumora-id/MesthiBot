@@ -85,7 +85,13 @@ import {
 import { isOneOf, isString } from "@mesthibot/contracts/runtime-values";
 import { isUiBlockId, normalizeUiBlockSpec } from "@mesthibot/contracts/ui-blocks";
 import { sourceText } from "@mesthibot/i18n/source";
-import { createMesthiBotLogger, maskIdentifiers, redactText, registerSecretValue, toLogValue } from "@mesthibot/logging";
+import {
+  createMesthiBotLogger,
+  maskIdentifiers,
+  redactText,
+  registerSecretValue,
+  toLogValue,
+} from "@mesthibot/logging";
 import { Effect, Result } from "effect";
 import { z } from "zod";
 import { type AgentApiKeys, apiKeyFailureLog, type SavedApiKey } from "../agent-api-keys";
@@ -175,6 +181,7 @@ import {
 } from "./credit-media-tools";
 import { CRM_TOOL_NAMES, handleCrmTool } from "./crm-tool";
 import { handleDataTool } from "./data-tools";
+import { type AgentDatabaseTools, handleDatabaseTool } from "./database-tools";
 import { handleDeleteAgentTool } from "./delete-agent-tool";
 import {
   backdropMessageId,
@@ -515,6 +522,7 @@ export interface MesthiBotToolRouterOptions {
   approvalAutomation?: ApprovalAutomationPolicy | undefined;
   visualPreview?: ChatVisualPreviewHost | null | undefined;
   setCommitCoAuthor?: SetCommitCoAuthor | undefined;
+  databaseTools?: (() => AgentDatabaseTools | null) | undefined;
   screenCapture?: ScreenCaptureHost | null | undefined;
   videoReader?: VideoReaderHost | null | undefined;
   fitImage?: ImageFitter | null | undefined;
@@ -573,6 +581,7 @@ export class MesthiBotToolRouter {
   readonly #approvalAutomation: ApprovalAutomationPolicy;
   readonly #visualPreview: ChatVisualPreviewHost | null;
   readonly #setCommitCoAuthor: SetCommitCoAuthor | null;
+  readonly #databaseTools: () => AgentDatabaseTools | null;
   readonly #screenCapture: ScreenCaptureHost | null;
   readonly #videoReader: VideoReaderHost | null;
   readonly #fitImage: ImageFitter | null;
@@ -645,6 +654,7 @@ export class MesthiBotToolRouter {
     this.#approvalAutomation = options.approvalAutomation ?? NO_APPROVAL_AUTOMATION;
     this.#visualPreview = options.visualPreview ?? null;
     this.#setCommitCoAuthor = options.setCommitCoAuthor ?? null;
+    this.#databaseTools = options.databaseTools ?? (() => null);
     this.#screenCapture = options.screenCapture ?? null;
     this.#videoReader = options.videoReader ?? null;
     this.#fitImage = options.fitImage ?? null;
@@ -792,7 +802,10 @@ export class MesthiBotToolRouter {
               params = resolved;
             }
           }
-          if (params.namespace === "mesthibot" && (params.tool === "history_search" || params.tool === "history_read")) {
+          if (
+            params.namespace === "mesthibot" &&
+            (params.tool === "history_search" || params.tool === "history_read")
+          ) {
             const scope = this.#conversation.historyScope(params.threadId, client);
             if (!scope || this.#channels.store.channelForThread(scope.threadId)) {
               client.respond(request.id, mesthiBotToolFailure(sourceText("error.agent.historyUnavailable")));
@@ -1842,7 +1855,10 @@ export class MesthiBotToolRouter {
     return agent;
   }
 
-  readonly #readAgent = Effect.fn("MesthiBotToolRouter.readAgent")(function* (this: MesthiBotToolRouter, agentId: string) {
+  readonly #readAgent = Effect.fn("MesthiBotToolRouter.readAgent")(function* (
+    this: MesthiBotToolRouter,
+    agentId: string,
+  ) {
     const agent = yield* toolStep(() => this.#requireAgent(agentId));
     const computerUse = agentComputerUseEnabled(agent);
     const mcpServers = agentMcpServers(this.#hooks.enabledMcpServers(agentId), computerUse);
@@ -2526,6 +2542,12 @@ export class MesthiBotToolRouter {
     const tableResult = yield* handleDataTool(params.tool, params.arguments, senderAgentId, this.#tables);
     if (tableResult) return tableResult;
 
+    const databaseResult = yield* handleDatabaseTool(params, senderAgentId, {
+      tools: this.#databaseTools(),
+      approve: (reason) => this.#ownerApproval(client, request, params, senderAgentId, reason),
+    });
+    if (databaseResult) return databaseResult;
+
     if (params.tool === "suggest_marketplace_app") {
       const args = params.arguments;
       if (!isRecord(args) || !isString(args.app)) throw new Error("app must be a Marketplace app slug.");
@@ -2909,7 +2931,9 @@ export class MesthiBotToolRouter {
     if (image === "unsupported")
       return mesthiBotToolFailure("MesthiBot can open only PNG and JPEG images. Make a PNG or JPEG copy first.");
     if (image === "tooLarge")
-      return mesthiBotToolFailure("The image has too many pixels. Make a smaller copy first, such as 4000 pixels wide.");
+      return mesthiBotToolFailure(
+        "The image has too many pixels. Make a smaller copy first, such as 4000 pixels wide.",
+      );
     const { dataUrl, ...size } = image;
     return {
       success: true,
@@ -2927,7 +2951,8 @@ export class MesthiBotToolRouter {
     const parsed = readVideoToolSchema.safeParse(params.arguments, { reportInput: true });
     if (!parsed.success) return mesthiBotToolFailure(profileToolErrorMessage(parsed.error));
     const reader = this.#videoReader;
-    if (!reader) return mesthiBotToolFailure("This MesthiBot cannot read videos. Use mesthibot_browser to read the page.");
+    if (!reader)
+      return mesthiBotToolFailure("This MesthiBot cannot read videos. Use mesthibot_browser to read the page.");
     return yield* reader.read({ url: parsed.data.url, frames: parsed.data.frames ?? READ_VIDEO_DEFAULT_FRAMES }).pipe(
       Effect.map(({ frames, transcriptNote, framesNote, ...details }): DynamicToolResult => {
         const redact = (note: string | null) => (note === null ? null : this.#hooks.redactMcp(note));
@@ -3442,7 +3467,8 @@ export class MesthiBotToolRouter {
     const display = capture.displayId
       ? displays.find(({ id }) => id === capture.displayId)
       : displays.find(({ primary }) => primary);
-    if (capture.displayId && !display) return mesthiBotToolFailure(sourceText("error.agent.screenCaptureDisplayMissing"));
+    if (capture.displayId && !display)
+      return mesthiBotToolFailure(sourceText("error.agent.screenCaptureDisplayMissing"));
     return display?.name
       ? sourceText("status.agent.screenCaptureDisplay", { name: display.name })
       : sourceText("status.agent.screenCaptureScreen");

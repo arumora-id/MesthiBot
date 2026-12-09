@@ -1,3 +1,5 @@
 ### Added
 
 - A Database pane beside the chat lets you browse and query the databases of an agent: PostgreSQL, MySQL/MariaDB, and SQLite files in the agent's workspace. An admin adds each connection with a sign-in from the vault, so the agent and members never see the password. Connections are read-only unless an admin allows changes; a query that changes data always asks first and says when the data is production. You see up to 1,000 rows per query. Joined servers get it with `workspace-database-v1`, and only admins can add connections or run changes there.
+- Agents can use the databases that an admin connected to them: they list the connections and tables and run one SQL statement at a time. Reads follow the agent's role; a statement that changes data always shows an approval card first, and read-only connections refuse it.
+- Choose the role of an agent in its settings: Chat only, Developer, Reviewer / QA or Custom. The role sets what the agent and the workspace panes may do without asking. Admins can change it from the web client and other computers too (`agent-tool-policy-v1`).

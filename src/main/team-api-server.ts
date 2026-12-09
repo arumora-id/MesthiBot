@@ -422,6 +422,7 @@ import {
   routeAgentThreadReplies,
   routeAgentThreads,
 } from "./team-api/route-agent-threads";
+import { routeAgentToolPolicy } from "./team-api/route-agent-tool-policy";
 import { routeAgentUsageLimit } from "./team-api/route-agent-usage-limit";
 import { routeAgentWaits } from "./team-api/route-agent-waits";
 import { routeAgents } from "./team-api/route-agents";
@@ -1450,6 +1451,10 @@ export class TeamApiServer {
       if (
         (await routeWorkspaceDatabase(context, this.#options.workspaceDatabase, this.#options.agents, hidden)) ===
         "handled"
+      )
+        return;
+      if (
+        (await routeAgentToolPolicy(context, this.#options.agentToolPolicy, this.#options.agents, hidden)) === "handled"
       )
         return;
       if ((await routeConversationFiles(context, this.#options.agents)) === "handled") return;

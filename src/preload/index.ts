@@ -20,6 +20,7 @@ import {
   decodeAgentNewChatSettings,
   decodeAgentPlanCardSettings,
   decodeAgentProfileDraft,
+  decodeAgentRolePolicy,
   decodeBrowserElementPickState,
   decodeBrowserProfileList,
   decodeBrowserProfileSummary,
@@ -756,6 +757,11 @@ const workspaceChangesGroup = bridgeGroup(IPC_ENDPOINTS.workspaceChanges, {
   workspaceFileDiff: decodeWorkspaceFileDiff,
   undoWorkspaceTurn: decodeWorkspaceUndoResult,
   commitWorkspace: decodeWorkspaceCommitResult,
+});
+
+const agentToolPolicyGroup = bridgeGroup(IPC_ENDPOINTS.agentToolPolicy, {
+  agentToolPolicy: decodeAgentRolePolicy,
+  setAgentRole: decodeAgentRolePolicy,
 });
 
 const workspaceDatabaseGroup = bridgeGroup(IPC_ENDPOINTS.workspaceDatabase, {
@@ -1605,6 +1611,7 @@ const mesthibotApi: MesthiBotDesktopApi = {
     ...workspaceRunsGroup,
     ...workspacePublishGroup,
     ...workspaceDatabaseGroup,
+    ...agentToolPolicyGroup,
     ...bridgeGroup(IPC_ENDPOINTS.channelFolders, {
       listChannelFolders: decodeChannelFolderListFromMain,
       chooseChannelFolder: decodeChannelFolderChangeFromMain,

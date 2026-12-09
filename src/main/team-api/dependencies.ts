@@ -47,6 +47,7 @@ import type { AgentInstructionsFiles } from "../agent-instructions-files";
 import type { AgentMarketplaceService } from "../agent-marketplace-service";
 import type { AgentMemoryLimitSetting } from "../agent-memory-limit-preference-store";
 import type { AgentTemplateService } from "../agent-template-service";
+import type { AgentToolPolicyAccess } from "../agent-tool-policy-access";
 import type { PreviewFile } from "../attachment-previews";
 import type { listBackgroundProcesses, stopBackgroundProcess } from "../background-processes";
 import type { BitwardenConnectorService } from "../bitwarden-connector-service";
@@ -686,6 +687,7 @@ export interface TeamApiOptions {
   workspaceRuns?: WorkspaceRunsAccess;
   workspacePublish?: WorkspacePublishAccess;
   workspaceDatabase?: WorkspaceDatabaseAccess;
+  agentToolPolicy?: AgentToolPolicyAccess;
   admin?: TeamApiAdmin;
   appVersion?: string;
   store: TeamStore;

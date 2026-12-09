@@ -1,6 +1,7 @@
 import { LOCAL_SERVER_ID, type ServerSummary, type WorkspaceTurnChanges } from "@mesthibot/contracts/ipc";
 import { AGENT_MEMORY_LIMIT_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-memory-limit-v1";
 import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-notification-levels-v1";
+import { AGENT_TOOL_POLICY_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-tool-policy-v1";
 import { BROWSER_PROFILES_CAPABILITY } from "@mesthibot/contracts/team-protocol/browser-profiles-v1";
 import { ROUTINE_RUN_COMMAND_CAPABILITY } from "@mesthibot/contracts/team-protocol/routine-run-command-v1";
 import { WORKSPACE_CHANGES_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-changes-v1";
@@ -17,6 +18,7 @@ import {
   type CoverBrowserPage,
 } from "@mesthibot/ui/features/browser/browser-page-cover";
 import { BROWSER_NEW_TAB_URL, browserDisplayUrl } from "@mesthibot/ui/features/browser/browser-suggestions";
+import type { AgentRoleCalls } from "@mesthibot/ui/features/conversation/AgentRoleRow";
 import {
   type SidePanelBrowsers,
   SidePanelHeader,
@@ -573,6 +575,17 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (!api) return;
     runWorkspaceChange((agentId) => api.commitWorkspace({ agentId, message }));
   };
+  const agentRoleCalls = (): AgentRoleCalls | undefined => {
+    if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, AGENT_TOOL_POLICY_CAPABILITY))
+      return undefined;
+    const { agentToolPolicy, setAgentRole } = conversationRuntime(props).agent;
+    if (!agentToolPolicy || !setAgentRole) return undefined;
+    return {
+      load: async (agentId) => (await agentToolPolicy(agentId)).role,
+      set: async (agentId, role) => (await setAgentRole({ agentId, role })).role,
+      editable: serverCanAdminister(props.server, AGENT_TOOL_POLICY_CAPABILITY),
+    };
+  };
   const workspaceDatabaseApi = (): WorkspaceDatabaseApi | null => {
     if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, WORKSPACE_DATABASE_CAPABILITY))
       return null;
@@ -1067,6 +1080,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
               agentDefaults={localAgentDefaults()}
               memoryLimit={agentMemoryLimit()}
               agents={props.agents}
+              roleCalls={agentRoleCalls()}
               onStartNewChat={props.onClearAgentContext}
               onDeleteHistory={props.onDeleteAgentHistory}
               onDeleteAgent={props.onDeleteAgent}

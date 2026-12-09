@@ -437,6 +437,7 @@ const MOCK_WORKSPACE_SCRIPTS: WorkspaceScript[] = [
 ];
 const mockWorkspaceRuns: WorkspaceRun[] = [];
 let mockPublishTarget: PublishTarget | null = null;
+const mockAgentRoles = new Map<string, "chat" | "developer" | "reviewer" | "custom">();
 const mockDatabaseConnections: DatabaseConnection[] = [
   {
     id: "db-main",
@@ -3184,6 +3185,11 @@ export function createMockMesthiBot(options: MockMesthiBotOptions = {}): MockMes
         `diff --git a/${input.path} b/${input.path}\n--- a/${input.path}\n+++ b/${input.path}\n@@ -1 +1 @@\n-export const answer = 41;\n+export const answer = 42;\n`,
       undoWorkspaceTurn: async () => ({ restored: 3 }),
       commitWorkspace: async () => ({ commit: "0123456789abcdef0123456789abcdef01234567" }),
+      agentToolPolicy: async (agentId: string) => ({ role: mockAgentRoles.get(agentId) ?? ("custom" as const) }),
+      setAgentRole: async (input: { agentId: string; role: "chat" | "developer" | "reviewer" | "custom" }) => {
+        mockAgentRoles.set(input.agentId, input.role);
+        return { role: input.role };
+      },
       workspaceDatabaseState: async () => ({
         connections: mockDatabaseConnections.map((connection) => ({ ...connection })),
         credentials: [{ id: "vault-db", name: "db.example.com (app_reader)" }],

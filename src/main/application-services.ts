@@ -8,6 +8,7 @@ import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import type { Readable } from "node:stream";
 import { isKeyOnlyProvider, isManagedRuntimeProvider } from "@mesthibot/contracts/agent-providers";
+import { agentToolPolicyOrLegacy, toolDecision } from "@mesthibot/contracts/agent-tool-policy";
 import { leadingAddress } from "@mesthibot/contracts/chat-tag-references";
 import { INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
 import { selfHostedApiOrigin } from "@mesthibot/contracts/invite-links";
@@ -169,6 +170,7 @@ import {
 } from "./agent-memory-limit-preference-store";
 import { AgentNotificationLevelStore, OWNER_NOTIFICATION_KEY } from "./agent-notification-level-store";
 import { AgentTemplateService } from "./agent-template-service";
+import { createAgentToolPolicyAccess } from "./agent-tool-policy-access";
 import { HostAnalytics } from "./analytics";
 import { readAnalyticsInstallId } from "./analytics-install-id";
 import { analyticsInventoryDayStore, collectAnalyticsInventory } from "./analytics-inventory";
@@ -2174,6 +2176,7 @@ export async function createApplicationServices({
     agents: () => service.listAgents(),
   });
   let hostedStorageGb: number | null = null;
+  const workspaceDatabases = new WorkspaceDatabases(join(app.getPath("userData"), "workspace-databases.json"));
   const service: AgentService = new AgentService({
     store,
     mailbox,
@@ -2186,6 +2189,19 @@ export async function createApplicationServices({
     visualPreview: new ChatVisualPreviewer(),
     avatarDecoder: (bytes) => !nativeImage.createFromBuffer(Buffer.from(bytes)).isEmpty(),
     setCommitCoAuthor: (enabled) => agentDefaultsSettings.update({ commitCoAuthor: enabled }),
+    databaseTools: () => {
+      const access = createWorkspaceDatabaseAccess(workspaceDatabases, vault, () => service.listAgents());
+      return {
+        connections: async (agentId) => (await access.state(agentId)).connections,
+        tables: (agentId, connectionId) => access.tables(agentId, connectionId),
+        query: (agentId, connectionId, sql, write) => access.query(agentId, connectionId, sql, write),
+        decision: (agentId, tool) =>
+          toolDecision(
+            agentToolPolicyOrLegacy(service.listAgents().find((agent) => agent.id === agentId)?.toolPolicy),
+            tool,
+          ),
+      };
+    },
     clearPictureBackground: (bytes) => {
       const picture = nativeImage.createFromBuffer(Buffer.from(bytes));
       if (picture.isEmpty()) return null;
@@ -2761,7 +2777,6 @@ export async function createApplicationServices({
   });
   const workspaceRuns = new WorkspaceRuns({ stateRoot: join(app.getPath("userData"), "workspace-runs") });
   const workspacePublish = new WorkspacePublish({ file: join(app.getPath("userData"), "workspace-publish.json") });
-  const workspaceDatabases = new WorkspaceDatabases(join(app.getPath("userData"), "workspace-databases.json"));
   if (!setupState.completed || service.enabledMcpServers().length > 0)
     Effect.runFork(providerRuntimes.ensureToolRuntimes());
   performance.mark("mesthibot:services.messaging");
@@ -3361,6 +3376,10 @@ export async function createApplicationServices({
     workspaceRuns: createWorkspaceRunsAccess(workspaceRuns, () => service.listAgents()),
     workspacePublish: createWorkspacePublishAccess(workspacePublish, vault, () => service.listAgents()),
     workspaceDatabase: createWorkspaceDatabaseAccess(workspaceDatabases, vault, () => service.listAgents()),
+    agentToolPolicy: createAgentToolPolicyAccess(
+      () => service.listAgents(),
+      (input) => runCauseEffect(service.updateAgent(input)),
+    ),
     onMemberUse: (memberId) => accountActivity.memberUsed(memberId),
     appVersion: app.getVersion(),
     store: teamStore,

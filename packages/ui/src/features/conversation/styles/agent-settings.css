@@ -815,7 +815,8 @@
 .agent-memories-search .agent-memories-search-input {
   width: 100%;
   height: 42px;
-  padding-inline: calc(var(--mesthibot-space-3) + var(--mesthibot-icon-sm) + var(--mesthibot-space-2)) var(--mesthibot-space-3);
+  padding-inline: calc(var(--mesthibot-space-3) + var(--mesthibot-icon-sm) + var(--mesthibot-space-2))
+    var(--mesthibot-space-3);
   border-color: var(--mesthibot-border);
   background: var(--mesthibot-bg-surface);
   font-size: var(--mesthibot-text-md);
@@ -1529,4 +1530,28 @@
 
 .agent-settings-page [data-search-match] {
   background: var(--mesthibot-bg-control-active);
+}
+
+.agent-role-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--mesthibot-space-1-5) var(--mesthibot-space-2);
+  padding: var(--mesthibot-space-2) var(--mesthibot-space-3);
+}
+
+.agent-role-label {
+  font-weight: 500;
+}
+
+.agent-role-hint,
+.agent-role-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--mesthibot-text-secondary);
+  font-size: var(--mesthibot-text-xs);
+}
+
+.agent-role-error {
+  color: var(--mesthibot-danger, var(--mesthibot-text-secondary));
 }

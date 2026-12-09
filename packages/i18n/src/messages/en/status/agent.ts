@@ -70,6 +70,9 @@ export const messages = defineMessages("status.agent", {
     "Move {agents} to the browser profile {profile}. They get its sign-ins and cookies. Their open tabs close.",
   "status.agent.commitCoAuthorOff": "Stop adding MesthiBot as a co-author to the commits of all agents.",
   "status.agent.commitCoAuthorOn": "Add MesthiBot as a co-author to the commits of all agents again.",
+  "status.agent.databaseRead": "Read data from {name}: {sql}",
+  "status.agent.databaseWrite": "Change data in {name}: {sql}",
+  "status.agent.databaseWriteProduction": "Change PRODUCTION data in {name}: {sql}",
   "status.agent.browserProfileNew":
     "Make the new browser profile {profile} and move {agents} to it. It has no sign-ins. Their open tabs close.",
   "status.agent.browserProfileShared":
@@ -84,7 +87,8 @@ export const messages = defineMessages("status.agent", {
   "status.agent.nearSignatureReceived": "MesthiBot received the signature. You can close this tab.",
   "status.agent.nearSignatureUnknown": "MesthiBot does not wait for this signature. Start it again in MesthiBot.",
   "status.agent.nearPayment": "Pay {amount} {symbol} to {recipient} from the crypto wallet, for {domain}: {reason}",
-  "status.agent.nearSummaryCreate": "All agents can pay up to {amount} USD a day. You can change it later in MesthiBot.",
+  "status.agent.nearSummaryCreate":
+    "All agents can pay up to {amount} USD a day. You can change it later in MesthiBot.",
   "status.agent.nearSummaryGrant": "Let this MesthiBot app pay from the wallet for {days} days, within your rules.",
   "status.agent.nearSummaryBudget": "Change the daily budget of the wallet to {amount} USD.",
   "status.agent.nearSummaryAutoPay":

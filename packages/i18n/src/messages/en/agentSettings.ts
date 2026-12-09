@@ -14,6 +14,18 @@ export const messages = defineMessages("agentSettings", {
   "agentSettings.closeDetails": "Close details",
   "agentSettings.backToSettings": "Back to settings",
   "agentSettings.permissions.title": "Permissions",
+  "agentSettings.role.title": "Role",
+  "agentSettings.role.chat": "Chat only",
+  "agentSettings.role.developer": "Developer",
+  "agentSettings.role.reviewer": "Reviewer / QA",
+  "agentSettings.role.custom": "Custom",
+  "agentSettings.role.chatHint":
+    "Reads files and answers. Asks before it changes files, runs commands or reads databases. Cannot change data or publish.",
+  "agentSettings.role.developerHint":
+    "Changes files, runs scripts and commands, previews and reads databases. Asks before it changes data or publishes.",
+  "agentSettings.role.reviewerHint":
+    "Reads, runs tests and previews. Asks before it changes files. Cannot change data or publish.",
+  "agentSettings.role.customHint": "The behavior from before roles. Asks before most workspace actions.",
   "agentSettings.folders.title": "Folders",
   "agentSettings.folders.valueNone": "None added",
   "agentSettings.folders.valueCount": { one: "{count} added", other: "{count} added" },

@@ -127,6 +127,7 @@ import { AgentDeleteDialog } from "./AgentDeleteDialog";
 import { AgentDeleteHistoryDialog } from "./AgentDeleteHistoryDialog";
 import { type AgentFolderCalls, AgentFoldersPage, AgentFoldersRow, createAgentFolders } from "./AgentFolders";
 import { AgentNewChatDialog } from "./AgentNewChatDialog";
+import { type AgentRoleCalls, AgentRoleRow } from "./AgentRoleRow";
 import {
   AGENT_SETTING_LINK_ROWS,
   AGENT_SETTINGS_PAGE_TITLE,
@@ -150,6 +151,7 @@ export type AgentRuntimeSettingsPatch =
 export interface AgentSettingsPanelProps {
   agent: AgentProfile;
   agents?: readonly AgentProfile[] | undefined;
+  roleCalls?: AgentRoleCalls | undefined;
   runtimeSettings: AgentRuntimeSettings;
   agentStatus: AgentStatus;
   modelOptions: ClientAgentModelOption[];
@@ -1485,6 +1487,9 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
               </Show>
               {props.links}
               <SettingsLinkGroup inset title={t("agentSettings.groups.rules")}>
+                <Show when={props.roleCalls}>
+                  {(calls) => <AgentRoleRow agentId={props.agent.id} calls={calls()} />}
+                </Show>
                 <SettingsLinkRow
                   ref={pageRowRef("permissions")}
                   icon={<ShieldCheck aria-hidden="true" />}

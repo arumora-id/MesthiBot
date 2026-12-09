@@ -1,3 +1,4 @@
+import type { AgentRole } from "@mesthibot/contracts/agent-tool-policy";
 import { type AgentFolderList, type BrowserProfileSummary, nextBrowserProfileHue } from "@mesthibot/contracts/ipc";
 import type { AgentFolderCalls } from "@mesthibot/ui/features/conversation/AgentFolders";
 import AgentSettingsPanel from "@mesthibot/ui/features/conversation/AgentSettingsPanel";
@@ -54,6 +55,15 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 export const Working: Story = { args: { working: true } };
+export const WithRole: Story = {
+  args: {
+    roleCalls: {
+      load: async () => "developer",
+      set: async (_agentId: string, role: AgentRole) => role,
+      editable: true,
+    },
+  },
+};
 export const ShuffleAnimals: Story = {
   args: {
     agents: [

@@ -380,6 +380,8 @@ export function createWebConversationRuntime(
       setPublishTarget: (input) => remote.setPublishTarget(input),
       publishWorkspace: (agentId) => remote.publishWorkspace(agentId),
       workspaceDatabaseState: (agentId) => remote.workspaceDatabaseState(agentId),
+      agentToolPolicy: (agentId) => remote.agentToolPolicy(agentId),
+      setAgentRole: (input) => remote.setAgentRole(input),
       saveDatabaseConnection: (input) => remote.saveDatabaseConnection(input),
       removeDatabaseConnection: (input) => remote.removeDatabaseConnection(input),
       databaseTables: (input) => remote.databaseTables(input),

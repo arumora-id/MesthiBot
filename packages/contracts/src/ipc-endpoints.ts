@@ -1,4 +1,5 @@
 import type { AgentProviderRef, DownloadableProviderId, ManagedProviderId } from "./agent-providers";
+import type { AgentToolPolicy } from "./agent-tool-policy";
 import type { AppAppearancePreference, SetAppAppearancePreferenceInput } from "./app-appearance";
 import type { AppInterfaceSizePreference, SetAppInterfaceSizePreferenceInput } from "./app-interface-size";
 import type { AppLanguagePreference, SetAppLanguagePreferenceInput } from "./app-language";
@@ -157,6 +158,7 @@ import type {
   InstallAgentTemplateResult,
   PublishAgentTemplateInput,
 } from "./ipc-agent-templates";
+import type { SetAgentRoleInput } from "./ipc-agent-tool-policy";
 import type { AgentWaitsSnapshot, CancelAgentWaitInput } from "./ipc-agent-waits";
 import type {
   AgentDefaults,
@@ -1853,6 +1855,10 @@ export const IPC_ENDPOINTS = {
     setPublishTarget: scopedRequest<SetPublishTargetInput, WorkspacePublishState>()("agent:workspace-publish:target"),
     publishWorkspace: scopedRequest<string, PublishRecord>()("agent:workspace-publish:publish"),
   },
+  agentToolPolicy: {
+    agentToolPolicy: scopedRequest<string, AgentToolPolicy>()("agent:tool-policy:get"),
+    setAgentRole: scopedRequest<SetAgentRoleInput, AgentToolPolicy>()("agent:tool-policy:set-role"),
+  },
   workspaceDatabase: {
     workspaceDatabaseState: scopedRequest<string, WorkspaceDatabaseState>()("agent:workspace-database:state"),
     saveDatabaseConnection: scopedRequest<SaveDatabaseConnectionInput, WorkspaceDatabaseState>()(
@@ -2228,6 +2234,7 @@ export const IPC_GROUP_PATHS = {
   workspaceRuns: "agent",
   workspacePublish: "agent",
   workspaceDatabase: "agent",
+  agentToolPolicy: "agent",
   agentInstructions: "agent",
   attachmentImports: null,
   browser: "browser",

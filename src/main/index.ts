@@ -41,6 +41,7 @@ import { runCauseEffect } from "../backend/effect-boundary";
 import { LATEST_SCHEMA_VERSION, NewerDatabaseError } from "../backend/mesthibot-database-schema";
 import { perfTime } from "../backend/perf-probe-hooks";
 import { OWNER_NOTIFICATION_KEY } from "./agent-notification-level-store";
+import { createAgentToolPolicyAccess } from "./agent-tool-policy-access";
 import { watchAppArchive } from "./app-archive-watch";
 import { readAppVariant, resolveAppIconPath, resolveLogoColorIconPath, resolveMenuBarIconPath } from "./app-icon";
 import { readSavedTransparentWindow } from "./appearance-service";
@@ -78,6 +79,7 @@ import { agentIpcHandlers } from "./ipc/agent-handlers";
 import { agentImportIpcHandlers } from "./ipc/agent-import-handlers";
 import { agentInstructionsIpcHandlers } from "./ipc/agent-instructions-handlers";
 import { agentTemplateIpcHandlers } from "./ipc/agent-template-handlers";
+import { agentToolPolicyIpcHandlers } from "./ipc/agent-tool-policy-handlers";
 import { appIpcHandlers } from "./ipc/app-handlers";
 import { attachmentIpcHandlers } from "./ipc/attachment-handlers";
 import { backgroundProcessIpcHandlers } from "./ipc/background-process-handlers";
@@ -945,6 +947,13 @@ function registerIpcHandlers({
     }),
     ...workspaceDatabaseIpcHandlers({
       access: createWorkspaceDatabaseAccess(workspaceDatabases, vault, () => service.listAgents()),
+      remoteServers,
+    }),
+    ...agentToolPolicyIpcHandlers({
+      access: createAgentToolPolicyAccess(
+        () => service.listAgents(),
+        (input) => runCauseEffect(service.updateAgent(input)),
+      ),
       remoteServers,
     }),
     ...agentFolderIpcHandlers({

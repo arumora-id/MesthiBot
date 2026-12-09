@@ -139,6 +139,8 @@ export function mockWebRuntimeFor(mock: MockMesthiBotControls, events: WebRuntim
     setPublishTarget: (input) => agent.setPublishTarget(input),
     publishWorkspace: (agentId) => agent.publishWorkspace(agentId),
     workspaceDatabaseState: (agentId) => agent.workspaceDatabaseState(agentId),
+    agentToolPolicy: (agentId) => agent.agentToolPolicy(agentId),
+    setAgentRole: (input) => agent.setAgentRole(input),
     saveDatabaseConnection: (input) => agent.saveDatabaseConnection(input),
     removeDatabaseConnection: (input) => agent.removeDatabaseConnection(input),
     databaseTables: (input) => agent.databaseTables(input),

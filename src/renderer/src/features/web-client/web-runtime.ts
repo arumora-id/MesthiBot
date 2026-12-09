@@ -1,3 +1,4 @@
+import type { AgentToolPolicy } from "@mesthibot/contracts/agent-tool-policy";
 import {
   assertSupportedAttachmentName,
   isSupportedAttachmentNameFor,
@@ -80,6 +81,7 @@ import {
   DEFAULT_PROVIDER_ACCOUNT_ID,
   decodeAgentFastModels,
   decodeAgentModelListings,
+  decodeAgentRolePolicy,
   decodeAgentSteeringModels,
   decodeBrowserElementPickState,
   decodeCreditsAskMuted,
@@ -113,6 +115,7 @@ import {
   isTeamPresenceSnapshot,
   type PublishRecord,
   type SaveDatabaseConnectionInput,
+  type SetAgentRoleInput,
   type SetPublishTargetInput,
   type WorkspaceCommitResult,
   type WorkspaceDatabaseState,
@@ -152,6 +155,10 @@ import {
   pendingRuntimeUpdateBody,
 } from "@mesthibot/contracts/team-protocol/agent-pending-runtime-v1";
 import { AGENT_SPEED_CAPABILITY, AGENT_SPEED_ROUTES } from "@mesthibot/contracts/team-protocol/agent-speed-v1";
+import {
+  AGENT_TOOL_POLICY_CAPABILITY,
+  AGENT_TOOL_POLICY_ROUTES,
+} from "@mesthibot/contracts/team-protocol/agent-tool-policy-v1";
 import {
   AGENT_USAGE_LIMIT_CAPABILITY,
   AGENT_USAGE_LIMIT_ROUTES,
@@ -510,6 +517,8 @@ export interface WebWorkspaceRuntime {
   setPublishTarget(input: SetPublishTargetInput): Promise<WorkspacePublishState>;
   publishWorkspace(agentId: string): Promise<PublishRecord>;
   workspaceDatabaseState(agentId: string): Promise<WorkspaceDatabaseState>;
+  agentToolPolicy(agentId: string): Promise<AgentToolPolicy>;
+  setAgentRole(input: SetAgentRoleInput): Promise<AgentToolPolicy>;
   saveDatabaseConnection(input: SaveDatabaseConnectionInput): Promise<WorkspaceDatabaseState>;
   removeDatabaseConnection(input: DatabaseConnectionRef): Promise<WorkspaceDatabaseState>;
   databaseTables(input: DatabaseConnectionRef): Promise<DatabaseTable[]>;
@@ -1834,6 +1843,16 @@ export function createWebWorkspaceRuntime(
       ),
     stopWorkspaceRun: (agentId, runId) =>
       workspaceRunsRequest(WORKSPACE_RUNS_ROUTES.stop, { agentId, runId }, decodeWorkspaceRunStopResult),
+    agentToolPolicy: async (agentId) => {
+      if (!capabilities.includes(AGENT_TOOL_POLICY_CAPABILITY))
+        throw new Error(currentText().t("error.agent.toolPolicyLocalOnly"));
+      return decodeAgentRolePolicy(await request("POST", AGENT_TOOL_POLICY_ROUTES.get, { agentId }));
+    },
+    setAgentRole: async (input) => {
+      if (!capabilities.includes(AGENT_TOOL_POLICY_CAPABILITY))
+        throw new Error(currentText().t("error.agent.toolPolicyLocalOnly"));
+      return decodeAgentRolePolicy(await request("POST", AGENT_TOOL_POLICY_ROUTES.set, { ...input }));
+    },
     workspaceDatabaseState: (agentId) =>
       workspaceDatabaseRequest(WORKSPACE_DATABASE_ROUTES.state, { agentId }, decodeWorkspaceDatabaseState),
     saveDatabaseConnection: (input) =>
