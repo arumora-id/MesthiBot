@@ -64,10 +64,34 @@ jobs:
         continue-on-error: true
         run: bun run lint
 
+  release:
+    name: Create the draft release for the build files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.create.outputs.tag }}
+    steps:
+      - name: Create the draft release
+        id: create
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: build-${{ inputs.version }}-${{ github.run_id }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --prerelease \
+            --title "MesthiBot $VERSION build $GITHUB_RUN_ID" --notes "Build files of $GITHUB_SHA." --target "$GITHUB_SHA"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
   linux:
     name: Build Linux AppImage
     if: inputs.build_server
+    needs: release
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     timeout-minutes: 60
     steps:
       - name: Check out source
@@ -101,22 +125,19 @@ jobs:
           sha256sum "${appImages[0]}" | tee SHA256SUMS-linux.txt
 
       - name: Upload AppImage
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: mesthibot-linux-x64
-          path: |
-            dist/*.AppImage
-            dist/SHA256SUMS-linux.txt
-          retention-days: 3
-          if-no-files-found: error
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+        run: gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber dist/*.AppImage dist/SHA256SUMS-linux.txt
 
   docker:
     name: Build Docker image
-    needs: linux
+    needs: [release, linux]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
-      contents: read
+      contents: write
       packages: write
     env:
       IMAGE: ghcr.io/arumora-id/mesthibot
@@ -128,10 +149,10 @@ jobs:
           persist-credentials: false
 
       - name: Download AppImage
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: mesthibot-linux-x64
-          path: release-assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" -p '*.AppImage' -p SHA256SUMS-linux.txt -D release-assets
 
       - name: Check the AppImage
         run: |
@@ -178,7 +199,10 @@ jobs:
   windows:
     name: Build unsigned Windows installer
     if: inputs.build_windows
+    needs: release
     runs-on: windows-2025
+    permissions:
+      contents: write
     timeout-minutes: 60
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: "false"
@@ -216,19 +240,19 @@ jobs:
           Get-Content dist/SHA256SUMS-windows.txt
 
       - name: Upload installer
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: mesthibot-windows-x64
-          path: |
-            dist/*.exe
-            dist/SHA256SUMS-windows.txt
-          retention-days: 3
-          if-no-files-found: error
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+        run: gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber dist/*.exe dist/SHA256SUMS-windows.txt
 
   macos:
     name: Build unsigned macOS ${{ matrix.arch }} DMG
     if: inputs.build_macos
+    needs: release
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
     timeout-minutes: 90
     strategy:
       fail-fast: false
@@ -309,14 +333,11 @@ jobs:
           stat -f '%z bytes' "${dmgs[0]}"
 
       - name: Upload DMG
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: mesthibot-macos-${{ matrix.arch }}
-          path: |
-            dist/*.dmg
-            dist/SHA256SUMS-macos-${{ matrix.arch }}.txt
-          retention-days: 3
-          if-no-files-found: error
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+        run: gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber dist/*.dmg "dist/SHA256SUMS-macos-${{ matrix.arch }}.txt"
 
       - name: Launch the packaged app
         run: bun run verify:package
@@ -324,7 +345,10 @@ jobs:
   android:
     name: Build Android APK
     if: inputs.build_android
+    needs: release
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     timeout-minutes: 180
     outputs:
       sha256: ${{ steps.checksum.outputs.sha256 }}
@@ -395,21 +419,21 @@ jobs:
           echo "sha256=$(cut -d ' ' -f 1 apk/SHA256SUMS-android-debug-key.txt)" >> "$GITHUB_OUTPUT"
 
       - name: Upload the debug-key APK
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: mesthibot-android-debug-key
-          path: apk/
-          retention-days: 3
-          if-no-files-found: error
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+        run: gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber apk/*
 
   android-sign:
     name: Sign the Android APK with the release key
     if: inputs.build_android && inputs.sign_android && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    needs: [checks, android]
+    needs: [checks, release, android]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: android-release
-    permissions: {}
+    permissions:
+      contents: write
     env:
       EXPECTED_CERT_SHA256: ea374b42a581f81aae6ddbccf49d45ba5c358bcac65c3d12e9af14679d320b55
       EXPECTED_PACKAGE: com.mesthi.mesthibot.mobile
@@ -417,10 +441,10 @@ jobs:
       VERSION: ${{ inputs.version }}
     steps:
       - name: Download the debug-key APK
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: mesthibot-android-debug-key
-          path: unsigned
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" -p '*-debug-key.apk' -p SHA256SUMS-android-debug-key.txt -D unsigned
 
       - name: Check the inputs
         run: |
@@ -488,17 +512,19 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the signed APK
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: mesthibot-android
-          path: signed/
-          retention-days: 3
-          if-no-files-found: error
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+        run: gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber signed/*
 
   worker:
     name: Render article artwork and build the Worker
     if: inputs.build_worker
+    needs: release
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     timeout-minutes: 45
     steps:
       - name: Check out source
@@ -527,9 +553,10 @@ jobs:
         run: bun run --cwd apps/auth-api build
 
       - name: Upload article artwork
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: mesthibot-content-art
-          path: apps/auth-api/content-art/
-          retention-days: 3
-          if-no-files-found: error
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+        run: |
+          set -euo pipefail
+          tar -czf content-art.tar.gz -C apps/auth-api content-art
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber content-art.tar.gz
