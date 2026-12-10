@@ -1187,6 +1187,17 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       onOpenTable={workspaceDatabase.openTable}
       onSave={workspaceDatabase.save}
       onRemove={workspaceDatabase.remove}
+      mode={workspaceDatabase.mode()}
+      table={workspaceDatabase.table()}
+      filter={workspaceDatabase.filter()}
+      page={workspaceDatabase.page()}
+      pageSize={workspaceDatabase.pageSize}
+      total={workspaceDatabase.total()}
+      data={workspaceDatabase.data()}
+      structure={workspaceDatabase.structure()}
+      onMode={workspaceDatabase.setMode}
+      onFilter={workspaceDatabase.applyFilter}
+      onPage={workspaceDatabase.goToPage}
     />
   );
   const runBody = () => (
