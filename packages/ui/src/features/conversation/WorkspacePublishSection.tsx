@@ -10,6 +10,7 @@ export interface WorkspacePublishSectionProps {
   canManage: boolean;
   onSaveTarget: (target: PublishTarget | null) => void;
   onPublish: () => void;
+  blocked?: boolean | undefined;
 }
 
 const STATUS_LABELS = {
@@ -131,6 +132,9 @@ export function WorkspacePublishSection(props: WorkspacePublishSectionProps) {
         >
           {(current) => (
             <>
+              <Show when={props.blocked}>
+                <p class="workspace-changes-empty">{t("conversation.workspacePublish.blocked")}</p>
+              </Show>
               <p class="workspace-publish-summary">
                 {t("conversation.workspacePublish.summary", {
                   project: current().project,
@@ -144,7 +148,11 @@ export function WorkspacePublishSection(props: WorkspacePublishSectionProps) {
                     when={confirming()}
                     fallback={
                       <>
-                        <Button size="sm" disabled={props.busy || running()} onClick={() => setConfirming(true)}>
+                        <Button
+                          size="sm"
+                          disabled={props.busy || running() || props.blocked === true}
+                          onClick={() => setConfirming(true)}
+                        >
                           {t("conversation.workspacePublish.publish")}
                         </Button>
                         <Button variant="ghost" size="sm" disabled={props.busy} onClick={startEditing}>

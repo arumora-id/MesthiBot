@@ -30,8 +30,16 @@ function imageFile(base64: string | null): File | null {
   return new File([bytes], "element.png", { type: "image/png" });
 }
 
+export interface SentElementComment {
+  number: number;
+  comment: string;
+  element: string;
+  width: number;
+}
+
 export function createElementComment(options: ElementCommentOptions) {
   const [phase, setPhase] = createSignal<ElementCommentPhase>({ phase: "idle" });
+  const [sent, setSent] = createSignal<readonly SentElementComment[]>([]);
   let timer: number | undefined;
 
   const stopPolling = () => {
@@ -96,6 +104,11 @@ export function createElementComment(options: ElementCommentOptions) {
     setPhase({ ...current, phase: "sending" });
     try {
       await options.send(options.message(comment.trim(), current.pick), imageFile(current.pick.image));
+      const element = current.pick.text ? `<${current.pick.tag}> ${current.pick.text}` : `<${current.pick.tag}>`;
+      setSent((list) => [
+        ...list,
+        { number: list.length + 1, comment: comment.trim(), element, width: current.pick.viewportWidth },
+      ]);
       setPhase({ phase: "idle" });
     } catch (error) {
       setPhase({ ...current, phase: "writing" });
@@ -105,5 +118,5 @@ export function createElementComment(options: ElementCommentOptions) {
 
   onCleanup(cancel);
 
-  return { phase, start, cancel, send };
+  return { phase, sent, start, cancel, send };
 }

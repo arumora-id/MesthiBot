@@ -13,6 +13,7 @@ import type { AgentSettingLinkId, AgentSettingReveal } from "@mesthibot/ui/featu
 import type { ImageCopies } from "@mesthibot/ui/features/conversation/ImageLightbox";
 import type { MessageImageFile } from "@mesthibot/ui/features/conversation/MarkdownMessageText";
 import { isSidePanelPane } from "@mesthibot/ui/features/conversation/SidePanel";
+import type { WorkspaceTab } from "@mesthibot/ui/features/conversation/WorkspacePanel";
 import { currentText } from "@mesthibot/ui/text";
 import { normalizeMessage } from "@mesthibot/user-errors/reference";
 import { createEffect, createMemo, createSignal, onCleanup, type Store, type StoreSetter, untrack } from "solid-js";
@@ -308,6 +309,16 @@ export function createPanelsStore(deps: PanelsStoreDeps) {
     });
     reshowMain?.();
   }
+  const [workspaceTabs, setWorkspaceTabs] = createSignal<Readonly<Record<string, WorkspaceTab>>>({});
+  const workspaceTab = (): WorkspaceTab => {
+    const agentId = conversationOwnerId(deps.props);
+    return (agentId && workspaceTabs()[agentId]) || "changes";
+  };
+  function setWorkspaceTab(tab: WorkspaceTab) {
+    const agentId = conversationOwnerId(deps.props);
+    if (agentId) setWorkspaceTabs((current) => ({ ...current, [agentId]: tab }));
+  }
+  const workspacePreviewShown = () => paneShown("workspace") && workspaceTab() === "preview";
   const settingsOpen = () => paneShown("settings");
   const filesOpen = () => paneShown("files");
   const panelSubagentId = (): string | null => {
@@ -896,6 +907,9 @@ export function createPanelsStore(deps: PanelsStoreDeps) {
     sideSplits,
     paneSplit,
     paneShown,
+    workspaceTab,
+    setWorkspaceTab,
+    workspacePreviewShown,
     removeSplitPane,
     moveSidePanelPane,
     panelSubagentId,

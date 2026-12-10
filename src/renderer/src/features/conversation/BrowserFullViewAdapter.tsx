@@ -1,19 +1,14 @@
-import type { BrowserElementPick } from "@mesthibot/contracts/ipc";
-import { BROWSER_ELEMENT_PICK_CAPABILITY } from "@mesthibot/contracts/team-protocol/browser-element-pick-v1";
 import BrowserFullView from "@mesthibot/ui/features/browser/BrowserFullView";
 import BrowserLocalSignInDialog from "@mesthibot/ui/features/browser/BrowserLocalSignInDialog";
 import type { BrowserPageMenu } from "@mesthibot/ui/features/browser/browser-page-cover";
 import { useText } from "@mesthibot/ui/text";
 import { createMemo, onCleanup, Show } from "solid-js";
-import { actionToast } from "../../action-toast";
 import { browserSessionHistory, canReopenBrowserTab } from "../browser/browser-tab-session";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { BrowserDockAdapter } from "./BrowserDockAdapter";
-import { createElementComment, type ElementPickApi } from "./browser-element-comment";
 import { createBrowserFullViewControls } from "./browser-full-view-controls";
 import { browserTeachFile, browserTeachSteps } from "./browser-teach-message";
 import { conversationPort } from "./conversation-port";
-import { conversationRuntime } from "./conversation-runtime";
 import { useConversationViewScope } from "./conversation-scope";
 
 export interface BrowserPaneMode {
@@ -21,7 +16,10 @@ export interface BrowserPaneMode {
   coveringMenus: readonly (BrowserPageMenu | undefined)[];
 }
 
-export default function BrowserFullViewAdapter(adapter: { pane?: BrowserPaneMode | undefined }) {
+export default function BrowserFullViewAdapter(adapter: {
+  pane?: BrowserPaneMode | undefined;
+  previewWidth?: number | null | undefined;
+}) {
   const {
     props,
     activeBrowserTab,
@@ -73,46 +71,6 @@ export default function BrowserFullViewAdapter(adapter: { pane?: BrowserPaneMode
       onClose: () => (current.phase === "recording" ? void stopBrowserTeach(false) : closeBrowserTeach()),
     };
   });
-
-  const elementPickApi = (): ElementPickApi | null => {
-    if (!props.agent) return null;
-    if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, BROWSER_ELEMENT_PICK_CAPABILITY))
-      return null;
-    const { startElementPick, elementPickResult, cancelElementPick } = conversationRuntime(props).browser;
-    if (!startElementPick || !elementPickResult || !cancelElementPick) return null;
-    return { startElementPick, elementPickResult, cancelElementPick };
-  };
-  const commentMessage = (comment: string, pick: BrowserElementPick) => {
-    const details = t("browser.elementComment.details", {
-      url: pick.url,
-      tag: `<${pick.tag}>`,
-      selector: pick.selector,
-      width: String(pick.viewportWidth),
-    });
-    const text = pick.text ? `\n${t("browser.elementComment.elementText", { text: pick.text })}` : "";
-    return `${t("browser.elementComment.message", { comment })}\n\n${details}${text}`;
-  };
-  const elementComment = createElementComment({
-    api: elementPickApi,
-    tabId: () => activeBrowserTab()?.id ?? null,
-    message: commentMessage,
-    send: async (message, image) => {
-      if (image && (await sendCardFile(message, image))) return;
-      addPageText(message);
-    },
-    failed: (error) => actionToast.error(error instanceof Error ? error.message : String(error)),
-  });
-  const elementCommentControl = () => {
-    if (!elementPickApi()) return undefined;
-    const current = elementComment.phase();
-    return {
-      phase: current.phase,
-      pick: current.phase === "writing" || current.phase === "sending" ? current.pick : null,
-      onStart: () => void elementComment.start(),
-      onCancel: elementComment.cancel,
-      onSend: (comment: string) => void elementComment.send(comment),
-    };
-  };
 
   let paneSurface: HTMLDivElement | undefined;
   const setPaneSurface = (element: HTMLDivElement | undefined) => {
@@ -169,7 +127,7 @@ export default function BrowserFullViewAdapter(adapter: { pane?: BrowserPaneMode
           : undefined
       }
       teach={full() ? teach() : undefined}
-      elementComment={elementCommentControl()}
+      previewWidth={adapter.previewWidth}
       dock={
         <Show when={full()}>
           <BrowserDockAdapter tab={activeBrowserTab()} overlay={!props.runtime && props.server?.kind === "local"} />

@@ -1,7 +1,14 @@
-import { LOCAL_SERVER_ID, type ServerSummary, type WorkspaceTurnChanges } from "@mesthibot/contracts/ipc";
+import {
+  type BrowserElementPick,
+  LOCAL_SERVER_ID,
+  type ServerSummary,
+  type WorkspaceDirectory,
+  type WorkspaceTurnChanges,
+} from "@mesthibot/contracts/ipc";
 import { AGENT_MEMORY_LIMIT_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-memory-limit-v1";
 import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-notification-levels-v1";
 import { AGENT_TOOL_POLICY_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-tool-policy-v1";
+import { BROWSER_ELEMENT_PICK_CAPABILITY } from "@mesthibot/contracts/team-protocol/browser-element-pick-v1";
 import { BROWSER_PROFILES_CAPABILITY } from "@mesthibot/contracts/team-protocol/browser-profiles-v1";
 import { ROUTINE_RUN_COMMAND_CAPABILITY } from "@mesthibot/contracts/team-protocol/routine-run-command-v1";
 import { WORKSPACE_CHANGES_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-changes-v1";
@@ -35,6 +42,13 @@ import { ThreadsPane } from "@mesthibot/ui/features/conversation/threads/Threads
 import { VoicePill } from "@mesthibot/ui/features/conversation/VoicePill";
 import { WorkspaceChangesPane } from "@mesthibot/ui/features/conversation/WorkspaceChangesPane";
 import { WorkspaceDatabasePane } from "@mesthibot/ui/features/conversation/WorkspaceDatabasePane";
+import { WorkspaceFilesTab } from "@mesthibot/ui/features/conversation/WorkspaceFilesTab";
+import {
+  WorkspacePanel,
+  type WorkspacePanelTabInfo,
+  type WorkspaceTab,
+} from "@mesthibot/ui/features/conversation/WorkspacePanel";
+import { WorkspacePreviewTab } from "@mesthibot/ui/features/conversation/WorkspacePreviewTab";
 import { WorkspacePublishSection } from "@mesthibot/ui/features/conversation/WorkspacePublishSection";
 import { WorkspaceQaPane } from "@mesthibot/ui/features/conversation/WorkspaceQaPane";
 import { WorkspaceRunsPane } from "@mesthibot/ui/features/conversation/WorkspaceRunsPane";
@@ -61,6 +75,7 @@ import { codexLiveAccess } from "../speech/codex-live-access";
 import { speechPort } from "../speech/speech-port";
 import { cycleSpeechSpeed, speechSpeed } from "../speech/speech-speed";
 import { openedAttachmentUrl } from "./attachment-preview";
+import { createElementComment, type ElementPickApi } from "./browser-element-comment";
 import { ConversationSideThread } from "./ConversationSideThread";
 import { isChatVisualAppShortcut } from "./chat-visual-shortcuts";
 import { htmlAttachmentPageUrl, htmlFilePageHtml } from "./chat-visual-url";
@@ -267,6 +282,11 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     openSidePanelPane,
     toggleSidePanel,
     closeSidePanelPane,
+    paneShown,
+    workspaceTab,
+    setWorkspaceTab,
+    openWorkspaceFile,
+    sendCardFile,
     openSidePanelFile,
     closeSidePanelFile,
     moveSidePanelFile,
@@ -511,26 +531,45 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       return null;
     return { workspaceDatabaseState, saveDatabaseConnection, removeDatabaseConnection, databaseTables, databaseQuery };
   };
+  const workspaceQaApi = (): WorkspaceQaApi | null => {
+    if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, WORKSPACE_QA_CAPABILITY))
+      return null;
+    const { workspaceQaState, saveQaItem, setQaStatus, removeQaItem } = conversationRuntime(props).agent;
+    if (!workspaceQaState || !saveQaItem || !setQaStatus || !removeQaItem) return null;
+    return { workspaceQaState, saveQaItem, setQaStatus, removeQaItem };
+  };
+  const changesAvailable = () =>
+    workspaceChangesApi() !== null &&
+    (props.server?.kind !== "remote" || serverSupportsCapability(props.server, WORKSPACE_CHANGES_CAPABILITY));
+  const runsAvailable = () =>
+    workspaceRunsApi() !== null &&
+    (props.server?.kind !== "remote" || serverSupportsCapability(props.server, WORKSPACE_RUNS_CAPABILITY));
+  const filesAvailable = () =>
+    props.server?.kind !== "remote" || serverSupportsCapability(props.server, WORKSPACE_DIRECTORY_CAPABILITY);
+  const workspaceTabs = createMemo((): WorkspaceTab[] => {
+    if (!props.agent || channel) return [];
+    const tabs: WorkspaceTab[] = [];
+    if (filesAvailable()) tabs.push("files");
+    if (changesAvailable()) tabs.push("changes");
+    if (runsAvailable()) tabs.push("run");
+    if (props.browserEnabled !== false && (changesAvailable() || runsAvailable())) tabs.push("preview");
+    if (workspaceQaApi()) tabs.push("qa");
+    if (workspaceDatabaseApi()) tabs.push("database");
+    return tabs.some((tab) => tab !== "files") ? tabs : [];
+  });
   const sidePanelPanes = createMemo((): SidePanelPane[] => [
     ...(props.browserEnabled !== false && channelBrowserPane() ? (["browser"] as const) : []),
     ...(filesServer() && filesSource() ? (["files"] as const) : []),
     ...(props.agent && !channel && props.threads ? (["threads"] as const) : []),
-    ...(props.agent &&
-    !channel &&
-    workspaceChangesApi() &&
-    (props.server?.kind !== "remote" || serverSupportsCapability(props.server, WORKSPACE_CHANGES_CAPABILITY))
-      ? (["changes"] as const)
-      : []),
-    ...(props.agent &&
-    !channel &&
-    workspaceRunsApi() &&
-    (props.server?.kind !== "remote" || serverSupportsCapability(props.server, WORKSPACE_RUNS_CAPABILITY))
-      ? (["run"] as const)
-      : []),
-    ...(props.agent && !channel && workspaceDatabaseApi() ? (["database"] as const) : []),
-    ...(props.agent && !channel && workspaceQaApi() ? (["qa"] as const) : []),
+    ...(workspaceTabs().length > 0 ? (["workspace"] as const) : []),
     ...(props.agent || channel ? (["settings"] as const) : []),
   ]);
+  const workspaceShown = () => paneShown("workspace");
+  const workspaceTabShown = (tab: WorkspaceTab) => workspaceShown() && workspaceTab() === tab;
+  const showWorkspaceTab = (tab: WorkspaceTab) => {
+    setWorkspaceTab(tab);
+    if (!workspaceShown()) openSidePanelPane("workspace");
+  };
   const [workspaceChanges, setWorkspaceChanges] = createSignal<WorkspaceTurnChanges | null | undefined>(undefined);
   const [workspaceChangesError, setWorkspaceChangesError] = createSignal<string | null>(null);
   const [workspaceChangesPath, setWorkspaceChangesPath] = createSignal<string | null>(null);
@@ -554,20 +593,19 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       const finished = wasWorking && !working;
       wasWorking = working;
       if (!finished || !agentId || untrack(changesShown) || untrack(activeRightPanel) !== "none") return;
-      if (!untrack(changesAutoOpenOn) || !untrack(sidePanelPanes).includes("changes")) return;
+      if (!untrack(changesAutoOpenOn) || !untrack(workspaceTabs).includes("changes")) return;
       const api = workspaceChangesApi();
       if (!api) return;
       void api.latestWorkspaceChanges(agentId).then(
         (changes) => {
           if ((changes?.files.length ?? 0) === 0 || props.agent?.id !== agentId) return;
-          if (untrack(activeRightPanel) === "none") openSidePanelPane("changes");
+          if (untrack(activeRightPanel) === "none") showWorkspaceTab("changes");
         },
         () => undefined,
       );
     },
   );
-  const changesShown = () =>
-    activeRightPanel() === "changes" || (sidePanelOpen() && sideSplits().some((group) => group.selected === "changes"));
+  const changesShown = () => workspaceShown() && workspaceTabs().includes("changes");
   const changesFailure = (error: unknown) =>
     setWorkspaceChangesError(error instanceof Error ? error.message : String(error));
   const loadWorkspaceChanges = () => {
@@ -627,18 +665,10 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (!api) return;
     runWorkspaceChange((agentId) => api.commitWorkspace({ agentId, message }));
   };
-  const workspaceQaApi = (): WorkspaceQaApi | null => {
-    if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, WORKSPACE_QA_CAPABILITY))
-      return null;
-    const { workspaceQaState, saveQaItem, setQaStatus, removeQaItem } = conversationRuntime(props).agent;
-    if (!workspaceQaState || !saveQaItem || !setQaStatus || !removeQaItem) return null;
-    return { workspaceQaState, saveQaItem, setQaStatus, removeQaItem };
-  };
   const workspaceQa = createWorkspaceQaController({
     api: workspaceQaApi,
     agentId: () => props.agent?.id ?? null,
-    shown: () =>
-      activeRightPanel() === "qa" || (sidePanelOpen() && sideSplits().some((group) => group.selected === "qa")),
+    shown: () => workspaceShown() && workspaceTabs().includes("qa"),
   });
   const agentRoleCalls = (): AgentRoleCalls | undefined => {
     if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, AGENT_TOOL_POLICY_CAPABILITY))
@@ -654,9 +684,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
   const workspaceDatabase = createWorkspaceDatabaseController({
     api: workspaceDatabaseApi,
     agentId: () => props.agent?.id ?? null,
-    shown: () =>
-      activeRightPanel() === "database" ||
-      (sidePanelOpen() && sideSplits().some((group) => group.selected === "database")),
+    shown: () => workspaceTabShown("database"),
   });
   const workspacePublishApi = (): WorkspacePublishApi | null => {
     if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, WORKSPACE_PUBLISH_CAPABILITY))
@@ -669,16 +697,114 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
   const workspacePublish = createWorkspacePublishController({
     api: workspacePublishApi,
     agentId: () => props.agent?.id ?? null,
-    shown: () =>
-      activeRightPanel() === "run" || (sidePanelOpen() && sideSplits().some((group) => group.selected === "run")),
+    shown: () => workspaceTabShown("qa"),
     failed: (error) => actionToast.error(error instanceof Error ? error.message : String(error)),
   });
   const workspaceRuns = createWorkspaceRunsController({
     api: workspaceRunsApi,
     agentId: () => props.agent?.id ?? null,
-    shown: () =>
-      activeRightPanel() === "run" || (sidePanelOpen() && sideSplits().some((group) => group.selected === "run")),
+    shown: () => workspaceShown() && workspaceTabs().includes("run"),
   });
+  const qaBlocked = () => {
+    const gate = workspaceQa.state()?.gate;
+    return gate !== undefined && gate.total > 0 && !gate.ready;
+  };
+  const previewServers = createMemo(() => {
+    const state = workspaceRuns.state();
+    const label = (scriptId: string) => state?.scripts.find((script) => script.id === scriptId)?.label ?? scriptId;
+    return (state?.runs ?? [])
+      .filter((run) => run.status === "running")
+      .flatMap((run) => run.ports.map((port) => ({ label: label(run.scriptId), port })));
+  });
+  const openPreviewPort = (port: number) => {
+    showWorkspaceTab("preview");
+    void openBrowserAddress(`http://localhost:${port}/`, true);
+  };
+  const [workspaceFiles, setWorkspaceFiles] = createSignal<{
+    directory: WorkspaceDirectory | undefined;
+    error: string | null;
+  }>({ directory: undefined, error: null });
+  const loadWorkspaceFiles = (path: string) => {
+    const agentId = props.agent?.id;
+    if (!agentId) return;
+    void conversationRuntime(props)
+      .agent.listWorkspaceDirectory({ agentId, path })
+      .then(
+        (directory) => {
+          if (props.agent?.id === agentId) setWorkspaceFiles({ directory, error: null });
+        },
+        (error) => {
+          if (props.agent?.id === agentId)
+            setWorkspaceFiles((current) => ({
+              ...current,
+              error: errorMessage(error, t("conversation.panels.tryAgain")),
+            }));
+        },
+      );
+  };
+  createEffect(
+    () => (workspaceShown() && workspaceTabs().includes("files") ? (props.agent?.id ?? null) : null),
+    (agentId) => {
+      if (!agentId) return;
+      setWorkspaceFiles({ directory: undefined, error: null });
+      loadWorkspaceFiles(".");
+    },
+  );
+  const workspaceRootName = () => {
+    const root = workspaceFiles().directory?.root;
+    if (!root) return props.agent?.name ?? null;
+    return root.split(/[\\/]/u).filter(Boolean).at(-1) ?? root;
+  };
+  const openLocalWorkspace = () => {
+    const agentId = props.agent?.id;
+    if (!agentId) return;
+    void conversationPort()
+      .storage.openLocation({ agentId })
+      .catch((error) =>
+        actionToast.error(t("conversation.panels.openWorkspaceFailed"), {
+          description: errorMessage(error, t("conversation.panels.tryAgain")),
+        }),
+      );
+  };
+  const elementPickApi = (): ElementPickApi | null => {
+    if (!props.agent) return null;
+    if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, BROWSER_ELEMENT_PICK_CAPABILITY))
+      return null;
+    const { startElementPick, elementPickResult, cancelElementPick } = conversationRuntime(props).browser;
+    if (!startElementPick || !elementPickResult || !cancelElementPick) return null;
+    return { startElementPick, elementPickResult, cancelElementPick };
+  };
+  const commentMessage = (comment: string, pick: BrowserElementPick) => {
+    const details = t("browser.elementComment.details", {
+      url: pick.url,
+      tag: `<${pick.tag}>`,
+      selector: pick.selector,
+      width: String(pick.viewportWidth),
+    });
+    const text = pick.text ? `\n${t("browser.elementComment.elementText", { text: pick.text })}` : "";
+    return `${t("browser.elementComment.message", { comment })}\n\n${details}${text}`;
+  };
+  const elementComment = createElementComment({
+    api: elementPickApi,
+    tabId: () => activeBrowserTab()?.id ?? null,
+    message: commentMessage,
+    send: async (message, image) => {
+      if (image && (await sendCardFile(message, image))) return;
+      addPageText(message);
+    },
+    failed: (error) => actionToast.error(error instanceof Error ? error.message : String(error)),
+  });
+  const elementCommentControl = () => {
+    if (!elementPickApi()) return undefined;
+    const current = elementComment.phase();
+    return {
+      phase: current.phase,
+      pick: current.phase === "writing" || current.phase === "sending" ? current.pick : null,
+      onStart: () => void elementComment.start(),
+      onCancel: elementComment.cancel,
+      onSend: (comment: string) => void elementComment.send(comment),
+    };
+  };
   const panelSubagent = createMemo(() => {
     const subagentId = panelSubagentId();
     if (!subagentId) return undefined;
@@ -933,108 +1059,171 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       )}
     </Show>
   );
-  const changesPane = (split: boolean) => (
-    <Show when={sidePanelPanes().includes("changes")}>
-      <WorkspaceChangesPane
-        changes={workspaceChanges()}
-        error={workspaceChangesError()}
-        selectedPath={workspaceChangesPath()}
-        diff={workspaceChangesDiff()}
-        busy={workspaceChangesBusy()}
-        resizer={paneResizer(split, "workspace-changes-panel")}
-        onSelect={selectWorkspaceChange}
-        onRefresh={loadWorkspaceChanges}
-        onUndo={undoWorkspaceChanges}
-        onCommit={commitWorkspaceChanges}
-        autoOpen={changesAutoOpenOn()}
-        onAutoOpenChange={toggleChangesAutoOpen}
-      />
-    </Show>
+  const changesBody = () => (
+    <WorkspaceChangesPane
+      changes={workspaceChanges()}
+      error={workspaceChangesError()}
+      selectedPath={workspaceChangesPath()}
+      diff={workspaceChangesDiff()}
+      busy={workspaceChangesBusy()}
+      onSelect={selectWorkspaceChange}
+      onRefresh={loadWorkspaceChanges}
+      onUndo={undoWorkspaceChanges}
+      onCommit={commitWorkspaceChanges}
+      autoOpen={changesAutoOpenOn()}
+      onAutoOpenChange={toggleChangesAutoOpen}
+    />
   );
-  const qaPane = (split: boolean) => (
-    <Show when={sidePanelPanes().includes("qa")}>
-      <WorkspaceQaPane
-        state={workspaceQa.state()}
-        error={workspaceQa.error()}
-        busy={workspaceQa.busy()}
-        canWaive={serverCanAdminister(props.server, WORKSPACE_QA_CAPABILITY)}
-        resizer={paneResizer(split, "workspace-qa-panel")}
-        onSave={workspaceQa.save}
-        onStatus={workspaceQa.status}
-        onRemove={serverCanAdminister(props.server, WORKSPACE_QA_CAPABILITY) ? workspaceQa.remove : undefined}
-        onRefresh={workspaceQa.refresh}
-        onSendToAgent={(item) => {
-          const lines = [
-            t("conversation.workspaceQa.failureMessage"),
-            "",
-            t("conversation.workspaceQa.failureDetails", { title: item.title }),
-            item.steps ? `${t("conversation.workspaceQa.steps")}: ${item.steps}` : "",
-            item.expected ? `${t("conversation.workspaceQa.expected")}: ${item.expected}` : "",
-            item.note ? `${t("conversation.workspaceQa.note")}: ${item.note}` : "",
-          ].filter((line, index) => index === 1 || line.length > 0);
-          addPageText(lines.join(`\n`));
-        }}
-      />
-    </Show>
+  const qaBody = () => (
+    <WorkspaceQaPane
+      state={workspaceQa.state()}
+      error={workspaceQa.error()}
+      busy={workspaceQa.busy()}
+      canWaive={serverCanAdminister(props.server, WORKSPACE_QA_CAPABILITY)}
+      onSave={workspaceQa.save}
+      onStatus={workspaceQa.status}
+      onRemove={serverCanAdminister(props.server, WORKSPACE_QA_CAPABILITY) ? workspaceQa.remove : undefined}
+      onRefresh={workspaceQa.refresh}
+      onSendToAgent={(item) => {
+        const lines = [
+          t("conversation.workspaceQa.failureMessage"),
+          "",
+          t("conversation.workspaceQa.failureDetails", { title: item.title }),
+          item.steps ? `${t("conversation.workspaceQa.steps")}: ${item.steps}` : "",
+          item.expected ? `${t("conversation.workspaceQa.expected")}: ${item.expected}` : "",
+          item.note ? `${t("conversation.workspaceQa.note")}: ${item.note}` : "",
+        ].filter((line, index) => index === 1 || line.length > 0);
+        addPageText(lines.join(`\n`));
+      }}
+      release={
+        workspacePublishApi() ? (
+          <WorkspacePublishSection
+            state={workspacePublish.state()}
+            busy={workspacePublish.busy()}
+            canManage={serverCanAdminister(props.server, WORKSPACE_PUBLISH_CAPABILITY)}
+            blocked={qaBlocked()}
+            onSaveTarget={workspacePublish.saveTarget}
+            onPublish={workspacePublish.publish}
+          />
+        ) : undefined
+      }
+    />
   );
-  const databasePane = (split: boolean) => (
-    <Show when={sidePanelPanes().includes("database")}>
-      <WorkspaceDatabasePane
-        state={workspaceDatabase.state()}
-        selectedId={workspaceDatabase.selectedId()}
-        tables={workspaceDatabase.tables()}
-        result={workspaceDatabase.result()}
-        error={workspaceDatabase.error()}
-        busy={workspaceDatabase.busy()}
-        sql={workspaceDatabase.sql()}
-        confirmWrite={workspaceDatabase.confirmWrite()}
-        canManage={serverCanAdminister(props.server, WORKSPACE_DATABASE_CAPABILITY)}
-        resizer={paneResizer(split, "workspace-database-panel")}
-        onSelect={workspaceDatabase.select}
-        onSqlChange={workspaceDatabase.setSql}
-        onRun={workspaceDatabase.run}
-        onConfirmWrite={workspaceDatabase.confirm}
-        onCancelWrite={workspaceDatabase.cancelWrite}
-        onOpenTable={workspaceDatabase.openTable}
-        onSave={workspaceDatabase.save}
-        onRemove={workspaceDatabase.remove}
-      />
-    </Show>
+  const databaseBody = () => (
+    <WorkspaceDatabasePane
+      state={workspaceDatabase.state()}
+      selectedId={workspaceDatabase.selectedId()}
+      tables={workspaceDatabase.tables()}
+      result={workspaceDatabase.result()}
+      error={workspaceDatabase.error()}
+      busy={workspaceDatabase.busy()}
+      sql={workspaceDatabase.sql()}
+      confirmWrite={workspaceDatabase.confirmWrite()}
+      canManage={serverCanAdminister(props.server, WORKSPACE_DATABASE_CAPABILITY)}
+      onSelect={workspaceDatabase.select}
+      onSqlChange={workspaceDatabase.setSql}
+      onRun={workspaceDatabase.run}
+      onConfirmWrite={workspaceDatabase.confirm}
+      onCancelWrite={workspaceDatabase.cancelWrite}
+      onOpenTable={workspaceDatabase.openTable}
+      onSave={workspaceDatabase.save}
+      onRemove={workspaceDatabase.remove}
+    />
   );
-  const runPane = (split: boolean) => (
-    <Show when={sidePanelPanes().includes("run")}>
-      <WorkspaceRunsPane
-        state={workspaceRuns.state()}
-        error={workspaceRuns.error()}
-        selectedRunId={workspaceRuns.selectedRunId()}
-        log={workspaceRuns.log()}
-        busy={workspaceRuns.busy()}
-        canRun={serverCanAdminister(props.server, WORKSPACE_RUNS_CAPABILITY)}
-        resizer={paneResizer(split, "workspace-runs-panel")}
-        onRefresh={workspaceRuns.refresh}
-        onStart={workspaceRuns.start}
-        onStop={workspaceRuns.stop}
-        onSelect={workspaceRuns.select}
-        publish={
-          workspacePublishApi() ? (
-            <WorkspacePublishSection
-              state={workspacePublish.state()}
-              busy={workspacePublish.busy()}
-              canManage={serverCanAdminister(props.server, WORKSPACE_PUBLISH_CAPABILITY)}
-              onSaveTarget={workspacePublish.saveTarget}
-              onPublish={workspacePublish.publish}
-            />
-          ) : undefined
-        }
-        onPreview={
-          sidePanelPanes().includes("browser")
-            ? (port) => {
-                openSidePanelPane("browser");
-                void openBrowserAddress(`http://localhost:${port}/`, true);
-              }
-            : undefined
-        }
-      />
+  const runBody = () => (
+    <WorkspaceRunsPane
+      state={workspaceRuns.state()}
+      error={workspaceRuns.error()}
+      selectedRunId={workspaceRuns.selectedRunId()}
+      log={workspaceRuns.log()}
+      busy={workspaceRuns.busy()}
+      canRun={serverCanAdminister(props.server, WORKSPACE_RUNS_CAPABILITY)}
+      onRefresh={workspaceRuns.refresh}
+      onStart={workspaceRuns.start}
+      onStop={workspaceRuns.stop}
+      onSelect={workspaceRuns.select}
+      onPreview={workspaceTabs().includes("preview") ? openPreviewPort : undefined}
+    />
+  );
+  const filesBody = () => (
+    <WorkspaceFilesTab
+      directory={workspaceFiles().directory}
+      error={workspaceFiles().error}
+      onOpen={(entry) => {
+        const agentId = props.agent?.id;
+        if (!agentId) return;
+        if (entry.kind === "directory") loadWorkspaceFiles(entry.path);
+        else openWorkspaceFile(entry.path, undefined, agentId, "tab");
+      }}
+      onUp={loadWorkspaceFiles}
+      onRefresh={() => loadWorkspaceFiles(untrack(workspaceFiles).directory?.path ?? ".")}
+    />
+  );
+  const previewBody = () => (
+    <WorkspacePreviewTab
+      servers={previewServers()}
+      hasPage={browserTabs().length > 0}
+      comment={elementCommentControl()}
+      comments={elementComment.sent()}
+      onOpenServer={openPreviewPort}
+      onShowHere={paneShown("browser") ? () => closeSidePanelPane("browser") : undefined}
+      browser={(width) => (
+        <Show
+          when={browserTabs().length > 0}
+          fallback={
+            <div class="workspace-preview-empty">
+              <p>{t("conversation.workspacePreview.empty")}</p>
+            </div>
+          }
+        >
+          <BrowserFullViewAdapter
+            pane={{
+              open: browserSidebarOpen() && !browserExpandedOpen(),
+              coveringMenus: pageCovers().map((entry) => entry.menu),
+            }}
+            previewWidth={width}
+          />
+        </Show>
+      )}
+    />
+  );
+  const workspaceTabInfo = createMemo((): WorkspacePanelTabInfo[] =>
+    workspaceTabs().map((id) => {
+      if (id === "changes") return { id, count: workspaceChanges()?.files.length ?? 0 };
+      if (id === "run")
+        return { id, live: workspaceRuns.state()?.runs.some((run) => run.status === "running") ?? false };
+      if (id === "qa") {
+        const gate = workspaceQa.state()?.gate;
+        return { id, count: gate ? gate.failed + gate.untested : 0, tone: gate?.failed ? "danger" : "neutral" };
+      }
+      return { id };
+    }),
+  );
+  const workspaceBody = () => {
+    const tab = workspaceTab();
+    const shown = workspaceTabs().includes(tab) ? tab : workspaceTabs()[0];
+    if (shown === "files") return filesBody();
+    if (shown === "changes") return changesBody();
+    if (shown === "run") return runBody();
+    if (shown === "preview") return previewBody();
+    if (shown === "qa") return qaBody();
+    if (shown === "database") return databaseBody();
+    return null;
+  };
+  const workspacePane = (split: boolean) => (
+    <Show when={workspaceTabs().length > 0}>
+      <WorkspacePanel
+        tabs={workspaceTabInfo()}
+        tab={workspaceTab()}
+        folderName={workspaceRootName()}
+        path={workspaceFiles().directory?.root ?? null}
+        changeCount={workspaceChanges()?.files.length ?? 0}
+        resizer={paneResizer(split, "workspace-panel")}
+        onTab={setWorkspaceTab}
+        onOpenFolder={props.server?.kind === "local" && props.agent ? () => openLocalWorkspace() : undefined}
+      >
+        {workspaceBody()}
+      </WorkspacePanel>
     </Show>
   );
   const threadsPane = (split: boolean) => (
@@ -1249,10 +1438,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (pane === "files") return filesPane(true);
     if (pane === "question") return questionPane(true);
     if (pane === "threads") return threadsPane(true);
-    if (pane === "changes") return changesPane(true);
-    if (pane === "run") return runPane(true);
-    if (pane === "database") return databasePane(true);
-    if (pane === "qa") return qaPane(true);
+    if (pane === "workspace") return workspacePane(true);
     if (pane === "subagent") return subagentPane(true);
     if (pane === "settings") return settingsPane(true);
     return <Show when={browserSidebarOpen()}>{browserPane(true)}</Show>;
@@ -1398,13 +1584,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
 
       <Show when={activeRightPanel() === "threads"}>{threadsPane(false)}</Show>
 
-      <Show when={activeRightPanel() === "changes"}>{changesPane(false)}</Show>
-
-      <Show when={activeRightPanel() === "run"}>{runPane(false)}</Show>
-
-      <Show when={activeRightPanel() === "database"}>{databasePane(false)}</Show>
-
-      <Show when={activeRightPanel() === "qa"}>{qaPane(false)}</Show>
+      <Show when={activeRightPanel() === "workspace"}>{workspacePane(false)}</Show>
 
       <Show when={activeRightPanel() === "subagent"}>{subagentPane(false)}</Show>
 

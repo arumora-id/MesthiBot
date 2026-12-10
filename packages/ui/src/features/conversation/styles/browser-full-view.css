@@ -148,15 +148,6 @@ body[data-browser-full-view] .app-frame {
   border-inline: 1px solid var(--mesthibot-border);
 }
 
-.browser-preview-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--mesthibot-space-2);
-  padding: 2px var(--mesthibot-space-2) 4px;
-}
-
 .browser-width-picker {
   display: flex;
   flex-wrap: wrap;
@@ -211,7 +202,7 @@ body[data-browser-full-view] .app-frame {
 .browser-element-comment-element {
   overflow: hidden;
   color: var(--mesthibot-text-secondary);
-  font-size: var(--mesthibot-text-xs);
+  font-size: var(--mesthibot-text-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

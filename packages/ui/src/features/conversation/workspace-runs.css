@@ -1,7 +1,7 @@
 .workspace-runs-heading {
   margin: var(--mesthibot-space-2) 0 0;
   color: var(--mesthibot-text-secondary);
-  font-size: var(--mesthibot-text-xs);
+  font-size: var(--mesthibot-text-sm);
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -47,7 +47,7 @@
   overflow: hidden;
   color: var(--mesthibot-text-secondary);
   font-family: var(--mesthibot-font-mono, ui-monospace, monospace);
-  font-size: var(--mesthibot-text-xs);
+  font-size: var(--mesthibot-text-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -60,7 +60,7 @@
 .workspace-runs-status {
   flex: none;
   min-width: 5em;
-  font-size: var(--mesthibot-text-xs);
+  font-size: var(--mesthibot-text-sm);
   color: var(--mesthibot-text-secondary);
 }
 
@@ -76,7 +76,7 @@
   flex: none;
   margin-inline-start: auto;
   color: var(--mesthibot-text-secondary);
-  font-size: var(--mesthibot-text-xs);
+  font-size: var(--mesthibot-text-sm);
 }
 
 .workspace-runs-log {

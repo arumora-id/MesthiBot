@@ -1,5 +1,4 @@
-import type { WorkspacePublishState, WorkspaceRunsState } from "@mesthibot/contracts/ipc";
-import { WorkspacePublishSection } from "@mesthibot/ui/features/conversation/WorkspacePublishSection";
+import type { WorkspaceRunsState } from "@mesthibot/contracts/ipc";
 import { WorkspaceRunsPane } from "@mesthibot/ui/features/conversation/WorkspaceRunsPane";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
@@ -86,51 +85,3 @@ type Story = StoryObj<typeof meta>;
 export const Running: Story = {};
 export const NoScripts: Story = { args: { state: { scripts: [], runs: [] }, selectedRunId: null, log: null } };
 export const ReadOnlyMember: Story = { args: { canRun: false } };
-
-const publishState: WorkspacePublishState = {
-  target: {
-    kind: "cloudflare-pages",
-    accountId: "0123456789abcdef0123456789abcdef",
-    project: "demo-site",
-    branch: "main",
-    directory: "dist",
-    keyId: "vault-cloudflare",
-  },
-  history: [
-    {
-      id: "publish-2",
-      status: "succeeded",
-      startedAt: "2026-12-08T03:20:00.000Z",
-      endedAt: "2026-12-08T03:20:40.000Z",
-      url: "https://abc123.demo-site.pages.dev",
-      error: null,
-      files: 42,
-      project: "demo-site",
-    },
-    {
-      id: "publish-1",
-      status: "failed",
-      startedAt: "2026-12-08T02:50:00.000Z",
-      endedAt: "2026-12-08T02:50:05.000Z",
-      url: null,
-      error: "Cloudflare: Project not found",
-      files: null,
-      project: "demo-site",
-    },
-  ],
-  keys: [{ id: "vault-cloudflare", name: "Cloudflare Pages token" }],
-};
-
-export const WithPublish: Story = {
-  args: {
-    publish: (
-      <WorkspacePublishSection
-        state={publishState}
-        busy={false}
-        canManage
-        onSaveTarget={() => undefined}
-        onPublish={() => undefined}
-      />
-    ),
-  },
-};

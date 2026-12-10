@@ -4,7 +4,7 @@
   gap: var(--mesthibot-space-2);
   margin: 0;
   color: var(--mesthibot-text-secondary);
-  font-size: var(--mesthibot-text-xs);
+  font-size: var(--mesthibot-text-sm);
 }
 
 .workspace-database-production {
@@ -25,7 +25,7 @@
 
 .workspace-database-sql {
   font-family: var(--mesthibot-font-mono, ui-monospace, monospace);
-  font-size: var(--mesthibot-text-xs);
+  font-size: var(--mesthibot-text-sm);
 }
 
 .workspace-database-grid {
@@ -38,7 +38,7 @@
 .workspace-database-grid table {
   border-collapse: collapse;
   font-family: var(--mesthibot-font-mono, ui-monospace, monospace);
-  font-size: var(--mesthibot-text-xs);
+  font-size: var(--mesthibot-text-sm);
 }
 
 .workspace-database-grid th,

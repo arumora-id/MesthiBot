@@ -97,30 +97,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Tabs: Story = {};
 
-export const ElementComment: Story = {
-  args: {
-    elementComment: {
-      phase: "writing",
-      pick: {
-        url: "http://localhost:5173/pricing",
-        selector: "main > section.hero:nth-of-type(1) > h1:nth-of-type(1)",
-        tag: "h1",
-        text: "Simple pricing for every team",
-        viewportWidth: 768,
-        viewportHeight: 900,
-        image: null,
-      },
-      onStart: fn(),
-      onCancel: fn(),
-      onSend: fn(),
-    },
-  },
-};
-
-export const ElementCommentPicking: Story = {
-  args: { elementComment: { phase: "picking", pick: null, onStart: fn(), onCancel: fn(), onSend: fn() } },
-};
-
 export const SignInOnThisComputer: Story = {
   args: {
     activeTab: { ...tab, title: "Log in to X / X", url: "https://x.com/i/flow/login" },

@@ -30,7 +30,7 @@
 .workspace-qa-label {
   margin: 0;
   color: var(--mesthibot-text-secondary);
-  font-size: var(--mesthibot-text-xs);
+  font-size: var(--mesthibot-text-sm);
   font-weight: 600;
 }
 

@@ -1,25 +1,14 @@
-import {
-  Alert,
-  AlertContent,
-  AlertDescription,
-  AlertTitle,
-  ArrowLeft,
-  Button,
-  MessageSquarePlus,
-  Tabs,
-} from "@mesthibot/ui";
+import { Alert, AlertContent, AlertDescription, AlertTitle, ArrowLeft, Button, Tabs } from "@mesthibot/ui";
 import { CloseIcon, PlusIcon } from "@mesthibot/ui/features/conversation/ConversationIcons";
 import { useText } from "@mesthibot/ui/text";
 import { clamp, holdFlag } from "@mesthibot/ui/utils";
 import { createEffect, createMemo, createSignal, flush, onCleanup, onSettled, Show } from "solid-js";
 import { BrowserAddressRow } from "./BrowserAddressRow";
-import { BrowserElementComment } from "./BrowserElementComment";
 import { BrowserHttpSignInPopover } from "./BrowserHttpSignInPopover";
 import BrowserLiveView, { browserPageSite } from "./BrowserLiveView";
 import { BrowserTabStrip } from "./BrowserTabStrip";
 import { BrowserTabSwitcher } from "./BrowserTabSwitcher";
 import { BrowserTeachBar } from "./BrowserTeachBar";
-import { type BrowserPreviewWidth, BrowserWidthPicker } from "./BrowserWidthPicker";
 import type { BrowserFullViewProps } from "./browser-full-view-types";
 import { BrowserPageCover, menuCoversPage } from "./browser-page-cover";
 import { type BrowserViewCommand, browserAriaShortcut, browserViewCommand } from "./browser-view-shortcuts";
@@ -99,25 +88,7 @@ export default function BrowserFullView(props: BrowserFullViewProps) {
   });
 
   const [overlapped, setOverlapped] = createSignal(false);
-  const [previewWidth, setPreviewWidth] = createSignal<BrowserPreviewWidth>(null);
-  const [availableWidth, setAvailableWidth] = createSignal(0);
-  let cardElement: HTMLDivElement | undefined;
-  onSettled(() => {
-    if (!cardElement) return;
-    const observer = new ResizeObserver(() => setAvailableWidth(cardElement?.clientWidth ?? 0));
-    observer.observe(cardElement);
-    setAvailableWidth(cardElement.clientWidth);
-    return () => observer.disconnect();
-  });
-  createEffect(
-    () => {
-      const width = previewWidth();
-      return width !== null && width > availableWidth() && availableWidth() > 0;
-    },
-    (tooWide) => {
-      if (tooWide) setPreviewWidth(null);
-    },
-  );
+  const previewWidth = () => props.previewWidth ?? null;
   createEffect(
     () => props.coveringMenus ?? [],
     (menus) => {
@@ -284,7 +255,7 @@ export default function BrowserFullView(props: BrowserFullViewProps) {
           {hideBrowserButton()}
         </div>
       </Show>
-      <div class="browser-full-card" ref={(element) => (cardElement = element)}>
+      <div class="browser-full-card">
         <Tabs.Content
           forceMount
           value={props.activeTab?.id ?? "__empty"}
@@ -355,35 +326,6 @@ export default function BrowserFullView(props: BrowserFullViewProps) {
                 onStart={() => teach().onStart()}
                 onSave={() => teach().onSave()}
                 onClose={() => teach().onClose()}
-              />
-            )}
-          </Show>
-          <Show when={props.tabs.length > 0 && !props.teach}>
-            <div class="browser-preview-tools">
-              <BrowserWidthPicker value={previewWidth()} available={availableWidth()} onChange={setPreviewWidth} />
-              <Show when={props.elementComment}>
-                {(comment) => (
-                  <Button
-                    variant="ghost"
-                    size="xs"
-                    disabled={comment().phase !== "idle"}
-                    title={t("browser.elementComment.start")}
-                    onClick={() => comment().onStart()}
-                  >
-                    <MessageSquarePlus aria-hidden="true" />
-                    {t("browser.elementComment.button")}
-                  </Button>
-                )}
-              </Show>
-            </div>
-          </Show>
-          <Show when={props.elementComment}>
-            {(comment) => (
-              <BrowserElementComment
-                phase={comment().phase}
-                pick={comment().pick}
-                onCancel={() => comment().onCancel()}
-                onSend={(text) => comment().onSend(text)}
               />
             )}
           </Show>

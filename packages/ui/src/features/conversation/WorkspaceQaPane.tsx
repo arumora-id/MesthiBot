@@ -13,12 +13,12 @@ export interface WorkspaceQaPaneProps {
   error: string | null;
   busy: boolean;
   canWaive: boolean;
-  resizer?: JSX.Element;
   onSave: (item: QaItemDraft) => void;
   onStatus: (itemId: string, status: QaStatus, note: string) => void;
   onRemove?: ((itemId: string) => void) | undefined;
   onSendToAgent: (item: QaItem) => void;
   onRefresh: () => void;
+  release?: JSX.Element;
 }
 
 const STATUS_LABELS = {
@@ -138,126 +138,120 @@ export function WorkspaceQaPane(props: WorkspaceQaPaneProps) {
     setDraft((current) => (current ? { ...current, ...change } : current));
 
   return (
-    <aside
-      id="workspace-qa-panel"
-      class="browser-panel workspace-changes-pane"
-      aria-label={t("conversation.sidePanel.pane.qa")}
-    >
-      {props.resizer}
-      <div class="workspace-changes-scroll">
-        <div class="workspace-changes-toolbar">
-          <p class="workspace-changes-title">{t("conversation.workspaceQa.title")}</p>
-          <div class="workspace-changes-actions">
-            <Button variant="ghost" size="sm" disabled={props.busy} onClick={() => props.onRefresh()}>
-              {t("conversation.workspaceRuns.refresh")}
+    <div class="workspace-changes-scroll">
+      <div class="workspace-changes-toolbar">
+        <p class="workspace-changes-title">{t("conversation.workspaceQa.title")}</p>
+        <div class="workspace-changes-actions">
+          <Button variant="ghost" size="sm" disabled={props.busy} onClick={() => props.onRefresh()}>
+            {t("conversation.workspaceRuns.refresh")}
+          </Button>
+          <Show when={!draft()}>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setDraft({ id: crypto.randomUUID(), title: "", steps: "", expected: "" })}
+            >
+              {t("conversation.workspaceQa.add")}
             </Button>
-            <Show when={!draft()}>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => setDraft({ id: crypto.randomUUID(), title: "", steps: "", expected: "" })}
-              >
-                {t("conversation.workspaceQa.add")}
-              </Button>
+          </Show>
+        </div>
+      </div>
+      <Show when={props.error}>{(error) => <p class="workspace-changes-error">{error()}</p>}</Show>
+      <Show when={gate()}>
+        {(current) => (
+          <div class="workspace-qa-gate" data-ready={current().ready ? "" : undefined}>
+            <p class="workspace-qa-gate-title">
+              {current().total === 0
+                ? t("conversation.workspaceQa.gateEmpty")
+                : current().ready
+                  ? t("conversation.workspaceQa.gateReady")
+                  : t("conversation.workspaceQa.gateBlocked")}
+            </p>
+            <Show when={current().total > 0}>
+              <p class="workspace-changes-empty">
+                {t("conversation.workspaceQa.counts", {
+                  passed: String(current().passed),
+                  failed: String(current().failed),
+                  untested: String(current().untested),
+                  waived: String(current().waived),
+                })}
+              </p>
             </Show>
           </div>
-        </div>
-        <Show when={props.error}>{(error) => <p class="workspace-changes-error">{error()}</p>}</Show>
-        <Show when={gate()}>
-          {(current) => (
-            <div class="workspace-qa-gate" data-ready={current().ready ? "" : undefined}>
-              <p class="workspace-qa-gate-title">
-                {current().total === 0
-                  ? t("conversation.workspaceQa.gateEmpty")
-                  : current().ready
-                    ? t("conversation.workspaceQa.gateReady")
-                    : t("conversation.workspaceQa.gateBlocked")}
-              </p>
-              <Show when={current().total > 0}>
-                <p class="workspace-changes-empty">
-                  {t("conversation.workspaceQa.counts", {
-                    passed: String(current().passed),
-                    failed: String(current().failed),
-                    untested: String(current().untested),
-                    waived: String(current().waived),
-                  })}
-                </p>
-              </Show>
+        )}
+      </Show>
+      <Show when={draft()}>
+        {(current) => (
+          <div class="workspace-publish-form">
+            <Field label={t("conversation.workspaceQa.itemTitle")}>
+              <Input
+                value={current().title}
+                maxlength={200}
+                onInput={(event) => patch({ title: event.currentTarget.value })}
+              />
+            </Field>
+            <Field label={t("conversation.workspaceQa.steps")}>
+              <Textarea
+                value={current().steps}
+                rows={4}
+                maxlength={4_000}
+                onInput={(event) => patch({ steps: event.currentTarget.value })}
+              />
+            </Field>
+            <Field label={t("conversation.workspaceQa.expected")}>
+              <Textarea
+                value={current().expected}
+                rows={2}
+                maxlength={4_000}
+                onInput={(event) => patch({ expected: event.currentTarget.value })}
+              />
+            </Field>
+            <div class="workspace-changes-actions">
+              <Button
+                size="sm"
+                disabled={props.busy || current().title.trim().length === 0}
+                onClick={() => {
+                  props.onSave({ ...current(), title: current().title.trim() });
+                  setDraft(null);
+                }}
+              >
+                {t("conversation.workspaceQa.save")}
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => setDraft(null)}>
+                {t("conversation.workspaceChanges.cancel")}
+              </Button>
             </div>
-          )}
-        </Show>
-        <Show when={draft()}>
-          {(current) => (
-            <div class="workspace-publish-form">
-              <Field label={t("conversation.workspaceQa.itemTitle")}>
-                <Input
-                  value={current().title}
-                  maxlength={200}
-                  onInput={(event) => patch({ title: event.currentTarget.value })}
-                />
-              </Field>
-              <Field label={t("conversation.workspaceQa.steps")}>
-                <Textarea
-                  value={current().steps}
-                  rows={4}
-                  maxlength={4_000}
-                  onInput={(event) => patch({ steps: event.currentTarget.value })}
-                />
-              </Field>
-              <Field label={t("conversation.workspaceQa.expected")}>
-                <Textarea
-                  value={current().expected}
-                  rows={2}
-                  maxlength={4_000}
-                  onInput={(event) => patch({ expected: event.currentTarget.value })}
-                />
-              </Field>
-              <div class="workspace-changes-actions">
-                <Button
-                  size="sm"
-                  disabled={props.busy || current().title.trim().length === 0}
-                  onClick={() => {
-                    props.onSave({ ...current(), title: current().title.trim() });
-                    setDraft(null);
-                  }}
-                >
-                  {t("conversation.workspaceQa.save")}
-                </Button>
-                <Button variant="ghost" size="sm" onClick={() => setDraft(null)}>
-                  {t("conversation.workspaceChanges.cancel")}
-                </Button>
-              </div>
-            </div>
-          )}
-        </Show>
+          </div>
+        )}
+      </Show>
+      <Show
+        when={props.state !== undefined}
+        fallback={<p class="workspace-changes-empty">{t("conversation.workspaceQa.loading")}</p>}
+      >
         <Show
-          when={props.state !== undefined}
-          fallback={<p class="workspace-changes-empty">{t("conversation.workspaceQa.loading")}</p>}
+          when={(props.state?.items.length ?? 0) > 0}
+          fallback={<p class="workspace-changes-empty">{t("conversation.workspaceQa.none")}</p>}
         >
-          <Show
-            when={(props.state?.items.length ?? 0) > 0}
-            fallback={<p class="workspace-changes-empty">{t("conversation.workspaceQa.none")}</p>}
-          >
-            <ul class="workspace-changes-list" aria-label={t("conversation.workspaceQa.items")}>
-              <For each={props.state?.items ?? []}>
-                {(item) => (
-                  <QaRow
-                    item={item}
-                    busy={props.busy}
-                    canWaive={props.canWaive}
-                    onEdit={() =>
-                      setDraft({ id: item.id, title: item.title, steps: item.steps, expected: item.expected })
-                    }
-                    onStatus={props.onStatus}
-                    onRemove={props.onRemove}
-                    onSendToAgent={props.onSendToAgent}
-                  />
-                )}
-              </For>
-            </ul>
-          </Show>
+          <ul class="workspace-changes-list" aria-label={t("conversation.workspaceQa.items")}>
+            <For each={props.state?.items ?? []}>
+              {(item) => (
+                <QaRow
+                  item={item}
+                  busy={props.busy}
+                  canWaive={props.canWaive}
+                  onEdit={() =>
+                    setDraft({ id: item.id, title: item.title, steps: item.steps, expected: item.expected })
+                  }
+                  onStatus={props.onStatus}
+                  onRemove={props.onRemove}
+                  onSendToAgent={props.onSendToAgent}
+                />
+              )}
+            </For>
+          </ul>
         </Show>
-      </div>
-    </aside>
+      </Show>
+      {props.release}
+    </div>
   );
 }
