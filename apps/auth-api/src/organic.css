@@ -100,10 +100,6 @@ html:not(:has(.web-app)) body {
   background: var(--mesthibot-bg-canvas);
 }
 
-.landing-header {
-  backdrop-filter: blur(10px);
-}
-
 .landing-hero {
   width: 100%;
   max-width: none;
@@ -534,4 +530,59 @@ html:not(:has(.web-app)) body {
 
 .post-cta-comb {
   filter: saturate(0.75);
+}
+
+@media (min-width: 960px) and (max-width: 1100px) {
+  .landing-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    padding-inline: 16px;
+  }
+
+  .site-nav {
+    display: block;
+    justify-self: center;
+  }
+
+  .site-menu-button,
+  .site-sheet {
+    display: none;
+  }
+
+  .site-nav-trigger {
+    padding-block: 0;
+    padding-inline: 8px 5px;
+  }
+
+  .site-nav-link {
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 959px) {
+  .site-menu-button {
+    background: var(--mesthibot-bg-surface);
+    box-shadow: 0 0 0 1px var(--mesthibot-border-strong);
+  }
+
+  .site-sheet {
+    background: color-mix(in srgb, var(--mesthibot-bg-canvas) 95%, transparent);
+  }
+
+  .site-sheet .site-panel {
+    background: var(--mesthibot-bg-surface);
+  }
+}
+
+.site-panel-feature {
+  --mesthibot-text-primary: #ffffff;
+  --mesthibot-text-secondary: rgba(255, 255, 255, 0.82);
+  --mesthibot-text-muted: rgba(255, 255, 255, 0.72);
+  color: #ffffff;
+}
+
+.site-panel-feature-badge {
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
 }
