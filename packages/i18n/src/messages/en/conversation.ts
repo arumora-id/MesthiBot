@@ -86,6 +86,8 @@ export const messages = defineMessages("conversation", {
   "conversation.workspace.folderFallback": "Workspace",
   "conversation.workspace.changeCount": "Changes: {count}",
   "conversation.workspace.openFolder": "Open folder",
+  "conversation.workspace.openEditor": "Open in VS Code",
+  "conversation.workspace.openEditorFailed": "VS Code did not open. Check that VS Code is installed on this computer.",
   "conversation.workspace.running": "A script is running",
   "conversation.workspace.up": "Up",
   "conversation.workspace.loadingFiles": "Loading files",

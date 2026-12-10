@@ -67,6 +67,7 @@ export interface StorageIpcDependencies extends Omit<OpenAttachmentDependencies,
   remoteServers: StorageRemoteServers;
   agents: () => StorageAgent[];
   openPath: (path: string) => Promise<string>;
+  openEditor: (path: string) => Promise<void>;
 }
 
 function decodeStorageChange(value: unknown): undefined {
@@ -86,6 +87,7 @@ export function storageIpcHandlers({
   translate,
   agents,
   openPath,
+  openEditor,
 }: StorageIpcDependencies): Pick<IpcGroupHandlers, "storage"> {
   async function remoteChange(serverId: string, path: string, body: unknown): Promise<void> {
     if (!remoteServers.supportsCapability(serverId, STORAGE_CAPABILITY))
@@ -198,6 +200,11 @@ export function storageIpcHandlers({
         if (!agent) throw new Error(sourceText("error.storage.agentMissing"));
         const error = await openPath(agent.workspacePath);
         if (error) throw new Error(error);
+      }),
+      openInEditor: payloadHandler(parseOpenStorageLocationInput, async ({ agentId }) => {
+        const agent = agents().find((candidate) => candidate.id === agentId);
+        if (!agent) throw new Error(sourceText("error.storage.agentMissing"));
+        await openEditor(agent.workspacePath);
       }),
       getRemovableRuntimes: handler(() => runCauseEffect(providerRuntimes.removableRuntimes())),
       removeRemovableRuntimes: handler(() => runCauseEffect(providerRuntimes.removeRemovableRuntimes())),

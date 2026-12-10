@@ -65,6 +65,7 @@ import {
   shouldAutoStartHost,
 } from "./development-profile";
 import { tintDevelopmentIcon } from "./development-worktree-icon";
+import { vscodeFileUrl } from "./editor-url";
 import { stopStuckExitAfterLimit } from "./exit-watchdog";
 import { filePreviewPages } from "./file-preview-pages";
 import { hostAllowsTenantLaunch } from "./host-update-coordinator";
@@ -1162,6 +1163,7 @@ function registerIpcHandlers({
       translate: language.translate,
       agents: () => service.listAgents(),
       openPath: (path) => shell.openPath(path),
+      openEditor: (path) => shell.openExternal(vscodeFileUrl(path)),
     }),
     ...agentIpcHandlers({
       service,

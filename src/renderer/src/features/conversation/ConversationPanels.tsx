@@ -822,6 +822,17 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
         }),
       );
   };
+  const openLocalEditor = () => {
+    const agentId = props.agent?.id;
+    if (!agentId) return;
+    void conversationPort()
+      .storage.openInEditor({ agentId })
+      .catch((error) =>
+        actionToast.error(t("conversation.workspace.openEditorFailed"), {
+          description: errorMessage(error, t("conversation.panels.tryAgain")),
+        }),
+      );
+  };
   const elementPickApi = (): ElementPickApi | null => {
     if (!props.agent) return null;
     if (props.server?.kind === "remote" && !serverSupportsCapability(props.server, BROWSER_ELEMENT_PICK_CAPABILITY))
@@ -1291,6 +1302,9 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
         resizer={paneResizer(split, "workspace-panel")}
         onTab={setWorkspaceTab}
         onOpenFolder={props.server?.kind === "local" && props.agent ? () => openLocalWorkspace() : undefined}
+        onOpenEditor={
+          props.server?.kind === "local" && props.agent && !props.runtime ? () => openLocalEditor() : undefined
+        }
       >
         {workspaceBody()}
       </WorkspacePanel>

@@ -1811,6 +1811,7 @@ const mesthibotApi: MesthiBotDesktopApi = {
     clear: decodeVoid,
     openFile: decodeVoid,
     openLocation: decodeVoid,
+    openInEditor: decodeVoid,
     getLibraryFolders: decodeOptionalLibraryFoldersSnapshot,
     changeLibraryFolders: decodeLibraryFoldersSnapshot,
     getRemovableRuntimes: decodeRemovableRuntimes,

@@ -75,6 +75,7 @@ export function createMockStorage(onFoldersChanged: () => void = () => undefined
     },
     openFile: async () => undefined,
     openLocation: async () => undefined,
+    openInEditor: async () => undefined,
     getLibraryFolders: async () => structuredClone(libraryFolders),
     changeLibraryFolders: async (action) => {
       libraryFolders = applyLibraryFolderAction(libraryFolders, action, {

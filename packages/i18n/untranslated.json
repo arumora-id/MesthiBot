@@ -1305,6 +1305,38 @@
     "tr",
     "zh"
   ],
+  "conversation.workspace.openEditor": [
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "he",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt",
+    "ru",
+    "tr",
+    "zh"
+  ],
+  "conversation.workspace.openEditorFailed": [
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "he",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pl",
+    "pt",
+    "ru",
+    "tr",
+    "zh"
+  ],
   "conversation.workspaceDatabase.modes": [
     "ar",
     "de",

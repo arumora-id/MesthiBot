@@ -49,7 +49,7 @@ export interface ConversationPort {
     | "sendDirectMessage"
     | "setDirectTyping"
   >;
-  storage: Pick<MesthiBotDesktopApi["storage"], "openLocation">;
+  storage: Pick<MesthiBotDesktopApi["storage"], "openLocation" | "openInEditor">;
   hostAdmin: Pick<MesthiBotDesktopApi["hostAdmin"], "getAgentAccess">;
   browserDock: Pick<MesthiBotDesktopApi["browserDock"], "publishPresentation" | "onAction" | "onShown">;
 }

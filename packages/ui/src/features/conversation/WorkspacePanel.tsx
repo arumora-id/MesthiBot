@@ -1,5 +1,5 @@
 import type { AppTextKey } from "@mesthibot/i18n";
-import { Badge, Button, FolderCode, FolderOpen, Tabs } from "@mesthibot/ui";
+import { Badge, Button, Code, FolderCode, FolderOpen, Tabs } from "@mesthibot/ui";
 import { useText } from "@mesthibot/ui/text";
 import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
@@ -33,6 +33,7 @@ export interface WorkspacePanelProps {
   resizer?: JSX.Element;
   onTab: (tab: WorkspaceTab) => void;
   onOpenFolder?: (() => void) | undefined;
+  onOpenEditor?: (() => void) | undefined;
   children: JSX.Element;
 }
 
@@ -72,6 +73,14 @@ export function WorkspacePanel(props: WorkspacePanelProps) {
             <Button variant="secondary" size="xs" onClick={() => open()()}>
               <FolderOpen aria-hidden="true" />
               {t("conversation.workspace.openFolder")}
+            </Button>
+          )}
+        </Show>
+        <Show when={props.onOpenEditor}>
+          {(open) => (
+            <Button variant="secondary" size="xs" onClick={() => open()()}>
+              <Code aria-hidden="true" />
+              {t("conversation.workspace.openEditor")}
             </Button>
           )}
         </Show>
