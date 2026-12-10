@@ -218,6 +218,7 @@
     "./team-protocol/events-v1": "./src/team-protocol/events-v1.ts",
     "./team-protocol/workspace-directory-v1": "./src/team-protocol/workspace-directory-v1.ts",
     "./team-protocol/workspace-changes-v1": "./src/team-protocol/workspace-changes-v1.ts",
+    "./team-protocol/workspace-changes-history-v1": "./src/team-protocol/workspace-changes-history-v1.ts",
     "./team-protocol/workspace-runs-v1": "./src/team-protocol/workspace-runs-v1.ts",
     "./team-protocol/workspace-publish-v1": "./src/team-protocol/workspace-publish-v1.ts",
     "./team-protocol/workspace-database-v1": "./src/team-protocol/workspace-database-v1.ts",

@@ -2,7 +2,12 @@ import { execFile } from "node:child_process";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import type { WorkspaceChangedFile, WorkspaceChangeStatus, WorkspaceTurnChanges } from "@mesthibot/contracts/ipc";
+import type {
+  WorkspaceChangedFile,
+  WorkspaceChangeStatus,
+  WorkspaceTurnChanges,
+  WorkspaceTurnSummary,
+} from "@mesthibot/contracts/ipc";
 import { isDynamicRecord, isString } from "@mesthibot/contracts/runtime-values";
 import { Effect, Schema } from "effect";
 import { causeHelpers } from "./effect-boundary";
@@ -28,6 +33,7 @@ const GIT_TIMEOUT_MS = 30_000;
 const MAX_LISTED_FILES = 500;
 const MAX_DIFF_BYTES = 256 * 1024;
 const MAX_BUFFER = 8 * 1024 * 1024;
+const MAX_TURNS = 20;
 
 export interface WorkspaceChangesOptions {
   stateRoot: string;
@@ -55,7 +61,100 @@ export class WorkspaceChanges {
       }).catch(() => undefined),
     );
     yield* io(() => writeFile(this.#latestFile(agentId), `${JSON.stringify(snapshot)}\n`, { mode: 0o600 }));
+    const previous = yield* this.#turns(agentId);
+    const turns = [snapshot, ...previous.filter((turn) => turn.turnId !== turnId)];
+    for (const dropped of turns.slice(MAX_TURNS))
+      yield* git(gitDir, workspacePath, ["update-ref", "-d", `refs/mesthibot/turns/${safeRef(dropped.turnId)}`], true);
+    yield* io(() =>
+      writeFile(this.#turnsFile(agentId), `${JSON.stringify(turns.slice(0, MAX_TURNS))}\n`, { mode: 0o600 }),
+    );
     return snapshot;
+  });
+
+  readonly turnList = Effect.fn("WorkspaceChanges.turnList")(function* (this: WorkspaceChanges, agentId: string) {
+    const turns = yield* this.#turns(agentId);
+    return turns.map((turn): WorkspaceTurnSummary => ({ turnId: turn.turnId, startedAt: turn.startedAt }));
+  });
+
+  readonly turnChanges = Effect.fn("WorkspaceChanges.turnChanges")(function* (
+    this: WorkspaceChanges,
+    agentId: string,
+    workspacePath: string,
+    turnId: string,
+  ) {
+    const range = yield* this.#turnRange(agentId, workspacePath, turnId);
+    if (!range) return null;
+    const { gitDir, turn, end } = range;
+    const files = parseNameStatus(
+      yield* git(gitDir, workspacePath, ["diff", "--name-status", "--no-renames", "-z", turn.tree, end]),
+    );
+    const counts = parseNumstat(
+      yield* git(gitDir, workspacePath, ["diff", "--numstat", "--no-renames", "-z", turn.tree, end]),
+    );
+    const committable = yield* isGitRepository(workspacePath);
+    const changes: WorkspaceTurnChanges = {
+      agentId,
+      turnId: turn.turnId,
+      startedAt: turn.startedAt,
+      files: files
+        .slice(0, MAX_LISTED_FILES)
+        .map((file) => ({ ...file, ...(counts.get(file.path) ?? { added: 0, removed: 0 }) })),
+      truncated: files.length > MAX_LISTED_FILES,
+      committable,
+    };
+    return changes;
+  });
+
+  readonly turnFileDiff = Effect.fn("WorkspaceChanges.turnFileDiff")(function* (
+    this: WorkspaceChanges,
+    agentId: string,
+    workspacePath: string,
+    turnId: string,
+    path: string,
+  ) {
+    assertRelativeInside(workspacePath, path);
+    const range = yield* this.#turnRange(agentId, workspacePath, turnId);
+    if (!range) return "";
+    const diff = yield* git(range.gitDir, workspacePath, [
+      "diff",
+      "--no-color",
+      "--no-renames",
+      range.turn.tree,
+      range.end,
+      "--",
+      path,
+    ]);
+    return diff.length > MAX_DIFF_BYTES ? `${diff.slice(0, MAX_DIFF_BYTES)}\n…` : diff;
+  });
+
+  readonly #turnRange = Effect.fn("WorkspaceChanges.turnRange")(function* (
+    this: WorkspaceChanges,
+    agentId: string,
+    workspacePath: string,
+    turnId: string,
+  ) {
+    const turns = yield* this.#turns(agentId);
+    const index = turns.findIndex((turn) => turn.turnId === turnId);
+    const turn = turns[index];
+    if (!turn) return null;
+    const gitDir = yield* this.#ensureShadow(agentId);
+    const end = turns[index - 1]?.tree ?? (yield* this.#writeTree(gitDir, workspacePath, agentId));
+    return { gitDir, turn, end };
+  });
+
+  readonly #turns = Effect.fn("WorkspaceChanges.turns")(function* (this: WorkspaceChanges, agentId: string) {
+    const raw = yield* io(() =>
+      readFile(this.#turnsFile(agentId), "utf8").catch((error: unknown) => {
+        if (isMissingFileError(error)) return null;
+        throw error;
+      }),
+    );
+    if (raw !== null) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed.filter(isTurnSnapshot);
+    }
+    const latest = yield* this.#latest(agentId);
+    return latest ? [latest] : [];
   });
 
   readonly latestChanges = Effect.fn("WorkspaceChanges.latestChanges")(function* (
@@ -206,6 +305,10 @@ export class WorkspaceChanges {
     return isTurnSnapshot(parsed) ? parsed : null;
   });
 
+  #turnsFile(agentId: string): string {
+    return join(this.#stateRoot, `${safeRef(agentId)}.turns.json`);
+  }
+
   #latestFile(agentId: string): string {
     return join(this.#stateRoot, `${safeRef(agentId)}.latest.json`);
   }
@@ -240,6 +343,19 @@ function parseNameStatus(output: string): WorkspaceChangedFile[] {
     files.push({ path, status });
   }
   return files;
+}
+
+function parseNumstat(output: string): Map<string, { added: number; removed: number }> {
+  const counts = new Map<string, { added: number; removed: number }>();
+  for (const record of output.split("\0")) {
+    const match = /^(-|\d+)\t(-|\d+)\t(.+)$/su.exec(record.replace(/^\n/u, ""));
+    if (!match?.[3]) continue;
+    counts.set(match[3], {
+      added: match[1] === "-" ? 0 : Number(match[1]),
+      removed: match[2] === "-" ? 0 : Number(match[2]),
+    });
+  }
+  return counts;
 }
 
 function git(gitDir: string, workTree: string, args: readonly string[], allowFailure = false) {

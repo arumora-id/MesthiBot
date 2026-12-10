@@ -7,6 +7,24 @@ export type WorkspaceChangeStatus = (typeof WORKSPACE_CHANGE_STATUSES)[number];
 export interface WorkspaceChangedFile {
   path: string;
   status: WorkspaceChangeStatus;
+  added?: number | undefined;
+  removed?: number | undefined;
+}
+
+export interface WorkspaceTurnSummary {
+  turnId: string;
+  startedAt: string;
+}
+
+export interface WorkspaceTurnInput {
+  agentId: string;
+  turnId: string;
+}
+
+export interface WorkspaceTurnFileDiffInput {
+  agentId: string;
+  turnId: string;
+  path: string;
 }
 
 export interface WorkspaceTurnChanges {
@@ -43,8 +61,27 @@ export interface WorkspaceCommitResult {
 
 const MAX_COMMIT_MESSAGE = 500;
 
+function isOptionalCount(value: unknown): boolean {
+  return value === undefined || (typeof value === "number" && Number.isInteger(value) && value >= 0);
+}
+
 function isWorkspaceChangedFile(value: unknown): value is WorkspaceChangedFile {
-  return isDynamicRecord(value) && isString(value.path) && isOneOf(WORKSPACE_CHANGE_STATUSES, value.status);
+  return (
+    isDynamicRecord(value) &&
+    isString(value.path) &&
+    isOneOf(WORKSPACE_CHANGE_STATUSES, value.status) &&
+    isOptionalCount(value.added) &&
+    isOptionalCount(value.removed)
+  );
+}
+
+export function decodeWorkspaceTurns(value: unknown): WorkspaceTurnSummary[] {
+  if (
+    !Array.isArray(value) ||
+    !value.every((turn) => isDynamicRecord(turn) && isString(turn.turnId) && isString(turn.startedAt))
+  )
+    throw new Error("Invalid workspace turns response.");
+  return value.map((turn) => ({ turnId: turn.turnId, startedAt: turn.startedAt }));
 }
 
 export function decodeWorkspaceTurnChanges(value: unknown): WorkspaceTurnChanges | null {
@@ -65,7 +102,12 @@ export function decodeWorkspaceTurnChanges(value: unknown): WorkspaceTurnChanges
     agentId: value.agentId,
     turnId: value.turnId,
     startedAt: value.startedAt,
-    files: value.files,
+    files: value.files.map((file) => ({
+      path: file.path,
+      status: file.status,
+      ...(file.added === undefined ? {} : { added: file.added }),
+      ...(file.removed === undefined ? {} : { removed: file.removed }),
+    })),
     truncated: value.truncated,
     committable: value.committable,
   };
@@ -110,4 +152,14 @@ export function parseWorkspaceCommitInput(value: unknown): WorkspaceCommitInput 
   if (!isDynamicRecord(value) || !isString(value.message) || value.message.length > MAX_COMMIT_MESSAGE)
     throw new Error("Invalid commit request.");
   return { agentId: requireIdentifier(value.agentId, "agent"), message: value.message };
+}
+
+export function parseWorkspaceTurnInput(value: unknown): WorkspaceTurnInput {
+  if (!isDynamicRecord(value)) throw new Error("Invalid workspace turn request.");
+  return { agentId: requireIdentifier(value.agentId, "agent"), turnId: requireIdentifier(value.turnId, "turn") };
+}
+
+export function parseWorkspaceTurnFileDiffInput(value: unknown): WorkspaceTurnFileDiffInput {
+  const { agentId, path } = parseWorkspaceFileDiffInput(value);
+  return { ...parseWorkspaceTurnInput(value), agentId, path };
 }

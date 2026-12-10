@@ -101,6 +101,7 @@ import {
   decodeWorkspaceRunStopResult,
   decodeWorkspaceRunsState,
   decodeWorkspaceTurnChanges,
+  decodeWorkspaceTurns,
   decodeWorkspaceUndoResult,
   isAccountUsage,
   isAgentStatus,
@@ -129,6 +130,7 @@ import {
   type WorkspaceRunStopResult,
   type WorkspaceRunsState,
   type WorkspaceTurnChanges,
+  type WorkspaceTurnSummary,
   type WorkspaceUndoResult,
   withFastServiceTiers,
   withKeptModels,
@@ -292,6 +294,10 @@ import {
 import { USAGE_CREDITS_CAPABILITY, USAGE_CREDITS_ROUTES } from "@mesthibot/contracts/team-protocol/usage-credits-v1";
 import type { TeamProtocolSupportV1 } from "@mesthibot/contracts/team-protocol/v1";
 import { TEAM_PROTOCOL_V2_MAX_FILE_BYTES, type TeamProtocolV2Json } from "@mesthibot/contracts/team-protocol/v2";
+import {
+  WORKSPACE_CHANGES_HISTORY_CAPABILITY,
+  WORKSPACE_CHANGES_HISTORY_ROUTES,
+} from "@mesthibot/contracts/team-protocol/workspace-changes-history-v1";
 import {
   WORKSPACE_CHANGES_CAPABILITY,
   WORKSPACE_CHANGES_ROUTES,
@@ -515,6 +521,9 @@ export interface WebWorkspaceRuntime {
   workspaceFileDiff(agentId: string, path: string): Promise<string>;
   undoWorkspaceTurn(agentId: string, turnId: string): Promise<WorkspaceUndoResult>;
   commitWorkspace(agentId: string, message: string): Promise<WorkspaceCommitResult>;
+  workspaceTurns(agentId: string): Promise<WorkspaceTurnSummary[]>;
+  workspaceTurnChanges(agentId: string, turnId: string): Promise<WorkspaceTurnChanges | null>;
+  workspaceTurnFileDiff(agentId: string, turnId: string, path: string): Promise<string>;
   workspaceRunsState(agentId: string): Promise<WorkspaceRunsState>;
   startWorkspaceRun(agentId: string, scriptId: string): Promise<WorkspaceRun>;
   stopWorkspaceRun(agentId: string, runId: string): Promise<WorkspaceRunStopResult>;
@@ -941,6 +950,16 @@ export function createWebWorkspaceRuntime(
     decode: (value: unknown) => T,
   ): Promise<T> {
     if (!capabilities.includes(WORKSPACE_CHANGES_CAPABILITY))
+      throw new Error(currentText().t("error.team.workspaceChangesUnsupported"));
+    return decode(await request("POST", path, body));
+  }
+
+  async function workspaceHistoryRequest<T>(
+    path: string,
+    body: Record<string, string>,
+    decode: (value: unknown) => T,
+  ): Promise<T> {
+    if (!capabilities.includes(WORKSPACE_CHANGES_HISTORY_CAPABILITY))
       throw new Error(currentText().t("error.team.workspaceChangesUnsupported"));
     return decode(await request("POST", path, body));
   }
@@ -1851,6 +1870,18 @@ export function createWebWorkspaceRuntime(
       workspaceChangesRequest(WORKSPACE_CHANGES_ROUTES.undo, { agentId, turnId }, decodeWorkspaceUndoResult),
     commitWorkspace: (agentId, message) =>
       workspaceChangesRequest(WORKSPACE_CHANGES_ROUTES.commit, { agentId, message }, decodeWorkspaceCommitResult),
+    workspaceTurns: (agentId) =>
+      workspaceHistoryRequest(WORKSPACE_CHANGES_HISTORY_ROUTES.turns, { agentId }, (value) =>
+        decodeWorkspaceTurns(isDynamicRecord(value) ? value.turns : undefined),
+      ),
+    workspaceTurnChanges: (agentId, turnId) =>
+      workspaceHistoryRequest(WORKSPACE_CHANGES_HISTORY_ROUTES.turn, { agentId, turnId }, (value) =>
+        decodeWorkspaceTurnChanges(isDynamicRecord(value) ? value.changes : undefined),
+      ),
+    workspaceTurnFileDiff: (agentId, turnId, path) =>
+      workspaceHistoryRequest(WORKSPACE_CHANGES_HISTORY_ROUTES.turnDiff, { agentId, turnId, path }, (value) =>
+        decodeWorkspaceFileDiff(isDynamicRecord(value) ? value.diff : undefined),
+      ),
     workspaceRunsState: (agentId) =>
       workspaceRunsRequest(WORKSPACE_RUNS_ROUTES.state, { agentId }, decodeWorkspaceRunsState),
     startWorkspaceRun: (agentId, scriptId) =>

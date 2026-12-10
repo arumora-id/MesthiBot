@@ -486,6 +486,15 @@ const mockDatabaseConnections: DatabaseConnection[] = [
 ];
 const mockPublishHistory: PublishRecord[] = [];
 
+function mockWorkspaceTurns() {
+  const now = Date.now();
+  return [
+    { turnId: "mock-turn", startedAt: new Date(now - 120_000).toISOString() },
+    { turnId: "mock-turn-2", startedAt: new Date(now - 1_380_000).toISOString() },
+    { turnId: "mock-turn-3", startedAt: new Date(now - 2_640_000).toISOString() },
+  ];
+}
+
 function mockWorkspaceDirectory(path: string): WorkspaceDirectory {
   const folder = path.replace(/\/+$/u, "") || ".";
   const child = (name: string) => (folder === "." ? name : `${folder}/${name}`);
@@ -3215,6 +3224,22 @@ export function createMockMesthiBot(options: MockMesthiBotOptions = {}): MockMes
         `diff --git a/${input.path} b/${input.path}\n--- a/${input.path}\n+++ b/${input.path}\n@@ -1 +1 @@\n-export const answer = 41;\n+export const answer = 42;\n`,
       undoWorkspaceTurn: async () => ({ restored: 3 }),
       commitWorkspace: async () => ({ commit: "0123456789abcdef0123456789abcdef01234567" }),
+      workspaceTurns: async () => mockWorkspaceTurns(),
+      workspaceTurnChanges: async (input: { agentId: string; turnId: string }) => {
+        const turn = mockWorkspaceTurns().find((item) => item.turnId === input.turnId);
+        if (!turn) return null;
+        const files =
+          input.turnId === "mock-turn"
+            ? [
+                { path: "src/pages/Login.tsx", status: "added" as const, added: 41, removed: 0 },
+                { path: "src/lib/validate-email.ts", status: "modified" as const, added: 6, removed: 2 },
+                { path: "src/router.tsx", status: "modified" as const, added: 1, removed: 4 },
+              ]
+            : [{ path: "README.md", status: "modified" as const, added: 3, removed: 1 }];
+        return { agentId: input.agentId, ...turn, files, truncated: false, committable: true };
+      },
+      workspaceTurnFileDiff: async (input: { agentId: string; turnId: string; path: string }) =>
+        `diff --git a/${input.path} b/${input.path}\n--- a/${input.path}\n+++ b/${input.path}\n@@ -1,3 +1,7 @@\n-export const isEmail = (v: string) => v.includes("@");\n+const PATTERN = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n+export function isEmail(value: string): boolean {\n+  return PATTERN.test(value.trim());\n+}\n`,
       workspaceQaState: async () => mockQaState(),
       saveQaItem: async (input: SaveQaItemInput) => {
         const index = mockQaItems.findIndex((item) => item.id === input.item.id);

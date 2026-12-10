@@ -1,4 +1,8 @@
 import {
+  WORKSPACE_CHANGES_HISTORY_CAPABILITY,
+  WORKSPACE_CHANGES_HISTORY_ROUTES,
+} from "@mesthibot/contracts/team-protocol/workspace-changes-history-v1";
+import {
   WORKSPACE_CHANGES_CAPABILITY,
   WORKSPACE_CHANGES_ROUTES,
 } from "@mesthibot/contracts/team-protocol/workspace-changes-v1";
@@ -10,6 +14,7 @@ import type { RouteOutcome, TeamApiRequestContext } from "./request-context";
 import { readJson, requireAdmin, stringField } from "./request-helpers";
 
 const ROUTES: ReadonlySet<string> = new Set(Object.values(WORKSPACE_CHANGES_ROUTES));
+const HISTORY_ROUTES: ReadonlySet<string> = new Set(Object.values(WORKSPACE_CHANGES_HISTORY_ROUTES));
 
 export async function routeWorkspaceChanges(
   context: TeamApiRequestContext,
@@ -18,8 +23,11 @@ export async function routeWorkspaceChanges(
   hiddenAgentIds: ReadonlySet<string>,
 ): Promise<RouteOutcome> {
   const { method, url, capabilities, request, json, member } = context;
-  if (method !== "POST" || !ROUTES.has(url.pathname)) return "unmatched";
-  if (!access || !capabilities.has(WORKSPACE_CHANGES_CAPABILITY))
+  if (method !== "POST" || !(ROUTES.has(url.pathname) || HISTORY_ROUTES.has(url.pathname))) return "unmatched";
+  const capability = HISTORY_ROUTES.has(url.pathname)
+    ? WORKSPACE_CHANGES_HISTORY_CAPABILITY
+    : WORKSPACE_CHANGES_CAPABILITY;
+  if (!access || !capabilities.has(capability))
     throw new HttpError(400, sourceText("error.team.workspaceChangesUnsupported"));
   const body = await readJson(request);
   const agentId = stringField(body, "agentId");
@@ -31,6 +39,18 @@ export async function routeWorkspaceChanges(
         return json(200, { changes: await access.latest(agentId) });
       case WORKSPACE_CHANGES_ROUTES.diff:
         return json(200, { diff: await access.diff(agentId, stringField(body, "path", false, 4_096)) });
+      case WORKSPACE_CHANGES_HISTORY_ROUTES.turns:
+        return json(200, { turns: await access.turns(agentId) });
+      case WORKSPACE_CHANGES_HISTORY_ROUTES.turn:
+        return json(200, { changes: await access.turn(agentId, stringField(body, "turnId", false, 200)) });
+      case WORKSPACE_CHANGES_HISTORY_ROUTES.turnDiff:
+        return json(200, {
+          diff: await access.turnDiff(
+            agentId,
+            stringField(body, "turnId", false, 200),
+            stringField(body, "path", false, 4_096),
+          ),
+        });
       case WORKSPACE_CHANGES_ROUTES.undo:
         requireAdmin(member);
         return json(200, { restored: await access.undo(agentId, stringField(body, "turnId", false, 200)) });

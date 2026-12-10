@@ -712,6 +712,9 @@ import type {
   WorkspaceCommitResult,
   WorkspaceFileDiffInput,
   WorkspaceTurnChanges,
+  WorkspaceTurnFileDiffInput,
+  WorkspaceTurnInput,
+  WorkspaceTurnSummary,
   WorkspaceUndoInput,
   WorkspaceUndoResult,
 } from "./ipc-workspace-changes";
@@ -1844,6 +1847,11 @@ export const IPC_ENDPOINTS = {
     workspaceFileDiff: scopedRequest<WorkspaceFileDiffInput, string>()("agent:workspace-changes:diff"),
     undoWorkspaceTurn: scopedRequest<WorkspaceUndoInput, WorkspaceUndoResult>()("agent:workspace-changes:undo"),
     commitWorkspace: scopedRequest<WorkspaceCommitInput, WorkspaceCommitResult>()("agent:workspace-changes:commit"),
+    workspaceTurns: scopedRequest<string, WorkspaceTurnSummary[]>()("agent:workspace-changes:turns"),
+    workspaceTurnChanges: scopedRequest<WorkspaceTurnInput, WorkspaceTurnChanges | null>()(
+      "agent:workspace-changes:turn",
+    ),
+    workspaceTurnFileDiff: scopedRequest<WorkspaceTurnFileDiffInput, string>()("agent:workspace-changes:turn-diff"),
   },
   workspaceRuns: {
     workspaceRunsState: scopedRequest<string, WorkspaceRunsState>()("agent:workspace-runs:state"),

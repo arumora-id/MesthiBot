@@ -1,4 +1,4 @@
-import type { WorkspaceChangeStatus, WorkspaceTurnChanges } from "@mesthibot/contracts/ipc";
+import type { WorkspaceChangeStatus, WorkspaceTurnChanges, WorkspaceTurnSummary } from "@mesthibot/contracts/ipc";
 import type { AppTextKey } from "@mesthibot/i18n";
 import { Button, Input, RotateCcw, SwitchField } from "@mesthibot/ui";
 import { useText } from "@mesthibot/ui/text";
@@ -17,6 +17,13 @@ export interface WorkspaceChangesPaneProps {
   onCommit: (message: string) => void;
   autoOpen?: boolean | undefined;
   onAutoOpenChange?: ((enabled: boolean) => void) | undefined;
+  turns?: readonly WorkspaceTurnSummary[] | undefined;
+  agentName?: string | undefined;
+  onSelectTurn?: ((turnId: string) => void) | undefined;
+}
+
+function turnTime(startedAt: string): string {
+  return new Date(startedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 }
 
 const STATUS_LABELS = {
@@ -42,11 +49,28 @@ export function WorkspaceChangesPane(props: WorkspaceChangesPaneProps) {
   const [commitOpen, setCommitOpen] = createSignal(false);
   const [message, setMessage] = createSignal("");
   const files = () => props.changes?.files ?? [];
+  const latestTurnId = () => props.turns?.[0]?.turnId ?? props.changes?.turnId;
+  const isLatest = () => props.changes?.turnId === latestTurnId();
+  const counted = () => files().some((file) => file.added !== undefined);
+  const totals = () =>
+    files().reduce(
+      (sum, file) => ({ added: sum.added + (file.added ?? 0), removed: sum.removed + (file.removed ?? 0) }),
+      { added: 0, removed: 0 },
+    );
+  const otherTurns = () => (props.turns ?? []).filter((turn) => turn.turnId !== props.changes?.turnId);
+  const title = () => {
+    const changes = props.changes;
+    if (!changes || !props.turns) return t("conversation.workspaceChanges.title");
+    const time = turnTime(changes.startedAt);
+    return props.agentName
+      ? t("conversation.workspaceChanges.turnTitle", { name: props.agentName, time })
+      : t("conversation.workspaceChanges.turnTitleNoName", { time });
+  };
 
   return (
     <div class="workspace-changes-scroll">
       <div class="workspace-changes-toolbar">
-        <p class="workspace-changes-title">{t("conversation.workspaceChanges.title")}</p>
+        <p class="workspace-changes-title">{title()}</p>
         <Button variant="ghost" size="sm" disabled={props.busy} onClick={() => props.onRefresh()}>
           {t("conversation.workspaceChanges.refresh")}
         </Button>
@@ -60,6 +84,13 @@ export function WorkspaceChangesPane(props: WorkspaceChangesPaneProps) {
           when={files().length > 0}
           fallback={<p class="workspace-changes-empty">{t("conversation.workspaceChanges.empty")}</p>}
         >
+          <Show when={counted()}>
+            <p class="workspace-changes-empty">
+              {t("conversation.workspaceChanges.summary", { count: files().length })}{" "}
+              <span class="workspace-changes-added">+{totals().added}</span>{" "}
+              <span class="workspace-changes-removed">−{totals().removed}</span>
+            </p>
+          </Show>
           <ul class="workspace-changes-list" aria-label={t("conversation.workspaceChanges.files")}>
             <For each={files()}>
               {(file) => (
@@ -74,6 +105,16 @@ export function WorkspaceChangesPane(props: WorkspaceChangesPaneProps) {
                       {t(STATUS_LABELS[file.status])}
                     </span>
                     <span class="workspace-changes-path">{file.path}</span>
+                    <Show when={file.added !== undefined}>
+                      <span class="workspace-changes-counts">
+                        <Show when={(file.added ?? 0) > 0}>
+                          <span class="workspace-changes-added">+{file.added}</span>
+                        </Show>
+                        <Show when={(file.removed ?? 0) > 0}>
+                          <span class="workspace-changes-removed">−{file.removed}</span>
+                        </Show>
+                      </span>
+                    </Show>
                   </Button>
                 </li>
               )}
@@ -83,30 +124,32 @@ export function WorkspaceChangesPane(props: WorkspaceChangesPaneProps) {
             <p class="workspace-changes-empty">{t("conversation.workspaceChanges.truncated")}</p>
           </Show>
           <div class="workspace-changes-actions">
-            <Show
-              when={confirmUndo()}
-              fallback={
-                <Button variant="secondary" size="sm" disabled={props.busy} onClick={() => setConfirmUndo(true)}>
-                  <RotateCcw aria-hidden="true" />
-                  {t("conversation.workspaceChanges.undo")}
-                </Button>
-              }
-            >
-              <p class="workspace-changes-confirm">{t("conversation.workspaceChanges.undoConfirm")}</p>
-              <Button
-                variant="destructive"
-                size="sm"
-                disabled={props.busy}
-                onClick={() => {
-                  setConfirmUndo(false);
-                  props.onUndo();
-                }}
+            <Show when={isLatest()}>
+              <Show
+                when={confirmUndo()}
+                fallback={
+                  <Button variant="secondary" size="sm" disabled={props.busy} onClick={() => setConfirmUndo(true)}>
+                    <RotateCcw aria-hidden="true" />
+                    {t("conversation.workspaceChanges.undo")}
+                  </Button>
+                }
               >
-                {t("conversation.workspaceChanges.undoYes")}
-              </Button>
-              <Button variant="ghost" size="sm" onClick={() => setConfirmUndo(false)}>
-                {t("conversation.workspaceChanges.cancel")}
-              </Button>
+                <p class="workspace-changes-confirm">{t("conversation.workspaceChanges.undoConfirm")}</p>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  disabled={props.busy}
+                  onClick={() => {
+                    setConfirmUndo(false);
+                    props.onUndo();
+                  }}
+                >
+                  {t("conversation.workspaceChanges.undoYes")}
+                </Button>
+                <Button variant="ghost" size="sm" onClick={() => setConfirmUndo(false)}>
+                  {t("conversation.workspaceChanges.cancel")}
+                </Button>
+              </Show>
             </Show>
             <Show when={props.changes?.committable}>
               <Show
@@ -142,6 +185,20 @@ export function WorkspaceChangesPane(props: WorkspaceChangesPaneProps) {
             </Show>
           </div>
         </Show>
+      </Show>
+      <Show when={props.onSelectTurn && otherTurns().length > 0}>
+        <div class="workspace-changes-actions">
+          <span class="workspace-changes-empty">
+            {isLatest() ? t("conversation.workspaceChanges.earlier") : t("conversation.workspaceChanges.otherTurns")}
+          </span>
+          <For each={otherTurns()}>
+            {(turn) => (
+              <Button variant="ghost" size="xs" onClick={() => props.onSelectTurn?.(turn.turnId)}>
+                {turn.turnId === latestTurnId() ? t("conversation.workspaceChanges.latest") : turnTime(turn.startedAt)}
+              </Button>
+            )}
+          </For>
+        </div>
       </Show>
       <Show when={props.onAutoOpenChange}>
         {(change) => (

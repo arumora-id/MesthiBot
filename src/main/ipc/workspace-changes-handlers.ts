@@ -2,13 +2,20 @@ import {
   decodeWorkspaceCommitResult,
   decodeWorkspaceFileDiff,
   decodeWorkspaceTurnChanges,
+  decodeWorkspaceTurns,
   decodeWorkspaceUndoResult,
   parseWorkspaceCommitInput,
   parseWorkspaceFileDiffInput,
+  parseWorkspaceTurnFileDiffInput,
+  parseWorkspaceTurnInput,
   parseWorkspaceUndoInput,
 } from "@mesthibot/contracts/ipc";
 import { isDynamicRecord } from "@mesthibot/contracts/runtime-values";
 import type { TeamCurrentCapability } from "@mesthibot/contracts/team-protocol/current";
+import {
+  WORKSPACE_CHANGES_HISTORY_CAPABILITY,
+  WORKSPACE_CHANGES_HISTORY_ROUTES,
+} from "@mesthibot/contracts/team-protocol/workspace-changes-history-v1";
 import {
   WORKSPACE_CHANGES_CAPABILITY,
   WORKSPACE_CHANGES_ROUTES,
@@ -50,8 +57,14 @@ export function workspaceChangesIpcHandlers({
   access,
   remoteServers,
 }: WorkspaceChangesIpcDependencies): Pick<IpcGroupHandlers, "workspaceChanges"> {
-  function remote<T>(serverId: string, path: string, decoder: ResponseDecoder<T>, body: unknown): Promise<T> {
-    if (!remoteServers.supportsCapability(serverId, WORKSPACE_CHANGES_CAPABILITY))
+  function remote<T>(
+    serverId: string,
+    path: string,
+    decoder: ResponseDecoder<T>,
+    body: unknown,
+    capability: TeamCurrentCapability = WORKSPACE_CHANGES_CAPABILITY,
+  ): Promise<T> {
+    if (!remoteServers.supportsCapability(serverId, capability))
       throw new Error(sourceText("error.team.workspaceChangesUnsupported"));
     return runCauseEffect(remoteServers.request(serverId, path, decoder, { method: "POST", body }));
   }
@@ -76,6 +89,39 @@ export function workspaceChangesIpcHandlers({
         local: async ({ agentId, message }) => ({ commit: await access.commit(agentId, message) }),
         remote: (input, serverId) =>
           remote(serverId, WORKSPACE_CHANGES_ROUTES.commit, decodeWorkspaceCommitResult, input),
+      }),
+      workspaceTurns: scopedHandler(parseAgentId, {
+        local: (agentId) => access.turns(agentId),
+        remote: (agentId, serverId) =>
+          remote(
+            serverId,
+            WORKSPACE_CHANGES_HISTORY_ROUTES.turns,
+            field("turns", decodeWorkspaceTurns),
+            { agentId },
+            WORKSPACE_CHANGES_HISTORY_CAPABILITY,
+          ),
+      }),
+      workspaceTurnChanges: scopedHandler(parseWorkspaceTurnInput, {
+        local: ({ agentId, turnId }) => access.turn(agentId, turnId),
+        remote: (input, serverId) =>
+          remote(
+            serverId,
+            WORKSPACE_CHANGES_HISTORY_ROUTES.turn,
+            field("changes", decodeWorkspaceTurnChanges),
+            input,
+            WORKSPACE_CHANGES_HISTORY_CAPABILITY,
+          ),
+      }),
+      workspaceTurnFileDiff: scopedHandler(parseWorkspaceTurnFileDiffInput, {
+        local: ({ agentId, turnId, path }) => access.turnDiff(agentId, turnId, path),
+        remote: (input, serverId) =>
+          remote(
+            serverId,
+            WORKSPACE_CHANGES_HISTORY_ROUTES.turnDiff,
+            field("diff", decodeWorkspaceFileDiff),
+            input,
+            WORKSPACE_CHANGES_HISTORY_CAPABILITY,
+          ),
       }),
     },
   };

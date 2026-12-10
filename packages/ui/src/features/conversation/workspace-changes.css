@@ -109,3 +109,20 @@
 .workspace-changes-diff-line[data-kind="meta"] {
   color: var(--mesthibot-text-secondary);
 }
+
+.workspace-changes-counts {
+  display: inline-flex;
+  flex: none;
+  gap: var(--mesthibot-space-1-5);
+  margin-inline-start: auto;
+  font-family: var(--mesthibot-font-mono);
+  font-size: var(--mesthibot-text-sm);
+}
+
+.workspace-changes-added {
+  color: var(--mesthibot-success);
+}
+
+.workspace-changes-removed {
+  color: var(--mesthibot-danger, var(--mesthibot-text-secondary));
+}

@@ -1,5 +1,5 @@
 import { agentToolPolicyOrLegacy, toolDecision, type WorkspaceTool } from "@mesthibot/contracts/agent-tool-policy";
-import type { AgentSummary, WorkspaceTurnChanges } from "@mesthibot/contracts/ipc";
+import type { AgentSummary, WorkspaceTurnChanges, WorkspaceTurnSummary } from "@mesthibot/contracts/ipc";
 import { sourceText } from "@mesthibot/i18n/source";
 import { runCauseEffect } from "../backend/effect-boundary";
 import type { WorkspaceChanges } from "../backend/workspace-changes";
@@ -9,6 +9,9 @@ export interface WorkspaceChangesAccess {
   diff(agentId: string, path: string): Promise<string>;
   undo(agentId: string, turnId: string): Promise<number>;
   commit(agentId: string, message: string): Promise<string | null>;
+  turns(agentId: string): Promise<WorkspaceTurnSummary[]>;
+  turn(agentId: string, turnId: string): Promise<WorkspaceTurnChanges | null>;
+  turnDiff(agentId: string, turnId: string, path: string): Promise<string>;
 }
 
 export class WorkspaceToolDenied extends Error {}
@@ -40,6 +43,18 @@ export function createWorkspaceChangesAccess(
     commit(agentId, message) {
       const agent = agentFor(agentId, "files.write");
       return runCauseEffect(changes.commitWorkspace(agent.workspacePath, message));
+    },
+    turns(agentId) {
+      const agent = agentFor(agentId, "files.read");
+      return runCauseEffect(changes.turnList(agent.id));
+    },
+    turn(agentId, turnId) {
+      const agent = agentFor(agentId, "files.read");
+      return runCauseEffect(changes.turnChanges(agent.id, agent.workspacePath, turnId));
+    },
+    turnDiff(agentId, turnId, path) {
+      const agent = agentFor(agentId, "files.read");
+      return runCauseEffect(changes.turnFileDiff(agent.id, agent.workspacePath, turnId, path));
     },
   };
 }

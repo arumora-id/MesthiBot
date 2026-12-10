@@ -4,6 +4,7 @@ import {
   type ServerSummary,
   type WorkspaceDirectory,
   type WorkspaceTurnChanges,
+  type WorkspaceTurnSummary,
 } from "@mesthibot/contracts/ipc";
 import { AGENT_MEMORY_LIMIT_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-memory-limit-v1";
 import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-notification-levels-v1";
@@ -11,6 +12,7 @@ import { AGENT_TOOL_POLICY_CAPABILITY } from "@mesthibot/contracts/team-protocol
 import { BROWSER_ELEMENT_PICK_CAPABILITY } from "@mesthibot/contracts/team-protocol/browser-element-pick-v1";
 import { BROWSER_PROFILES_CAPABILITY } from "@mesthibot/contracts/team-protocol/browser-profiles-v1";
 import { ROUTINE_RUN_COMMAND_CAPABILITY } from "@mesthibot/contracts/team-protocol/routine-run-command-v1";
+import { WORKSPACE_CHANGES_HISTORY_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-changes-history-v1";
 import { WORKSPACE_CHANGES_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-changes-v1";
 import { WORKSPACE_DATABASE_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-database-v1";
 import { WORKSPACE_DIRECTORY_CAPABILITY } from "@mesthibot/contracts/team-protocol/workspace-directory-v1";
@@ -508,6 +510,16 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (!latestWorkspaceChanges || !workspaceFileDiff || !undoWorkspaceTurn || !commitWorkspace) return null;
     return { latestWorkspaceChanges, workspaceFileDiff, undoWorkspaceTurn, commitWorkspace };
   };
+  const workspaceHistoryApi = () => {
+    if (
+      props.server?.kind === "remote" &&
+      !serverSupportsCapability(props.server, WORKSPACE_CHANGES_HISTORY_CAPABILITY)
+    )
+      return null;
+    const { workspaceTurns, workspaceTurnChanges, workspaceTurnFileDiff } = conversationRuntime(props).agent;
+    if (!workspaceTurns || !workspaceTurnChanges || !workspaceTurnFileDiff) return null;
+    return { workspaceTurns, workspaceTurnChanges, workspaceTurnFileDiff };
+  };
   const workspaceRunsApi = (): WorkspaceRunsApi | null => {
     const agent = conversationRuntime(props).agent;
     const { workspaceRunsState, startWorkspaceRun, stopWorkspaceRun, workspaceRunLog } = agent;
@@ -608,12 +620,34 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
   const changesShown = () => workspaceShown() && workspaceTabs().includes("changes");
   const changesFailure = (error: unknown) =>
     setWorkspaceChangesError(error instanceof Error ? error.message : String(error));
+  const [changeTurns, setChangeTurns] = createSignal<readonly WorkspaceTurnSummary[] | undefined>(undefined);
+  const [chosenTurnId, setChosenTurnId] = createSignal<string | null>(null);
+  const readWorkspaceChanges = async (agentId: string) => {
+    const history = workspaceHistoryApi();
+    const api = workspaceChangesApi();
+    if (!history) {
+      setChangeTurns(undefined);
+      return api ? api.latestWorkspaceChanges(agentId) : null;
+    }
+    const turns = await history.workspaceTurns(agentId);
+    if (props.agent?.id !== agentId) return null;
+    setChangeTurns(turns);
+    const chosen = untrack(chosenTurnId);
+    const turnId = turns.some((turn) => turn.turnId === chosen) ? chosen : (turns[0]?.turnId ?? null);
+    return turnId ? history.workspaceTurnChanges({ agentId, turnId }) : null;
+  };
+  const chooseWorkspaceTurn = (turnId: string) => {
+    setChosenTurnId(turnId);
+    setWorkspaceChangesPath(null);
+    setWorkspaceChangesDiff(null);
+    loadWorkspaceChanges();
+  };
   const loadWorkspaceChanges = () => {
     const api = workspaceChangesApi();
     const agentId = props.agent?.id;
     if (!api || !agentId) return;
     setWorkspaceChangesError(null);
-    void api.latestWorkspaceChanges(agentId).then((changes) => {
+    void readWorkspaceChanges(agentId).then((changes) => {
       if (props.agent?.id !== agentId) return;
       setWorkspaceChanges(changes);
       const path = untrack(workspaceChangesPath);
@@ -628,6 +662,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     (agentId) => {
       if (!agentId) return;
       setWorkspaceChanges(undefined);
+      setChosenTurnId(null);
       setWorkspaceChangesPath(null);
       setWorkspaceChangesDiff(null);
       loadWorkspaceChanges();
@@ -639,7 +674,13 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     if (!api || !agentId) return;
     setWorkspaceChangesPath(path);
     setWorkspaceChangesDiff(null);
-    void api.workspaceFileDiff({ agentId, path }).then((diff) => {
+    const history = workspaceHistoryApi();
+    const turnId = untrack(workspaceChanges)?.turnId;
+    const read =
+      history && turnId
+        ? history.workspaceTurnFileDiff({ agentId, turnId, path })
+        : api.workspaceFileDiff({ agentId, path });
+    void read.then((diff) => {
       if (untrack(workspaceChangesPath) === path) setWorkspaceChangesDiff(diff);
     }, changesFailure);
   };
@@ -1072,6 +1113,9 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       onCommit={commitWorkspaceChanges}
       autoOpen={changesAutoOpenOn()}
       onAutoOpenChange={toggleChangesAutoOpen}
+      turns={changeTurns()}
+      agentName={props.agent?.name}
+      onSelectTurn={workspaceHistoryApi() ? chooseWorkspaceTurn : undefined}
     />
   );
   const qaBody = () => (

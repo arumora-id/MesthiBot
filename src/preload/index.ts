@@ -109,6 +109,7 @@ import {
   decodeWorkspaceRunStopResult,
   decodeWorkspaceRunsState,
   decodeWorkspaceTurnChanges,
+  decodeWorkspaceTurns,
   decodeWorkspaceUndoResult,
   type EventEndpoint,
   type GroupApi,
@@ -758,6 +759,9 @@ const workspaceChangesGroup = bridgeGroup(IPC_ENDPOINTS.workspaceChanges, {
   workspaceFileDiff: decodeWorkspaceFileDiff,
   undoWorkspaceTurn: decodeWorkspaceUndoResult,
   commitWorkspace: decodeWorkspaceCommitResult,
+  workspaceTurns: decodeWorkspaceTurns,
+  workspaceTurnChanges: decodeWorkspaceTurnChanges,
+  workspaceTurnFileDiff: decodeWorkspaceFileDiff,
 });
 
 const workspaceQaGroup = bridgeGroup(IPC_ENDPOINTS.workspaceQa, {

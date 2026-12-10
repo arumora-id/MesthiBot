@@ -53,6 +53,36 @@ async function checkFolder(kind: "git" | "plain", stateRoot: string) {
   assert.match(diff, /\+export const answer = 42;/);
   await assert.rejects(runCauseEffect(changes.fileDiff(agentId, root, "../outside.txt")));
 
+  const firstTurn = await runCauseEffect(changes.turnChanges(agentId, root, "turn-1"));
+  assert.ok(firstTurn);
+  const counts = Object.fromEntries(firstTurn.files.map((file) => [file.path, [file.added, file.removed]]));
+  assert.deepEqual(counts, { "remove-me.txt": [0, 1], "src/app.ts": [1, 1], "src/new-file.ts": [1, 0] });
+
+  await runCauseEffect(changes.recordTurnStart(agentId, root, "turn-2"));
+  writeFileSync(join(root, "README.md"), "# Demo\n\nMore text.\n");
+  const turns = await runCauseEffect(changes.turnList(agentId));
+  assert.deepEqual(
+    turns.map((turn) => turn.turnId),
+    ["turn-2", "turn-1"],
+  );
+  const pastTurn = await runCauseEffect(changes.turnChanges(agentId, root, "turn-1"));
+  assert.deepEqual(pastTurn?.files.map((file) => file.path).sort(), ["remove-me.txt", "src/app.ts", "src/new-file.ts"]);
+  const secondTurn = await runCauseEffect(changes.turnChanges(agentId, root, "turn-2"));
+  assert.deepEqual(secondTurn?.files, [{ path: "README.md", status: "modified", added: 2, removed: 0 }]);
+  const pastDiff = await runCauseEffect(changes.turnFileDiff(agentId, root, "turn-1", "src/app.ts"));
+  assert.match(pastDiff, /\+export const answer = 42;/);
+  assert.equal(await runCauseEffect(changes.turnChanges(agentId, root, "missing")), null);
+  writeFileSync(join(root, "README.md"), "# Demo\n");
+  await runCauseEffect(changes.recordTurnStart(agentId, root, "turn-1-again"));
+  for (let index = 3; index <= 22; index += 1)
+    await runCauseEffect(changes.recordTurnStart(agentId, root, `turn-${index}`));
+  assert.equal((await runCauseEffect(changes.turnList(agentId))).length, 20);
+  writeFileSync(join(root, "src", "app.ts"), "export const answer = 41;\n");
+  writeFileSync(join(root, "remove-me.txt"), "old\n");
+  rmSync(join(root, "src", "new-file.ts"));
+  await runCauseEffect(changes.recordTurnStart(agentId, root, "turn-1"));
+  agentWork(root);
+
   const undone = await runCauseEffect(changes.undoTurn(agentId, root, "turn-1"));
   assert.equal(undone, 3);
   assert.equal(readFileSync(join(root, "src", "app.ts"), "utf8"), "export const answer = 41;\n");
@@ -75,7 +105,7 @@ async function checkFolder(kind: "git" | "plain", stateRoot: string) {
     assert.equal(await runCauseEffect(changes.commitWorkspace(root, "Nothing")), null);
   }
   await rm(root, { recursive: true, force: true });
-  return { kind, listed: listed.files, undone, commit: commit !== null };
+  return { kind, listed: listed.files, counts, turns: turns.length, undone, commit: commit !== null };
 }
 
 const stateRoot = await mkdtemp(join(tmpdir(), "mesthibot-workspace-state-"));
