@@ -1,0 +1,103 @@
+.workspace-turn-card {
+  --workspace-turn-card-overlap: 14px;
+
+  position: relative;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mesthibot-space-2);
+  margin: 0 12px calc(-1 * var(--workspace-turn-card-overlap));
+  border: 1px solid var(--mesthibot-queue-border);
+  border-radius: var(--mesthibot-radius-lg);
+  background: var(--mesthibot-queue-surface);
+  padding: var(--mesthibot-space-2) var(--mesthibot-space-3)
+    calc(var(--workspace-turn-card-overlap) + var(--mesthibot-space-2));
+}
+
+.workspace-turn-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--mesthibot-space-1-5);
+  min-width: 0;
+}
+
+.workspace-turn-card-head > svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.workspace-turn-card-title {
+  font-weight: 600;
+}
+
+.workspace-turn-card-spacer {
+  flex: 1;
+}
+
+.workspace-turn-card-added,
+.workspace-turn-card-removed {
+  flex: none;
+  font-family: var(--mesthibot-font-mono);
+  font-size: var(--mesthibot-text-sm);
+}
+
+.workspace-turn-card-added {
+  color: var(--mesthibot-success);
+}
+
+.workspace-turn-card-removed {
+  color: var(--mesthibot-danger, var(--mesthibot-text-secondary));
+}
+
+.workspace-turn-card-files {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workspace-turn-card-file {
+  display: flex;
+  align-items: center;
+  gap: var(--mesthibot-space-2);
+  min-width: 0;
+}
+
+.workspace-turn-card-tag {
+  flex: none;
+  min-width: 4.2em;
+  color: var(--mesthibot-text-secondary);
+  font-size: var(--mesthibot-text-sm);
+}
+
+.workspace-turn-card-tag[data-status="added"] {
+  color: var(--mesthibot-success);
+}
+
+.workspace-turn-card-tag[data-status="deleted"] {
+  color: var(--mesthibot-danger, var(--mesthibot-text-secondary));
+}
+
+.workspace-turn-card-path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--mesthibot-font-mono);
+  font-size: var(--mesthibot-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-turn-card-more {
+  color: var(--mesthibot-text-secondary);
+  font-size: var(--mesthibot-text-sm);
+}
+
+.workspace-turn-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mesthibot-space-2);
+}

@@ -49,6 +49,7 @@ import {
 import { type OpenWaitItem, OpenWaits } from "@mesthibot/ui/features/conversation/OpenWaits";
 import { SpeakingBar } from "@mesthibot/ui/features/conversation/SpeakingBar";
 import { ComposerVoiceControls } from "@mesthibot/ui/features/conversation/VoiceRecordingMorph";
+import { WorkspaceTurnCard } from "@mesthibot/ui/features/conversation/WorkspaceTurnCard";
 import { useText } from "@mesthibot/ui/text";
 import { usesTouchLayout } from "@mesthibot/ui/utils";
 import { createEffect, createMemo, createSignal, createStore, Loading, lazy, Show, snapshot } from "solid-js";
@@ -81,6 +82,10 @@ export function ConversationComposer() {
     retryUpload,
     awaitingReplies,
     dismissAwaitingReplies,
+    turnChangesCard,
+    setTurnChangesCard,
+    setWorkspaceTab,
+    openSidePanelPane,
     stopAwaitingReply,
     openWaitingAgent,
     composerFocusRequest,
@@ -535,6 +540,15 @@ export function ConversationComposer() {
       </Show>
     );
   }
+  function shownTurnCard() {
+    const card = turnChangesCard();
+    return card && !channel && card.agentId === props.agent?.id ? card : null;
+  }
+  function showWorkspace(tab: "changes" | "preview") {
+    setWorkspaceTab(tab);
+    openSidePanelPane("workspace");
+    setTurnChangesCard(null);
+  }
   function ComposerBody() {
     return (
       <div class={["composer-wrap", { "conversation-covered": sideThreadOpen() }]} inert={sideThreadOpen()}>
@@ -550,6 +564,16 @@ export function ConversationComposer() {
           )}
         </Show>
         <div class="composer-stack">
+          <ComposerStackCard when={shownTurnCard()}>
+            {(changes) => (
+              <WorkspaceTurnCard
+                changes={changes()}
+                onViewChanges={() => showWorkspace("changes")}
+                onPreview={props.browserEnabled === false ? undefined : () => showWorkspace("preview")}
+                onDismiss={() => setTurnChangesCard(null)}
+              />
+            )}
+          </ComposerStackCard>
           <ComposerStackCard when={awaitingVisible() && awaitingReplies()}>
             {(items) => (
               <AwaitingReplies

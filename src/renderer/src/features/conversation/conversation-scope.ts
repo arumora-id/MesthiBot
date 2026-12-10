@@ -14,6 +14,7 @@ import {
   type McpSignInRelayPage,
   relayableSignInLink,
   type UpdateAgentInput,
+  type WorkspaceTurnChanges,
 } from "@mesthibot/contracts/ipc";
 import { AGENT_FAST_MODE_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-fast-mode-v1";
 import { AGENT_SPEED_CAPABILITY } from "@mesthibot/contracts/team-protocol/agent-speed-v1";
@@ -933,6 +934,7 @@ export function createConversationViewScope(props: ConversationProps) {
     setActiveChatSearchIndex,
   });
   const { closeChatSearch, moveChatSearch, setChatSearchInputElement } = search;
+  const [turnChangesCard, setTurnChangesCard] = createSignal<WorkspaceTurnChanges | null>(null);
   const [threadSearchOpen, setThreadSearchOpen] = createSignal(false);
   const [threadSearchQuery, setThreadSearchQuery] = createSignal("");
   const [threadSearchMatches, setThreadSearchMatches] = createSignal<ChatSearchMatch[]>([]);
@@ -2702,6 +2704,8 @@ export function createConversationViewScope(props: ConversationProps) {
     });
 
   return {
+    turnChangesCard,
+    setTurnChangesCard,
     sideThreadOpen,
     threadSearch,
     threadSearchOpen,

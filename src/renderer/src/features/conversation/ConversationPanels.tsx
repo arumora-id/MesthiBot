@@ -289,6 +289,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     setWorkspaceTab,
     openWorkspaceFile,
     sendCardFile,
+    setTurnChangesCard,
     openSidePanelFile,
     closeSidePanelFile,
     moveSidePanelFile,
@@ -604,6 +605,14 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
     ({ working, agentId }) => {
       const finished = wasWorking && !working;
       wasWorking = working;
+      if (working) setTurnChangesCard(null);
+      if (finished && agentId && untrack(workspaceTabs).includes("changes"))
+        void readLatestTurnChanges(agentId).then(
+          (changes) => {
+            if (changes && changes.files.length > 0 && props.agent?.id === agentId) setTurnChangesCard(changes);
+          },
+          () => undefined,
+        );
       if (!finished || !agentId || untrack(changesShown) || untrack(activeRightPanel) !== "none") return;
       if (!untrack(changesAutoOpenOn) || !untrack(workspaceTabs).includes("changes")) return;
       const api = workspaceChangesApi();
@@ -617,6 +626,12 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
       );
     },
   );
+  const readLatestTurnChanges = async (agentId: string) => {
+    const history = workspaceHistoryApi();
+    if (!history) return workspaceChangesApi()?.latestWorkspaceChanges(agentId) ?? null;
+    const [latest] = await history.workspaceTurns(agentId);
+    return latest ? history.workspaceTurnChanges({ agentId, turnId: latest.turnId }) : null;
+  };
   const changesShown = () => workspaceShown() && workspaceTabs().includes("changes");
   const changesFailure = (error: unknown) =>
     setWorkspaceChangesError(error instanceof Error ? error.message : String(error));

@@ -501,6 +501,7 @@
     "./features/conversation/WorkspacePanel": "./src/features/conversation/WorkspacePanel.tsx",
     "./features/conversation/WorkspacePreviewTab": "./src/features/conversation/WorkspacePreviewTab.tsx",
     "./features/conversation/WorkspaceFilesTab": "./src/features/conversation/WorkspaceFilesTab.tsx",
+    "./features/conversation/WorkspaceTurnCard": "./src/features/conversation/WorkspaceTurnCard.tsx",
     "./features/conversation/BrowserPreviewSidebar": "./src/features/conversation/BrowserPreviewSidebar.tsx",
     "./styles/sliding-tabs.css": "./src/styles/sliding-tabs.css",
     "./styles/sr-only.css": "./src/styles/sr-only.css",
