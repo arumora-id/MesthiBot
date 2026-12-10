@@ -1,0 +1,537 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+
+html:not(:has(.web-app)) {
+  color-scheme: light;
+  --organic-forest: #123f2f;
+  --organic-leaf: #3d8b57;
+  --organic-fern: #cfe5c3;
+  --organic-sea: #1d6c86;
+  --organic-coral: #e8603f;
+  --organic-kunyit: #f0b33f;
+  --organic-sky-top: #dcefe6;
+  --organic-sky-bottom: #f6efdc;
+  --organic-volcano: #9cc3b6;
+  --organic-hill: #78aa92;
+  --organic-terrace-1: #8cc07a;
+  --organic-terrace-2: #6aa762;
+  --organic-terrace-3: #4f9150;
+  --organic-canopy: #215c3b;
+  --organic-canopy-back: #2f7346;
+  --organic-cloud: #fbfdf9;
+  --organic-trunk: #4a3426;
+  --mesthibot-font-sans:
+    "Plus Jakarta Sans Variable", "Inter Variable", "Inter Variable Fallback", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "Noto Sans Arabic", sans-serif;
+  --mesthibot-bg-canvas: #eef3ea;
+  --mesthibot-bg-sidebar: #e2ebdc;
+  --mesthibot-bg-surface: #fbfdf9;
+  --mesthibot-bg-surface-raised: #ffffff;
+  --mesthibot-bg-control-hover: rgba(18, 63, 47, 0.08);
+  --mesthibot-text-primary: #13261c;
+  --mesthibot-text-secondary: #3e5546;
+  --mesthibot-text-readable: #2c4235;
+  --mesthibot-text-muted: #566b5d;
+  --mesthibot-text-dim: #7a8d7f;
+  --mesthibot-border: rgba(18, 63, 47, 0.1);
+  --mesthibot-border-strong: rgba(18, 63, 47, 0.18);
+  --mesthibot-border-focus: var(--organic-leaf);
+  --mesthibot-accent-strong: var(--organic-leaf);
+  --mesthibot-accent-text: #2f7346;
+  --mesthibot-surface-light: #123f2f;
+  --mesthibot-text-on-light: #f3f7ef;
+  --mesthibot-glass-surface: rgba(255, 255, 255, 0.72);
+  --mesthibot-glass-border: rgba(18, 63, 47, 0.14);
+  --mesthibot-glass-highlight: rgba(255, 255, 255, 0.9);
+  --mesthibot-glass-shadow: rgba(18, 63, 47, 0.12);
+  --mesthibot-hero-grid-line: transparent;
+  --mesthibot-download-card-border: rgba(18, 63, 47, 0.14);
+  --mesthibot-download-card-muted: #566b5d;
+  --mesthibot-download-card-chip: rgba(61, 139, 87, 0.12);
+  --mesthibot-download-card-focus: var(--organic-leaf);
+  --mesthibot-provider-current: currentColor;
+  --mesthibot-bg-control-active: #dfe9da;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(:has(.web-app)) {
+    color-scheme: dark;
+    --mesthibot-bg-control-active: #1f3d30;
+    --organic-fern: #2a5a40;
+    --organic-sky-top: #0d2a22;
+    --organic-sky-bottom: #17372b;
+    --organic-volcano: #24473c;
+    --organic-hill: #1d3d31;
+    --organic-terrace-1: #2c5b3a;
+    --organic-terrace-2: #244f32;
+    --organic-terrace-3: #1d4329;
+    --organic-canopy: #0e2c1d;
+    --organic-canopy-back: #143826;
+    --organic-cloud: #2a4a3d;
+    --mesthibot-bg-canvas: #0b1d16;
+    --mesthibot-bg-sidebar: #10261d;
+    --mesthibot-bg-surface: #132c22;
+    --mesthibot-bg-surface-raised: #183528;
+    --mesthibot-bg-control-hover: rgba(207, 229, 195, 0.1);
+    --mesthibot-text-primary: #eef3ea;
+    --mesthibot-text-secondary: #bfd1c3;
+    --mesthibot-text-readable: #d4e2d6;
+    --mesthibot-text-muted: #93a99a;
+    --mesthibot-text-dim: #6f8676;
+    --mesthibot-border: rgba(207, 229, 195, 0.09);
+    --mesthibot-border-strong: rgba(207, 229, 195, 0.18);
+    --mesthibot-accent-text: #8fd0a0;
+    --mesthibot-surface-light: #eef3ea;
+    --mesthibot-text-on-light: #0b1d16;
+    --mesthibot-glass-surface: rgba(19, 44, 34, 0.72);
+    --mesthibot-glass-border: rgba(207, 229, 195, 0.14);
+    --mesthibot-glass-highlight: rgba(207, 229, 195, 0.12);
+    --mesthibot-glass-shadow: rgba(0, 0, 0, 0.35);
+    --mesthibot-download-card-border: rgba(207, 229, 195, 0.14);
+    --mesthibot-download-card-muted: #93a99a;
+    --mesthibot-download-card-chip: rgba(207, 229, 195, 0.1);
+  }
+}
+
+html:not(:has(.web-app)) body {
+  background: var(--mesthibot-bg-canvas);
+}
+
+.landing-page {
+  background: var(--mesthibot-bg-canvas);
+}
+
+.landing-header {
+  backdrop-filter: blur(10px);
+}
+
+.landing-hero {
+  width: 100%;
+  max-width: none;
+  overflow: clip;
+  padding-inline: 0;
+  padding-bottom: 72px;
+}
+
+.landing-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: calc(100% - 200px);
+  background: linear-gradient(180deg, var(--organic-sky-top), var(--organic-sky-bottom));
+}
+
+.landing-hero-copy {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+  align-items: flex-start;
+  text-align: start;
+}
+
+.landing-hero-copy > * {
+  max-width: 680px;
+}
+
+.landing-availability {
+  background: var(--mesthibot-bg-surface);
+  border-color: var(--mesthibot-border-strong);
+}
+
+.landing-availability-new {
+  background: var(--organic-leaf);
+  color: #ffffff;
+}
+
+.landing-title {
+  justify-content: flex-start;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.landing-description {
+  text-align: start;
+}
+
+.landing-landscape {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(240px, 30vw, 430px);
+  margin-top: clamp(-200px, -11vw, -40px);
+  pointer-events: none;
+}
+
+.landing-landscape svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.landing-hero .landing-preview,
+.landing-hero .landing-app-preview {
+  position: relative;
+  z-index: 3;
+}
+
+.landing-hero > :last-child {
+  width: min(calc(100% - 2 * clamp(20px, 4vw, 48px)), 1180px);
+  margin-inline: auto;
+  margin-top: -12px;
+}
+
+.landing-cloud ellipse {
+  fill: var(--organic-cloud);
+  opacity: 0.88;
+}
+
+.landing-smoke circle {
+  fill: var(--organic-volcano);
+  opacity: 0;
+}
+
+.landing-volcano {
+  fill: var(--organic-volcano);
+}
+
+.landing-crater {
+  fill: none;
+  stroke: var(--organic-sky-bottom);
+  stroke-width: 6;
+}
+
+.landing-hill {
+  fill: var(--organic-hill);
+}
+
+.landing-terrace-1 {
+  fill: var(--organic-terrace-1);
+}
+
+.landing-terrace-2 {
+  fill: var(--organic-terrace-2);
+}
+
+.landing-terrace-3 {
+  fill: var(--organic-terrace-3);
+}
+
+.landing-terrace-edge {
+  fill: none;
+  stroke: var(--organic-fern);
+  stroke-width: 2;
+  opacity: 0.6;
+}
+
+.landing-shimmer {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 60 900;
+  opacity: 0;
+}
+
+.landing-trunk {
+  fill: none;
+  stroke: var(--organic-trunk);
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.landing-branch {
+  fill: none;
+  stroke: var(--organic-trunk);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.landing-crown {
+  fill: var(--organic-canopy);
+}
+
+.landing-crown-light {
+  fill: var(--organic-canopy-back);
+  opacity: 0.85;
+}
+
+.landing-canopy-back {
+  fill: var(--organic-canopy-back);
+}
+
+.landing-canopy-front {
+  fill: var(--organic-canopy);
+}
+
+.landing-landscape [data-depth] {
+  will-change: translate;
+}
+
+.landing-mascot {
+  display: block;
+  overflow: visible;
+}
+
+@media (max-width: 600px) {
+  .landing-flyer {
+    display: none;
+  }
+
+  .landing-landscape {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-cloud {
+    animation: organic-drift 80s linear infinite;
+  }
+
+  .landing-cloud-1 {
+    --organic-cloud-y: 54px;
+    animation-delay: -20s;
+  }
+
+  .landing-cloud-2 {
+    --organic-cloud-y: 104px;
+    animation-duration: 60s;
+    animation-delay: -45s;
+  }
+
+  .landing-cloud-3 {
+    --organic-cloud-y: 30px;
+    animation-duration: 110s;
+    animation-delay: -70s;
+  }
+
+  .landing-smoke circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: organic-puff 9s ease-out infinite;
+  }
+
+  .landing-smoke circle:nth-child(2) {
+    animation-delay: -1.8s;
+  }
+
+  .landing-smoke circle:nth-child(3) {
+    animation-delay: -3.6s;
+  }
+
+  .landing-smoke circle:nth-child(4) {
+    animation-delay: -5.4s;
+  }
+
+  .landing-smoke circle:nth-child(5) {
+    animation-delay: -7.2s;
+  }
+
+  .landing-shimmer {
+    animation: organic-glint 7s ease-in-out infinite;
+  }
+
+  .landing-shimmer-2 {
+    animation-delay: -2.3s;
+    animation-duration: 8s;
+  }
+
+  .landing-shimmer-3 {
+    animation-delay: -4.6s;
+    animation-duration: 9s;
+  }
+
+  .landing-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: organic-sway 6s ease-in-out infinite alternate;
+  }
+
+  .landing-sway-slow {
+    animation-duration: 8s;
+    animation-delay: -3s;
+  }
+}
+
+@keyframes organic-drift {
+  from {
+    transform: translate(-200px, var(--organic-cloud-y, 60px));
+  }
+
+  to {
+    transform: translate(1640px, var(--organic-cloud-y, 60px));
+  }
+}
+
+@keyframes organic-puff {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+
+  12% {
+    opacity: 0.55;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(70px, -90px) scale(3.2);
+  }
+}
+
+@keyframes organic-glint {
+  0% {
+    stroke-dashoffset: 960;
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.55;
+  }
+
+  60% {
+    opacity: 0.4;
+  }
+
+  100% {
+    stroke-dashoffset: -600;
+    opacity: 0;
+  }
+}
+
+@keyframes organic-sway {
+  from {
+    transform: skewX(-0.8deg) scaleY(0.99);
+  }
+
+  to {
+    transform: skewX(0.8deg) scaleY(1.01);
+  }
+}
+
+.landing-page {
+  --download-ios-color: #3d8b57;
+  --download-android-color: #b9802a;
+}
+
+.landing-download-card {
+  color: #ffffff;
+  --mesthibot-download-card-muted: rgba(255, 255, 255, 0.78);
+  --mesthibot-download-card-border: rgba(255, 255, 255, 0.16);
+  --mesthibot-download-card-chip: rgba(255, 255, 255, 0.16);
+  border-radius: 30px 12px 30px 12px;
+}
+
+.landing-download-card[data-download-platform="macos"] {
+  background: linear-gradient(160deg, #2f7346, #123f2f);
+}
+
+.landing-download-card[data-download-platform="windows"] {
+  background: linear-gradient(160deg, #2b86a3, #1d6c86);
+}
+
+.landing-download-card[data-download-platform="linux"] {
+  background: linear-gradient(160deg, #9a6a48, #6e4a31);
+}
+
+.landing-teams [data-offer="servers"] {
+  --landing-teams-color: #2f7346;
+}
+
+.landing-teams [data-offer="environments"] {
+  --landing-teams-color: #1d6c86;
+}
+
+.landing-teams [data-offer="integrations"] {
+  --landing-teams-color: #8a5a3c;
+}
+
+.landing-teams [data-offer="support"] {
+  --landing-teams-color: #b9802a;
+}
+
+.landing-pricing-inner {
+  width: min(calc(100% - 2 * clamp(20px, 4vw, 48px)), 1180px);
+  margin-top: clamp(48px, 6vw, 96px);
+  padding: clamp(48px, 6vw, 88px) clamp(20px, 4vw, 48px);
+  border-radius: 48px 14px 48px 14px;
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgba(240, 179, 63, 0.18), transparent 60%),
+    linear-gradient(160deg, #1b5139, #123f2f);
+  color: #eef3ea;
+  --mesthibot-text-primary: #eef3ea;
+  --mesthibot-text-secondary: #cfe0cf;
+}
+
+.landing-pricing-amount {
+  background-image: linear-gradient(180deg, #f6d77d 10%, #f0b33f 55%, #c98a22 100%);
+  background-size: 100% 100%;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.25));
+}
+
+.landing-pricing-amount::before {
+  color: rgba(240, 179, 63, 0.35);
+}
+
+.landing-pricing-actions .landing-button-glass {
+  color: #eef3ea;
+  border-color: rgba(238, 243, 234, 0.35);
+}
+
+.landing-footer {
+  position: relative;
+  isolation: isolate;
+  background: #123f2f;
+  color: #cfe0cf;
+  --mesthibot-text-primary: #eef3ea;
+  --mesthibot-text-secondary: #cfe0cf;
+  --mesthibot-text-muted: #a9c2b0;
+  --mesthibot-text-dim: #8aa594;
+  --mesthibot-border: rgba(238, 243, 234, 0.12);
+  --mesthibot-border-strong: rgba(238, 243, 234, 0.2);
+}
+
+.landing-footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Cellipse cx='28' cy='14' rx='8' ry='13'/%3E%3Cellipse cx='28' cy='42' rx='8' ry='13'/%3E%3Cellipse cx='14' cy='28' rx='13' ry='8'/%3E%3Cellipse cx='42' cy='28' rx='13' ry='8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.landing-teams-card,
+.landing-feature[data-feature="local"] {
+  --mesthibot-text-on-light: #ffffff;
+  --mesthibot-download-card-muted: rgba(255, 255, 255, 0.8);
+  --mesthibot-download-card-border: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.landing-feature[data-feature="local"] {
+  background: linear-gradient(160deg, #2f7346, #123f2f);
+}
+
+.landing-pricing-inner {
+  --mesthibot-surface-light: #eef3ea;
+  --mesthibot-text-on-light: #123f2f;
+}
+
+.landing-footer-social {
+  background: rgba(238, 243, 234, 0.08);
+  color: #cfe0cf;
+}
+
+.reading-progress {
+  --reading-accent: #3d8b57;
+  --reading-track: rgba(61, 139, 87, 0.16);
+}
+
+.compare-page [data-side="mesthibot"] {
+  --compare-accent: #3d8b57;
+}
+
+.post-cta-comb {
+  filter: saturate(0.75);
+}

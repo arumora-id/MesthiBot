@@ -7,6 +7,7 @@ import { rememberPromotionCode } from "@mesthibot/contracts/promotion-code";
 import { rememberReferralCode } from "@mesthibot/contracts/referral";
 import { installPointerFocusGuard } from "@mesthibot/ui/pointer-focus";
 import "../styles.css";
+import "../organic.css";
 import { NotFoundPage } from "../components/landing/NotFoundPage";
 import { PageError } from "../components/landing/PageError";
 import { SiteTextProvider, useRouteSiteChrome } from "../components/landing/SiteText";

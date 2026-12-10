@@ -10,22 +10,13 @@ import { FaqSection } from "./FaqSection";
 import { FeaturesSection } from "./FeaturesSection";
 import { HeroDownloadSelector } from "./HeroDownloadSelector";
 import { LandingAppPreview } from "./LandingAppPreview";
-import { LandingBeam } from "./LandingBeam";
 import { LandingFooter } from "./LandingFooter";
-import { LandingGlow } from "./LandingGlow";
+import { LandingLandscape } from "./LandingLandscape";
 import { LandingTextProvider, useLandingText } from "./LandingText";
 import { PricingSection } from "./PricingSection";
 import { SiteHeader } from "./SiteHeader";
 import { useSitePath } from "./SiteText";
 import { TeamsSection } from "./TeamsSection";
-
-function latch(): { open: () => void; opened: Promise<void> } {
-  let open = () => {};
-  const opened = new Promise<void>((resolve) => {
-    open = resolve;
-  });
-  return { open, opened };
-}
 
 export function LandingPage(props: { text: LandingPageText }) {
   return (
@@ -66,34 +57,15 @@ function LandingPageContent() {
   const text = useLandingText();
   const path = useSitePath();
   const hero = () => text().hero;
-  const previewReady = latch();
-  const beamImpact = latch();
-  let copy: HTMLDivElement | undefined;
-  let preview: HTMLElement | undefined;
-  let download: HTMLElement | undefined;
   onSettled(() => landingAnalytics.start(document, window.location.hostname));
 
   return (
     <div class="landing-page">
-      <SiteHeader
-        page="landing"
-        downloadRef={(element) => {
-          download = element;
-        }}
-      />
+      <SiteHeader page="landing" />
 
       <main>
         <section class="landing-hero" aria-labelledby="landing-title">
-          <LandingBeam
-            surface={() => preview}
-            source={() => download}
-            avoid={() => (copy ? [...copy.children] : [])}
-            beamPosition={0.78}
-            color="#a46cf5"
-            start={previewReady.opened}
-            onImpact={beamImpact.open}
-          />
-          <div ref={copy} class="landing-hero-copy">
+          <div class="landing-hero-copy">
             <p class="landing-availability landing-hero-line" style={{ "--landing-hero-line": 0 }}>
               <span class="landing-availability-new">{hero().new}</span>
               <span class="landing-availability-copy">{hero().availableOn}</span>
@@ -167,11 +139,8 @@ function LandingPageContent() {
             </div>
           </div>
 
-          <LandingAppPreview
-            ref={(element) => (preview = element)}
-            onReady={previewReady.open}
-            revealAfter={beamImpact.opened}
-          />
+          <LandingLandscape />
+          <LandingAppPreview />
         </section>
         <AgentNetworkSection />
         <FeaturesSection />
@@ -182,7 +151,6 @@ function LandingPageContent() {
         <ContentCallToAction />
       </main>
       <LandingFooter />
-      <LandingGlow />
     </div>
   );
 }

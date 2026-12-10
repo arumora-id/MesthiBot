@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "catalog:",
+    "@fontsource-variable/plus-jakarta-sans": "catalog:",
     "@kobalte/core": "catalog:",
     "@mesthibot/brand": "workspace:*",
     "@mesthibot/contracts": "workspace:*",
