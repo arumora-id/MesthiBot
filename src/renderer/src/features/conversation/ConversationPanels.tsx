@@ -110,6 +110,7 @@ import { createWorkspaceQaController, type WorkspaceQaApi } from "./workspace-qa
 import { createWorkspaceRunsController, type WorkspaceRunsApi } from "./workspace-runs-controller";
 
 const loadAgentSettingsPanel = () => import("./AgentSettingsPanel");
+const AUTO_OPEN_MIN_WIDTH = 1040;
 
 import { type HostFolderPick, HostFolderPicker } from "@mesthibot/ui/features/conversation/HostFolderPicker";
 import { Portal } from "@solidjs/web";
@@ -615,6 +616,7 @@ export function ConversationPanels(panelProps: { onOpenUsage?: ((trigger: HTMLBu
         );
       if (!finished || !agentId || untrack(changesShown) || untrack(activeRightPanel) !== "none") return;
       if (!untrack(changesAutoOpenOn) || !untrack(workspaceTabs).includes("changes")) return;
+      if ((untrack(conversationPanelElement)?.clientWidth ?? 0) < AUTO_OPEN_MIN_WIDTH) return;
       const api = workspaceChangesApi();
       if (!api) return;
       void api.latestWorkspaceChanges(agentId).then(

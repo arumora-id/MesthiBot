@@ -637,6 +637,7 @@ export function createLandingPreviewOptions(now: Date): MockMesthiBotOptions {
     usage: landingUsage(nowMs),
     updateStatus: landingUpdateStatus(at),
     storyForeignAgent: false,
+    workspaceChanges: false,
     agents,
     snapshots,
     conversationReads: landingConversationReads(snapshots),

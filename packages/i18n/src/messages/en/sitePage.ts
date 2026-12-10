@@ -266,7 +266,8 @@ export const messages = defineMessages("sitePage", {
     "Made by another MesthiBot user. MesthiBot reviewed it before it went live. It can act on your behalf once added.",
   "sitePage.marketplace.trust.agentPending":
     "Shared by its creator before MesthiBot reviewed it. It can act on your behalf once added.",
-  "sitePage.marketplace.trust.skillReviewed": "Made by another MesthiBot user. MesthiBot reviewed it before it went live.",
+  "sitePage.marketplace.trust.skillReviewed":
+    "Made by another MesthiBot user. MesthiBot reviewed it before it went live.",
   "sitePage.marketplace.source.verified": "Verified by MesthiBot",
   "sitePage.marketplace.source.reviewed": "Reviewed by MesthiBot",
   "sitePage.marketplace.source.pending": "Not reviewed yet",
@@ -459,6 +460,9 @@ export const messages = defineMessages("sitePage", {
   "sitePage.site.siteMenu": "Site menu",
   "sitePage.site.openMenu": "Open menu",
   "sitePage.site.closeMenu": "Close menu",
+  "sitePage.site.theme.system": "Theme: same as this device",
+  "sitePage.site.theme.light": "Theme: light",
+  "sitePage.site.theme.dark": "Theme: dark",
   "sitePage.site.language": "Language",
   "sitePage.site.language.current": "Language: {language}",
   "sitePage.site.latest": "Latest",

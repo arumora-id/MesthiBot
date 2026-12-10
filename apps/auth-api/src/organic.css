@@ -1,6 +1,6 @@
 @import "@fontsource-variable/plus-jakarta-sans";
 
-html:not(:has(.web-app)) {
+html:not(:has(.web-app, .mesthibot-playground-root)) {
   color-scheme: light;
   --organic-forest: #123f2f;
   --organic-leaf: #3d8b57;
@@ -53,7 +53,7 @@ html:not(:has(.web-app)) {
 }
 
 @media (prefers-color-scheme: dark) {
-  html:not(:has(.web-app)) {
+  html:not(:has(.web-app, .mesthibot-playground-root)):not([data-site-theme="light"]) {
     color-scheme: dark;
     --mesthibot-bg-control-active: #1f3d30;
     --organic-fern: #2a5a40;
@@ -92,7 +92,45 @@ html:not(:has(.web-app)) {
   }
 }
 
-html:not(:has(.web-app)) body {
+html[data-site-theme="dark"]:not(:has(.web-app, .mesthibot-playground-root)) {
+  color-scheme: dark;
+  --mesthibot-bg-control-active: #1f3d30;
+  --organic-fern: #2a5a40;
+  --organic-sky-top: #0d2a22;
+  --organic-sky-bottom: #17372b;
+  --organic-volcano: #24473c;
+  --organic-hill: #1d3d31;
+  --organic-terrace-1: #2c5b3a;
+  --organic-terrace-2: #244f32;
+  --organic-terrace-3: #1d4329;
+  --organic-canopy: #0e2c1d;
+  --organic-canopy-back: #143826;
+  --organic-cloud: #2a4a3d;
+  --mesthibot-bg-canvas: #0b1d16;
+  --mesthibot-bg-sidebar: #10261d;
+  --mesthibot-bg-surface: #132c22;
+  --mesthibot-bg-surface-raised: #183528;
+  --mesthibot-bg-control-hover: rgba(207, 229, 195, 0.1);
+  --mesthibot-text-primary: #eef3ea;
+  --mesthibot-text-secondary: #bfd1c3;
+  --mesthibot-text-readable: #d4e2d6;
+  --mesthibot-text-muted: #93a99a;
+  --mesthibot-text-dim: #6f8676;
+  --mesthibot-border: rgba(207, 229, 195, 0.09);
+  --mesthibot-border-strong: rgba(207, 229, 195, 0.18);
+  --mesthibot-accent-text: #8fd0a0;
+  --mesthibot-surface-light: #eef3ea;
+  --mesthibot-text-on-light: #0b1d16;
+  --mesthibot-glass-surface: rgba(19, 44, 34, 0.72);
+  --mesthibot-glass-border: rgba(207, 229, 195, 0.14);
+  --mesthibot-glass-highlight: rgba(207, 229, 195, 0.12);
+  --mesthibot-glass-shadow: rgba(0, 0, 0, 0.35);
+  --mesthibot-download-card-border: rgba(207, 229, 195, 0.14);
+  --mesthibot-download-card-muted: #93a99a;
+  --mesthibot-download-card-chip: rgba(207, 229, 195, 0.1);
+}
+
+html:not(:has(.web-app, .mesthibot-playground-root)) body {
   background: var(--mesthibot-bg-canvas);
 }
 
@@ -585,4 +623,26 @@ html:not(:has(.web-app)) body {
 .site-panel-feature-badge {
   background: rgba(0, 0, 0, 0.35);
   color: #ffffff;
+}
+
+.site-theme-toggle {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+.site-theme-toggle [data-icon] {
+  display: none;
+}
+
+.site-theme-toggle[data-theme="system"] [data-icon="laptop"],
+.site-theme-toggle[data-theme="light"] [data-icon="sun"],
+.site-theme-toggle[data-theme="dark"] [data-icon="moon"] {
+  display: block;
+}
+
+@media (max-width: 480px) {
+  .site-theme-toggle {
+    display: none;
+  }
 }

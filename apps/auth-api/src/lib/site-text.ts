@@ -50,6 +50,11 @@ export function siteText(t: AppTranslate) {
     siteMenu: t("sitePage.site.siteMenu"),
     openMenu: t("sitePage.site.openMenu"),
     closeMenu: t("sitePage.site.closeMenu"),
+    theme: {
+      system: t("sitePage.site.theme.system"),
+      light: t("sitePage.site.theme.light"),
+      dark: t("sitePage.site.theme.dark"),
+    },
     language: {
       label: t("sitePage.site.language"),
       current: {

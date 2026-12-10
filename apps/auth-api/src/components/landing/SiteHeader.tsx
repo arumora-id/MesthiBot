@@ -5,6 +5,7 @@ import { SiteLanguageMenu } from "./SiteLanguageMenu";
 import { SiteMobileMenu } from "./SiteMobileMenu";
 import { SiteNavigationMenu } from "./SiteNavigationMenu";
 import { useSiteChrome } from "./SiteText";
+import { SiteThemeToggle } from "./SiteThemeToggle";
 
 export interface SiteHeaderProps {
   page: "landing" | "content";
@@ -43,6 +44,7 @@ export function SiteHeader(props: SiteHeaderProps) {
       <SiteLogoLink />
       <SiteNavigationMenu />
       <div class="site-header-actions">
+        <SiteThemeToggle />
         <SiteLanguageMenu />
         {actions(props.downloadRef)}
         <SiteMobileMenu actions={() => actions()} />
