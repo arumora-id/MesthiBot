@@ -11,6 +11,7 @@ html:not(:has(.web-app, .mesthibot-playground-root)) {
   --organic-sky-top: #dcefe6;
   --organic-sky-bottom: #f6efdc;
   --organic-volcano: #9cc3b6;
+  --organic-smoke: #a9b8b0;
   --organic-hill: #78aa92;
   --organic-terrace-1: #8cc07a;
   --organic-terrace-2: #6aa762;
@@ -60,6 +61,7 @@ html:not(:has(.web-app, .mesthibot-playground-root)) {
     --organic-sky-top: #0d2a22;
     --organic-sky-bottom: #17372b;
     --organic-volcano: #24473c;
+    --organic-smoke: #6f877c;
     --organic-hill: #1d3d31;
     --organic-terrace-1: #2c5b3a;
     --organic-terrace-2: #244f32;
@@ -99,6 +101,7 @@ html[data-site-theme="dark"]:not(:has(.web-app, .mesthibot-playground-root)) {
   --organic-sky-top: #0d2a22;
   --organic-sky-bottom: #17372b;
   --organic-volcano: #24473c;
+  --organic-smoke: #6f877c;
   --organic-hill: #1d3d31;
   --organic-terrace-1: #2c5b3a;
   --organic-terrace-2: #244f32;
@@ -191,6 +194,7 @@ html:not(:has(.web-app, .mesthibot-playground-root)) body {
 .landing-landscape {
   position: relative;
   z-index: 1;
+  overflow-x: clip;
   width: 100%;
   height: clamp(240px, 30vw, 430px);
   margin-top: clamp(-200px, -11vw, -40px);
@@ -202,6 +206,7 @@ html:not(:has(.web-app, .mesthibot-playground-root)) body {
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 
 .landing-hero .landing-preview,
@@ -222,7 +227,24 @@ html:not(:has(.web-app, .mesthibot-playground-root)) body {
 }
 
 .landing-smoke circle {
-  fill: var(--organic-volcano);
+  fill: var(--organic-smoke);
+  opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.landing-smoke circle:nth-child(2) {
+  transform: translate(20px, -26px) scale(1.5);
+  opacity: 0.35;
+}
+
+.landing-smoke circle:nth-child(3) {
+  transform: translate(44px, -52px) scale(2);
+  opacity: 0.25;
+}
+
+.landing-smoke circle:nth-child(4),
+.landing-smoke circle:nth-child(5) {
   opacity: 0;
 }
 
@@ -340,7 +362,9 @@ html:not(:has(.web-app, .mesthibot-playground-root)) body {
     animation-delay: -70s;
   }
 
-  .landing-smoke circle {
+  .landing-smoke circle,
+  .landing-smoke circle:nth-child(n) {
+    opacity: 0;
     transform-box: fill-box;
     transform-origin: center;
     animation: organic-puff 9s ease-out infinite;
@@ -405,7 +429,7 @@ html:not(:has(.web-app, .mesthibot-playground-root)) body {
   }
 
   12% {
-    opacity: 0.55;
+    opacity: 0.7;
   }
 
   100% {
@@ -631,8 +655,28 @@ html:not(:has(.web-app, .mesthibot-playground-root)) body {
   justify-content: center;
 }
 
+.landing-button.site-theme-toggle::before {
+  content: none;
+}
+
+.site-theme-switching,
+.site-theme-switching *,
+.site-theme-switching *::before,
+.site-theme-switching *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: the theme swap must beat every component transition for one frame */
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: ease;
+}
+
 .site-theme-toggle [data-icon] {
   display: none;
+  width: 16px;
+  height: 16px;
 }
 
 .site-theme-toggle[data-theme="system"] [data-icon="laptop"],
@@ -645,4 +689,18 @@ html:not(:has(.web-app, .mesthibot-playground-root)) body {
   .site-theme-toggle {
     display: none;
   }
+}
+
+/* The base site menu was built for a dark page; its surface follows the site theme here. */
+.site-nav {
+  --site-nav-hairline: color-mix(in srgb, var(--mesthibot-text-primary) 10%, transparent);
+  --site-nav-hover: color-mix(in srgb, var(--mesthibot-text-primary) 6%, transparent);
+}
+
+.site-nav-surface {
+  background: color-mix(in srgb, var(--mesthibot-bg-surface) 92%, transparent);
+  box-shadow:
+    0 0 0 1px var(--site-nav-hairline),
+    0 8px 16px -8px rgba(18, 63, 47, 0.18),
+    0 28px 56px -16px rgba(18, 63, 47, 0.28);
 }

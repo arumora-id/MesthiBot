@@ -2,6 +2,9 @@ import { DEFAULT_APP_LANGUAGE } from "@mesthibot/contracts/app-language";
 import { loadLocale, resolveLocale } from "@mesthibot/i18n";
 import { createLazyFileRoute } from "@tanstack/solid-router";
 import { createSignal, lazy, onSettled, Show } from "solid-js";
+import { containPreviewScroll } from "../components/landing/contain-preview-scroll";
+
+containPreviewScroll();
 
 const MesthiBotPlayground = lazy(() =>
   Promise.all([
