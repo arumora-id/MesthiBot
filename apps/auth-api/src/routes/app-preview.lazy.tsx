@@ -4,8 +4,6 @@ import { createLazyFileRoute } from "@tanstack/solid-router";
 import { createSignal, lazy, onSettled, Show } from "solid-js";
 import { containPreviewScroll } from "../components/landing/contain-preview-scroll";
 
-containPreviewScroll();
-
 const MesthiBotPlayground = lazy(() =>
   Promise.all([
     import("@mesthibot/renderer-preview"),
@@ -18,6 +16,7 @@ export const Route = createLazyFileRoute("/app-preview")({ component: AppPreview
 export function AppPreviewPage() {
   const [mounted, setMounted] = createSignal(false);
   onSettled(() => {
+    containPreviewScroll();
     setMounted(true);
   });
 

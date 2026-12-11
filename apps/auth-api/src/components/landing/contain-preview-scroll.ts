@@ -27,7 +27,7 @@ function options(arg: boolean | ScrollIntoViewOptions | undefined) {
 // landing page itself, so the visitor's page jumps whenever the demo selects a tab or a message. Inside that
 // iframe, scrollIntoView only moves the scroll areas of the preview document.
 export function containPreviewScroll(): void {
-  if (window.self === window.top) return;
+  if (typeof window === "undefined" || window.self === window.top) return;
   Element.prototype.scrollIntoView = function scrollIntoView(arg?: boolean | ScrollIntoViewOptions) {
     const { block, inline, behavior } = options(arg);
     const scrollBehavior: ScrollBehavior = behavior === "smooth" ? "smooth" : "instant";
