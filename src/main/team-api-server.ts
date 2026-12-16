@@ -428,7 +428,7 @@ import { routeAgentWaits } from "./team-api/route-agent-waits";
 import { routeAgents } from "./team-api/route-agents";
 import { routeBackgroundProcesses } from "./team-api/route-background-processes";
 import { routeBitwardenConnector } from "./team-api/route-bitwarden-connector";
-import { hiddenTabTest, routeBrowser, visibleControlState } from "./team-api/route-browser";
+import { hiddenTabTest, routeBrowser, visibleControlState, wireBrowserTab } from "./team-api/route-browser";
 import { routeBrowserProfiles } from "./team-api/route-browser-profiles";
 import { routeBrowserProxies } from "./team-api/route-browser-proxies";
 import { routeBrowsingMemory } from "./team-api/route-browsing-memory";
@@ -2176,8 +2176,8 @@ export class TeamApiServer {
       access,
       new Map(event.tabs.map((tab) => [tab.id, tab.ownerAgentId])),
     );
-    if (!hidden) return event;
-    const tabs = event.tabs.filter((tab) => !hidden(tab.id));
+    if (!hidden) return { ...event, tabs: event.tabs.map(wireBrowserTab) };
+    const tabs = event.tabs.filter((tab) => !hidden(tab.id)).map(wireBrowserTab);
     return { ...event, tabs, activeTabId: tabs.some((tab) => tab.id === event.activeTabId) ? event.activeTabId : null };
   }
 

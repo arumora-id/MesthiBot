@@ -1,6 +1,7 @@
 import { INPUT_LIMITS } from "@mesthibot/contracts/input-limits";
 import {
   type BrowserControlState,
+  type BrowserTab,
   browserHttpSignInPrompts,
   canAdministerServer,
   type TeamRole,
@@ -77,6 +78,22 @@ export function hiddenTabTest(
   };
 }
 
+const WIRE_BROWSER_TAB_TITLE_LIMIT = 2_000;
+
+export function wireBrowserTab<Tab extends BrowserTab>(tab: Tab): Tab {
+  const title =
+    tab.title.length > WIRE_BROWSER_TAB_TITLE_LIMIT ? tab.title.slice(0, WIRE_BROWSER_TAB_TITLE_LIMIT) : tab.title;
+  const url = tab.url.length > INPUT_LIMITS.browserUrl ? wireBrowserUrl(tab.url) : tab.url;
+  return title === tab.title && url === tab.url ? tab : { ...tab, title, url };
+}
+
+function wireBrowserUrl(url: string): string {
+  const origin = URL.parse(url)?.origin;
+  return origin && origin !== "null" && origin.length <= INPUT_LIMITS.browserUrl
+    ? origin
+    : url.slice(0, INPUT_LIMITS.browserUrl);
+}
+
 export function visibleControlState(
   state: BrowserControlState,
   hidden: (tabId: string) => boolean,
@@ -106,12 +123,15 @@ export async function routeBrowser(
   if (method === "GET" && url.pathname === TEAM_API_ROUTES.browser.tabs) {
     return json(
       200,
-      browser.listTabs().filter((tab) => !hidden(tab.id)),
+      browser
+        .listTabs()
+        .filter((tab) => !hidden(tab.id))
+        .map(wireBrowserTab),
     );
   }
   if (method === "GET" && url.pathname === TEAM_API_ROUTES.browser.display) {
     const display = browser.getDisplayState();
-    const tabs = display.tabs.filter((tab) => !hidden(tab.id));
+    const tabs = display.tabs.filter((tab) => !hidden(tab.id)).map(wireBrowserTab);
     const activeTabId = tabs.some((tab) => tab.id === display.activeTabId) ? display.activeTabId : null;
     return json(200, { tabs, activeTabId });
   }
