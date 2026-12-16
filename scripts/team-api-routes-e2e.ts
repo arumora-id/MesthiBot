@@ -394,6 +394,7 @@ import {
 import { MEMORY_REVIEW_CAPABILITY, MEMORY_REVIEW_ROUTES } from "@mesthibot/contracts/team-protocol/memory-review-v1";
 import { MESSAGE_DELETE_CAPABILITY, MESSAGE_DELETE_ROUTES } from "@mesthibot/contracts/team-protocol/message-delete-v1";
 import { MESSAGE_PINS_CAPABILITY, MESSAGE_PINS_ROUTES } from "@mesthibot/contracts/team-protocol/message-pins-v1";
+import { MESTHIBOT_CREDITS_EVENTS_CAPABILITY } from "@mesthibot/contracts/team-protocol/mesthibot-credits-events-v1";
 import { MISTRAL_CODE_SIGN_IN_CAPABILITY } from "@mesthibot/contracts/team-protocol/mistral-code-sign-in-v1";
 import { MODEL_STEERING_CAPABILITY, MODEL_STEERING_ROUTES } from "@mesthibot/contracts/team-protocol/model-steering-v1";
 import {
@@ -404,7 +405,6 @@ import {
   MODEL_VISIBILITY_CAPABILITY,
   MODEL_VISIBILITY_ROUTES,
 } from "@mesthibot/contracts/team-protocol/model-visibility-v1";
-import { MESTHIBOT_CREDITS_EVENTS_CAPABILITY } from "@mesthibot/contracts/team-protocol/mesthibot-credits-events-v1";
 import { optionalRouteCodec } from "@mesthibot/contracts/team-protocol/optional-routes";
 import {
   PASSWORD_MANAGERS_CAPABILITY,
@@ -8068,6 +8068,37 @@ try {
           { slug: "settlement-economy", problem: sourceText("error.skill.frontmatterMissing") },
         ]),
       summary(withProblems),
+    );
+  }
+
+  {
+    browserTabs = [
+      {
+        id: "tab-long",
+        title: "t".repeat(2_500),
+        url: `https://search.example/results?q=${"a".repeat(9_000)}`,
+        loading: false,
+        ownerThreadId: null,
+        ownerAgentId: null,
+      },
+    ];
+    const replies = [];
+    for (const protocol of [7, 10]) {
+      replies.push(await call("GET", TEAM_API_ROUTES.browser.display, { token: adaToken, protocol }));
+      replies.push(await call("GET", TEAM_API_ROUTES.browser.tabs, { token: adaToken, protocol }));
+    }
+    browserTabs = [];
+    const wireTab = (reply: Reply) => list(field(reply.body, "tabs") ?? reply.body)[0];
+    check(
+      "a tab whose title or address is longer than the wire limits still reaches clients, with the title cut to 2,000 characters and the address reduced to its origin",
+      replies.every(
+        (reply) =>
+          reply.status === 200 &&
+          field(wireTab(reply), "id") === "tab-long" &&
+          field(wireTab(reply), "title") === "t".repeat(2_000) &&
+          field(wireTab(reply), "url") === "https://search.example",
+      ),
+      replies.map(summary),
     );
   }
 
