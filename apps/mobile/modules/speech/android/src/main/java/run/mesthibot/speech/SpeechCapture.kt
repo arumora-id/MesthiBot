@@ -35,6 +35,12 @@ private const val MAXIMUM_SEGMENT_SAMPLES = 25 * CAPTURE_SAMPLE_RATE
 private const val LEADING_SILENCE_SAMPLES = 4_800
 /** How often the words of the current segment are recognized again while the user speaks. */
 private const val INTERIM_FRAMES = 10
+/**
+ * When the user finishes, Parakeet recognizes the whole turn once more, so each word is heard with the
+ * words around it and not only the segment between two pauses. A longer turn keeps the segment texts,
+ * so the last decode stays short on a phone.
+ */
+private const val WHOLE_TURN_MAXIMUM_SAMPLES = 60 * CAPTURE_SAMPLE_RATE
 
 /** The speech models of the phone in sherpa-onnx. */
 internal enum class RecognizerModel { PARAKEET, QWEN3_ASR }
@@ -162,6 +168,10 @@ internal class SpeechCapture(
   private var reader: Thread? = null
   private var meter = LoudnessMeter()
   private val segment = SampleBuffer()
+  /** The whole turn in `transcribe` mode, from the silence just before the first speech. */
+  private val turn = SampleBuffer()
+  private var turnSpoke = false
+  private var turnTooLong = false
   private var loudFrames = 0
   private var quietFrames = 0
   private var spoke = false
@@ -181,6 +191,7 @@ internal class SpeechCapture(
     session += 1
     this.mode = mode
     reset()
+    resetTurn()
     meter = LoudnessMeter()
     val minimum = AudioRecord.getMinBufferSize(CAPTURE_SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_FLOAT)
     val created = AudioRecord(
@@ -224,6 +235,7 @@ internal class SpeechCapture(
     val own = session
     if (current == "transcribe") {
       if (spoke) commit()
+      wholeTurn()
       recognition.execute { executor.execute { if (own == session) end(null) } }
     } else {
       end(null)
@@ -236,6 +248,7 @@ internal class SpeechCapture(
     session += 1
     mode = null
     reset()
+    resetTurn()
   }
 
   /** Runs on `executor`. The microphone stopped without a finish. */
@@ -249,6 +262,7 @@ internal class SpeechCapture(
     session += 1
     mode = null
     reset()
+    resetTurn()
     send("onCaptureEnd", if (error == null) emptyMap() else mapOf("error" to error))
   }
 
@@ -258,6 +272,12 @@ internal class SpeechCapture(
     quietFrames = 0
     spoke = false
     framesSinceInterim = 0
+  }
+
+  private fun resetTurn() {
+    turn.clear()
+    turnSpoke = false
+    turnTooLong = false
   }
 
   private fun stopRecord() {
@@ -284,10 +304,14 @@ internal class SpeechCapture(
       return
     }
     segment.append(frame)
+    keepForTurn(frame)
     if (speaking) {
       loudFrames += 1
       quietFrames = 0
-      if (loudFrames >= SPEECH_START_FRAMES) spoke = true
+      if (loudFrames >= SPEECH_START_FRAMES) {
+        spoke = true
+        turnSpoke = true
+      }
     } else {
       loudFrames = 0
       quietFrames += 1
@@ -301,6 +325,36 @@ internal class SpeechCapture(
       commit()
     } else if (framesSinceInterim >= INTERIM_FRAMES && !interimRunning) {
       interim()
+    }
+  }
+
+  private fun keepForTurn(frame: FloatArray) {
+    if (turnTooLong) return
+    turn.append(frame)
+    if (!turnSpoke) {
+      if (turn.size > 2 * LEADING_SILENCE_SAMPLES) turn.keepLast(LEADING_SILENCE_SAMPLES)
+    } else if (turn.size > WHOLE_TURN_MAXIMUM_SAMPLES) {
+      turnTooLong = true
+      turn.clear()
+    }
+  }
+
+  /**
+   * Sends the text of the whole turn with `whole`, after the final text of the last segment. Only
+   * Parakeet: the Qwen export holds about 25 s of audio. An empty text keeps the segment texts.
+   */
+  private fun wholeTurn() {
+    if (!turnSpoke || turnTooLong || turn.size == 0) return
+    val samples = turn.toArray()
+    val own = session
+    recognition.execute {
+      val loaded = recognizer()
+      if (loaded?.model != RecognizerModel.PARAKEET) return@execute
+      val text = decode(samples)
+      if (text.isEmpty()) return@execute
+      executor.execute {
+        if (own == session) send("onCaptureText", mapOf("text" to text, "final" to true, "whole" to true))
+      }
     }
   }
 

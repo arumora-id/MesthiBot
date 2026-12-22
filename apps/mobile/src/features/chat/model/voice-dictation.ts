@@ -23,6 +23,12 @@ export function applyDictationResult(
   return { committed: kept ? [...transcript.committed, kept] : transcript.committed, interim: "" };
 }
 
+/** The whole turn, recognized again in one piece, replaces the texts of its segments. */
+export function applyWholeTurnDictation(transcript: DictationTranscript, text: string): DictationTranscript {
+  const whole = text.trim();
+  return whole ? { committed: [whole], interim: "" } : transcript;
+}
+
 /** A segment ended with no match: the words shown for it so far become final. */
 export function keepInterimDictation(transcript: DictationTranscript): DictationTranscript {
   if (!transcript.interim) return transcript;

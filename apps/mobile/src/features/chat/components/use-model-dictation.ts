@@ -20,6 +20,7 @@ import { currentText } from "@/shared/lib/text";
 import { useAppForeground } from "@/shared/lib/use-app-foreground";
 import {
   applyDictationResult,
+  applyWholeTurnDictation,
   type DictationNotice,
   type DictationPhase,
   type DictationTranscript,
@@ -239,11 +240,13 @@ export function useModelDictation({
         session.current.scribe?.append(pcm);
         session.current.recording?.push(pcm);
       }),
-      module.addListener("onCaptureText", ({ text, final }) => {
+      module.addListener("onCaptureText", ({ text, final, whole }) => {
         const current = session.current;
         if (owner !== id || !current?.native || current.engine === "elevenlabs" || current.engine === "voice-server")
           return;
-        current.transcript = applyDictationResult(current.transcript, { isFinal: final, text });
+        current.transcript = whole
+          ? applyWholeTurnDictation(current.transcript, text)
+          : applyDictationResult(current.transcript, { isFinal: final, text });
         showText(current, spokenText(current.transcript));
       }),
       module.addListener("onCaptureEnd", ({ error }) => {
