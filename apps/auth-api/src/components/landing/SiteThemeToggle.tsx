@@ -22,22 +22,13 @@ function applyTheme(theme: SiteTheme): void {
   else root.dataset.siteTheme = theme;
 }
 
-// Colors that have their own CSS transitions would otherwise change at different speeds than the rest of the
-// page. Transitions are switched off for the swap, and browsers that support it cross-fade the whole page instead.
 function switchTheme(theme: SiteTheme): void {
-  const root = document.documentElement;
-  root.classList.add("site-theme-switching");
-  const done = () => root.classList.remove("site-theme-switching");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && typeof document.startViewTransition === "function") {
-    document
-      .startViewTransition(() => applyTheme(theme))
-      .finished.finally(done)
-      .catch(() => undefined);
+    document.startViewTransition(() => applyTheme(theme));
     return;
   }
   applyTheme(theme);
-  window.requestAnimationFrame(() => window.requestAnimationFrame(done));
 }
 
 function rememberTheme(theme: SiteTheme): void {

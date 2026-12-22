@@ -6,7 +6,6 @@ type SpeechEvents = {
   onSpeechError: (event: { id: string; code: string }) => void;
   onCaptureLevel: (event: { level: number; speaking: boolean }) => void;
   onCaptureAudio: (event: { pcm: string }) => void;
-  /** `whole` is the text of the whole turn after the last segment; it replaces the segment texts. */
   onCaptureText: (event: { text: string; final: boolean; whole?: boolean }) => void;
   onCaptureEnd: (event: { error?: string }) => void;
 };

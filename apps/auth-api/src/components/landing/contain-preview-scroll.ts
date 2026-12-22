@@ -23,9 +23,6 @@ function options(arg: boolean | ScrollIntoViewOptions | undefined) {
   return { block: arg === false ? "end" : "start", inline: "nearest", behavior: "auto" } as const;
 }
 
-// The landing page shows the app in a same-origin iframe. A native scrollIntoView inside it also scrolls the
-// landing page itself, so the visitor's page jumps whenever the demo selects a tab or a message. Inside that
-// iframe, scrollIntoView only moves the scroll areas of the preview document.
 export function containPreviewScroll(): void {
   if (typeof window === "undefined" || window.self === window.top) return;
   Element.prototype.scrollIntoView = function scrollIntoView(arg?: boolean | ScrollIntoViewOptions) {

@@ -659,14 +659,6 @@ html:not(:has(.web-app, .mesthibot-playground-root)) body {
   content: none;
 }
 
-.site-theme-switching,
-.site-theme-switching *,
-.site-theme-switching *::before,
-.site-theme-switching *::after {
-  /* biome-ignore lint/complexity/noImportantStyles: the theme swap must beat every component transition for one frame */
-  transition: none !important;
-}
-
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 320ms;
@@ -691,7 +683,6 @@ html:not(:has(.web-app, .mesthibot-playground-root)) body {
   }
 }
 
-/* The base site menu was built for a dark page; its surface follows the site theme here. */
 .site-nav {
   --site-nav-hairline: color-mix(in srgb, var(--mesthibot-text-primary) 10%, transparent);
   --site-nav-hover: color-mix(in srgb, var(--mesthibot-text-primary) 6%, transparent);

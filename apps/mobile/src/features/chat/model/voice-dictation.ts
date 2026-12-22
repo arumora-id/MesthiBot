@@ -17,19 +17,15 @@ export function applyDictationResult(
 ): DictationTranscript {
   const text = result.text.trim();
   if (!result.isFinal) return { ...transcript, interim: text };
-  // Android can end a segment with an empty final result. The words shown for it stay in the draft;
-  // dropping them would let the next segment replace everything said before.
   const kept = text || transcript.interim;
   return { committed: kept ? [...transcript.committed, kept] : transcript.committed, interim: "" };
 }
 
-/** The whole turn, recognized again in one piece, replaces the texts of its segments. */
 export function applyWholeTurnDictation(transcript: DictationTranscript, text: string): DictationTranscript {
   const whole = text.trim();
   return whole ? { committed: [whole], interim: "" } : transcript;
 }
 
-/** A segment ended with no match: the words shown for it so far become final. */
 export function keepInterimDictation(transcript: DictationTranscript): DictationTranscript {
   if (!transcript.interim) return transcript;
   return { committed: [...transcript.committed, transcript.interim], interim: "" };
