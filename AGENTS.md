@@ -229,7 +229,7 @@ State which surfaces a change touches. Check all affected consumers and reverse 
   (`src/renderer/src/preview/mock-mesthibot.ts`).
 - Reverse actions: snooze/unsnooze, pause/resume, revoke/reconnect, mute/unmute.
 - Migrations, which also build each new database.
-- Documentation: `README.md` commands, `docs/architecture/`, and `PRIVACY.md` when outbound data
+- Documentation: `docs/TECHNICAL.md` commands, `docs/architecture/`, and `PRIVACY.md` when outbound data
   changes.
 
 ## Development data and processes
@@ -318,7 +318,7 @@ in each store. Tests use the `pool-test-<NN>` machines.
 - Reuse a running dev instance. `bun run dev` opens a profile tied to this worktree; `--shared`
   opens the shared `MesthiBot Dev` profile. Use the ports the stack reports rather than a fixed port.
 
-See [README.md — Commands](README.md#commands) for the flags these commands take, and
+See [the technical guide — Commands](docs/TECHNICAL.md#commands) for the flags these commands take, and
 [docs/architecture/change-rules.md](docs/architecture/change-rules.md#change-rules) for why the registry works this way, when a dev command
 does not behave as expected.
 
