@@ -28,6 +28,7 @@ import {
   emptyDictationTranscript,
   hasRecognitionLocale,
   isRepeatedFinal,
+  keepInterimDictation,
   microphoneOffNotice,
   pickRecognitionLocale,
   retriesWithSystemService,
@@ -180,6 +181,12 @@ function useSystemDictation({
         const result = { isFinal: event.isFinal, text: event.results[0]?.transcript ?? "" };
         if (isIOS && isRepeatedFinal(current.transcript, result)) return;
         current.transcript = applyDictationResult(current.transcript, result);
+        onDraftRef.current(dictationDraft(current.base, spokenText(current.transcript)));
+      }),
+      speechRecognition.addListener("nomatch", () => {
+        const current = session.current;
+        if (owner !== id || !current?.native || isIOS) return;
+        current.transcript = keepInterimDictation(current.transcript);
         onDraftRef.current(dictationDraft(current.base, spokenText(current.transcript)));
       }),
       speechRecognition.addListener("error", (event) => {
