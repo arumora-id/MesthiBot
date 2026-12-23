@@ -6,5 +6,8 @@
   "preview_urls": false,
   "routes": [{ "pattern": "download.mesthi.com", "custom_domain": true }],
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "mesthibot-downloads" }],
-  "vars": { "ACCESS_TEAM_DOMAIN": "", "ACCESS_AUD": "" }
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "summer-meadow-1f83.cloudflareaccess.com",
+    "ACCESS_AUD": "c4a164560dc054ea1597df6a1a5a912db717150dc9e5e50a915d2648de590151"
+  }
 }
